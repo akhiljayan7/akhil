@@ -7,7 +7,7 @@ import { ROUTES } from "@/lib/routes";
 import { getAdminSessionContext } from "@/lib/security/admin-auth";
 
 export const metadata: Metadata = {
-  title: "Administrator Sign In",
+  title: "Administrator sign in",
   robots: { index: false, follow: false },
 };
 
@@ -31,7 +31,7 @@ export default async function AdminLoginPage({ searchParams }: AdminLoginPagePro
         <BrandMark size={44} />
         <div>
           <p className="text-sm font-bold tracking-[-0.02em] text-black">akhiltj.in</p>
-          <p className="text-xs text-[#64748b]">Private Administration Console</p>
+          <p className="text-xs text-[#64748b]">Private administration console</p>
         </div>
       </div>
       <AdminLoginForm

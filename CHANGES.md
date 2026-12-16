@@ -35,5 +35,6 @@ All changes were implemented on branch `editorial-audit-cleanup` and committed p
 
 ## Phase 5 & 6 — Alignment, Error Resilience & Technical Fixes
 - Fixed duplicate `<h1>` elements on `/portfolio` by updating [CvDossierModal.tsx](src/components/portfolio/CvDossierModal.tsx) to use `<h2>`/`<h3>` and React `useId()` (guaranteeing exactly 1 `<h1>` per page site-wide).
-- Added network-failure resilience to `searchVacancies` in [src/lib/careers/vacancies-repository.ts](src/lib/careers/vacancies-repository.ts) so `/careers/jobs` renders gracefully instead of returning HTTP 500 if a database connection fails.
+- Added network-failure resilience to `searchVacancies` and `getPublishedVacancyBySlug` in [src/lib/careers/vacancies-repository.ts](src/lib/careers/vacancies-repository.ts) so `/careers/jobs` and `/careers/jobs/[slug]` return empty/404 gracefully instead of HTTP 500 if a database connection fails.
+- Gated the optional `"Sponsored Opportunity Promotion"` checkbox in [EmployerSubmissionForm.tsx](src/components/careers/EmployerSubmissionForm.tsx) behind `PUBLIC_FEATURE_FLAGS.showAdsAndSponsors` and sentence-cased [src/app/admin/login/page.tsx](src/app/admin/login/page.tsx) metadata (`"Administrator sign in"`).
 - Enforced left-aligned text and `max-w-[75ch]` readable line widths across prose blocks and captions matching WCAG 1.4.8.

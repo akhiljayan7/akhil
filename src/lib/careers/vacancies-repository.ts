@@ -294,32 +294,36 @@ export async function getPublishedVacancyBySlug(
   const supabase = getAnonSupabaseClient();
   if (!supabase) return null;
 
-  const { data, error } = await supabase
-    .from("vacancies")
-    .select(
+  try {
+    const { data, error } = await supabase
+      .from("vacancies")
+      .select(
+        `
+        *,
+        career_categories ( slug, name ),
+        institutions ( name, is_verified, website_url )
       `
-      *,
-      career_categories ( slug, name ),
-      institutions ( name, is_verified, website_url )
-    `
-    )
-    .eq("slug", cleanSlug)
-    .eq("status", "published")
-    .maybeSingle();
+      )
+      .eq("slug", cleanSlug)
+      .eq("status", "published")
+      .maybeSingle();
 
-  if (error || !data) return null;
+    if (error || !data) return null;
 
-  const category = data.career_categories as { slug?: string; name?: string } | null;
-  const institution = data.institutions as {
-    name?: string;
-    is_verified?: boolean;
-  } | null;
+    const category = data.career_categories as { slug?: string; name?: string } | null;
+    const institution = data.institutions as {
+      name?: string;
+      is_verified?: boolean;
+    } | null;
 
-  return {
-    ...(data as VacancyWithRelations),
-    category_slug: category?.slug,
-    category_name: category?.name,
-    institution_name: institution?.name ?? data.institution_name_override ?? undefined,
-    institution_verified: institution?.is_verified ?? false,
-  };
+    return {
+      ...(data as VacancyWithRelations),
+      category_slug: category?.slug,
+      category_name: category?.name,
+      institution_name: institution?.name ?? data.institution_name_override ?? undefined,
+      institution_verified: institution?.is_verified ?? false,
+    };
+  } catch {
+    return null;
+  }
 }
