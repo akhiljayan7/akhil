@@ -695,6 +695,78 @@ dialog.editorial-dialog::backdrop {
 }
 
 /* ============================================================================
+   Top Navigation Progress Bar, Action Toast & Mobile Navigation Drawer
+   ============================================================================ */
+.top-progress-bar {
+  appearance: none;
+  border: 0 solid;
+  height: 3px;
+  background: transparent;
+  overflow: clip;
+}
+
+.top-progress-bar::-webkit-progress-bar {
+  background: transparent;
+}
+
+.top-progress-bar::-webkit-progress-value {
+  background: linear-gradient(90deg, var(--accent-forest), var(--accent-bronze));
+  transition: inline-size 0.2s ease-out;
+}
+
+.top-progress-bar::-moz-progress-bar {
+  background: linear-gradient(90deg, var(--accent-forest), var(--accent-bronze));
+  transition: inline-size 0.2s ease-out;
+}
+
+.toast-region[popover] {
+  inset: 5.25rem 1rem auto auto;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+@media (min-width: 640px) {
+  .toast-region[popover] {
+    right: 1.25rem;
+  }
+}
+
+.mobile-nav-dialog {
+  inset: 0;
+  width: auto;
+  height: auto;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+}
+
+.mobile-nav-dialog::backdrop {
+  background: rgba(15, 23, 42, 0.48);
+  backdrop-filter: blur(4px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .mobile-nav-dialog[open] .mobile-nav-panel {
+    animation: mobile-drawer-in 0.2s ease-out;
+  }
+}
+
+@keyframes mobile-drawer-in {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* ============================================================================
    Print / PDF Export Stylesheet (Clean Archival CV Output)
    ============================================================================ */
 @media print {

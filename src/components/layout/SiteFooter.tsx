@@ -15,7 +15,9 @@ const BASE_FOOTER_LINKS = [
   { href: ROUTES.resources, label: "Career resources" },
   { href: ROUTES.employers, label: "Submit a job" },
   { href: ROUTES.careersAccount, label: "Job alerts" },
-  { href: ROUTES.acknowledgements, label: "Acknowledgements" },
+  ...(PUBLIC_FEATURE_FLAGS.showAcknowledgementsNavLink
+    ? [{ href: ROUTES.acknowledgements, label: "Acknowledgements" }]
+    : []),
   { href: ROUTES.privacy, label: "Privacy" },
   { href: ROUTES.terms, label: "Terms" },
   { href: ROUTES.disclosures, label: "Disclosures" },
@@ -23,7 +25,7 @@ const BASE_FOOTER_LINKS = [
 ];
 
 const FOOTER_LINKS = PUBLIC_FEATURE_FLAGS.showAdminFooterLink
-  ? [...BASE_FOOTER_LINKS, { href: ROUTES.adminLogin, label: "Admin" }]
+  ? [...BASE_FOOTER_LINKS, { href: ROUTES.adminLogin, label: "Admin sign in" }]
   : BASE_FOOTER_LINKS;
 
 export function SiteFooter({ lastUpdatedLabel = "16 December 2026" }: { lastUpdatedLabel?: string }) {

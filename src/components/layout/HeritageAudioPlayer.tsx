@@ -7,6 +7,7 @@ import {
   playVinylCrackSound,
   playVinylDropSound,
 } from "@/lib/audio/kerala-heritage-tracks";
+import { notifyFeedback } from "@/lib/feedback";
 
 const DISK_OFF_PREF_KEY = "akhiltj:music_disk_off:v1";
 
@@ -108,6 +109,7 @@ export function HeritageAudioPlayer() {
       setIsCracked(true);
       setIsCrackingAnim(true);
       window.setTimeout(() => setIsCrackingAnim(false), 320);
+      notifyFeedback("Updated: Background audio turned off.", "info");
       try {
         window.localStorage.setItem(DISK_OFF_PREF_KEY, "true");
       } catch {
@@ -121,6 +123,7 @@ export function HeritageAudioPlayer() {
     consecutiveErrorsRef.current = 0;
     playVinylDropSound();
     setIsCracked(false);
+    notifyFeedback(`Updated: Audio on (${currentTrack.title}).`, "success");
     try {
       window.localStorage.setItem(DISK_OFF_PREF_KEY, "false");
     } catch {

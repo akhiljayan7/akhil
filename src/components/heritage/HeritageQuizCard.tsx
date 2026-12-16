@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { RotateCcw } from "lucide-react";
+import { notifyFeedback } from "@/lib/feedback";
 
 interface QuizQuestion {
   id: string;
@@ -107,7 +108,10 @@ export function HeritageQuizCard() {
           {answeredCount > 0 ? (
             <button
               type="button"
-              onClick={() => setAnswers({})}
+              onClick={() => {
+                setAnswers({});
+                notifyFeedback("Quiz reset.", "info");
+              }}
               className="inline-flex items-center gap-1.5 rounded-[10px] border border-black/15 bg-white px-3 py-1.5 text-xs font-medium text-black hover:border-black"
             >
               <RotateCcw size={12} aria-hidden="true" />

@@ -9,6 +9,7 @@ import {
   OPPORTUNITY_TYPES,
 } from "@/lib/careers/validation";
 import { useSavedJobs } from "@/lib/careers/use-saved-jobs";
+import { notifyFeedback } from "@/lib/feedback";
 import { ROUTES } from "@/lib/routes";
 import type { VacancyWithRelations } from "@/types/careers";
 
@@ -35,7 +36,7 @@ export function VacancyCard({ vacancy, isNewNotice = false }: VacancyCardProps) 
     ? `Search job board for roles in ${locationLabel}`
     : `Apply on ${institutionName}`;
 
-  const handleToggleSave = () =>
+  const handleToggleSave = () => {
     toggleSave({
       id: vacancy.id,
       slug: vacancy.slug,
@@ -45,6 +46,11 @@ export function VacancyCard({ vacancy, isNewNotice = false }: VacancyCardProps) 
       opportunityType: vacancy.opportunity_type,
       deadlineAt: vacancy.deadline_at,
     });
+    notifyFeedback(
+      saved ? `Removed "${vacancy.title}" from Saved jobs.` : `Saved "${vacancy.title}" to Saved jobs.`,
+      saved ? "info" : "success"
+    );
+  };
 
   return (
     <article className="colourful-card grid gap-4 rounded-[16px] px-5 py-5 text-left transition hover:border-black/20 sm:px-6 lg:grid-cols-12 lg:items-center">

@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 import { createClient } from "@supabase/supabase-js";
 import { getPublicEnv, isSupabaseConfigured } from "@/lib/env";
+import { PUBLIC_FEATURE_FLAGS } from "@/lib/feature-flags";
 import { ROUTES, SITE_URL } from "@/lib/routes";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
@@ -13,7 +14,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { path: ROUTES.resources, priority: 0.8, changeFrequency: "weekly" as const },
     { path: ROUTES.employers, priority: 0.7, changeFrequency: "monthly" as const },
     { path: ROUTES.disclosures, priority: 0.5, changeFrequency: "monthly" as const },
-    { path: ROUTES.acknowledgements, priority: 0.4, changeFrequency: "monthly" as const },
+    ...(PUBLIC_FEATURE_FLAGS.showAcknowledgementsNavLink
+      ? [{ path: ROUTES.acknowledgements, priority: 0.4, changeFrequency: "monthly" as const }]
+      : []),
     { path: ROUTES.privacy, priority: 0.4, changeFrequency: "yearly" as const },
     { path: ROUTES.terms, priority: 0.4, changeFrequency: "yearly" as const },
   ];

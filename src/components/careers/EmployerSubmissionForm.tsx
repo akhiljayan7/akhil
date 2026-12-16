@@ -9,6 +9,7 @@ import {
   WORKPLACE_OPTIONS,
 } from "@/lib/careers/validation";
 import { PUBLIC_FEATURE_FLAGS } from "@/lib/feature-flags";
+import { doneTopLoading, notifyFeedback, startTopLoading } from "@/lib/feedback";
 
 interface SubmissionResult {
   ok: boolean;
@@ -162,6 +163,7 @@ export function EmployerSubmissionForm() {
         }
       }
       setFieldErrors(nextErrors);
+      notifyFeedback("Please check the highlighted required fields.", "error");
 
       const firstKey = Object.keys(nextErrors)[0];
       if (firstKey) {
@@ -173,6 +175,7 @@ export function EmployerSubmissionForm() {
 
     setFieldErrors({});
     setSubmitting(true);
+    startTopLoading();
 
     try {
       const response = await fetch("/api/employers/submit", {
@@ -188,10 +191,12 @@ export function EmployerSubmissionForm() {
         if (json.errors) {
           setFieldErrors(json.errors);
         }
+        const errMsg = json.message || "Please review the highlighted fields and try again.";
         setResult({
           ok: false,
-          message: json.message || "Please review the highlighted fields and try again.",
+          message: errMsg,
         });
+        notifyFeedback(errMsg, "error");
       } else {
         setResult({
           ok: true,
@@ -199,15 +204,19 @@ export function EmployerSubmissionForm() {
           referenceCode: json.referenceCode,
           message: json.message,
         });
+        notifyFeedback(json.message || "Job submitted successfully.", "success");
         formRef.current?.reset();
         setIsRollingDeadline(false);
       }
     } catch {
+      const netErr = "Network error submitting listing. Please retry shortly.";
       setResult({
         ok: false,
-        message: "Network error submitting listing. Please retry shortly.",
+        message: netErr,
       });
+      notifyFeedback(netErr, "error");
     } finally {
+      doneTopLoading();
       setSubmitting(false);
     }
   };

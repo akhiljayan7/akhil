@@ -11,6 +11,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { OPPORTUNITY_TYPES, WORKPLACE_OPTIONS } from "@/lib/careers/validation";
+import { doneTopLoading, notifyFeedback, startTopLoading } from "@/lib/feedback";
 
 function toVacancySlug(title: string): string {
   const base = title
@@ -181,22 +182,34 @@ export function AdminDashboardClient({
     successMsg: string
   ) => {
     setFeedback(null);
-    const res = await fetch(`/api/admin/resources/${slug}`, {
-      method,
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(payload),
-    });
-    const json = await res.json();
-    if (!res.ok) {
-      setFeedback(json.error || "Action failed.");
+    startTopLoading();
+    try {
+      const res = await fetch(`/api/admin/resources/${slug}`, {
+        method,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      const json = await res.json();
+      if (!res.ok) {
+        const err = json.error || "Action failed.";
+        setFeedback(err);
+        notifyFeedback(err, "error");
+        return false;
+      }
+      setFeedback(successMsg);
+      notifyFeedback(successMsg, "success");
+      await loadModule(slug);
+      if (activeModule === "overview" && slug !== "overview") {
+        await loadModule("overview");
+      }
+      return true;
+    } catch {
+      setFeedback("Network error saving admin change.");
+      notifyFeedback("Network error saving admin change.", "error");
       return false;
+    } finally {
+      doneTopLoading();
     }
-    setFeedback(successMsg);
-    await loadModule(slug);
-    if (activeModule === "overview" && slug !== "overview") {
-      await loadModule("overview");
-    }
-    return true;
   };
 
   const handleLogout = async () => {

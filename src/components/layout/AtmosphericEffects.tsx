@@ -21,6 +21,7 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
+import { notifyFeedback } from "@/lib/feedback";
 
 export type WeatherEffectMode = "rain" | "snow" | "petals" | "fireflies" | "off";
 export type ScenePaletteMode = "monsoon" | "terracotta" | "winter" | "festival";
@@ -28,7 +29,7 @@ export type ScenePaletteMode = "monsoon" | "terracotta" | "winter" | "festival";
 interface AtmosphereState {
   effect: WeatherEffectMode;
   palette: ScenePaletteMode;
-  setEffect: (effect: WeatherEffectMode) => void;
+  setEffect: (effect: WeatherEffectMode, silent?: boolean) => void;
   setPalette: (palette: ScenePaletteMode) => void;
 }
 
@@ -242,12 +243,16 @@ export function AtmosphereProvider({
   );
 
   const setEffect = useCallback(
-    (next: WeatherEffectMode) => {
+    (next: WeatherEffectMode, silent = false) => {
       setEffectState(next);
       if (next !== "off") {
         setLastActiveEffect(next);
       }
       persistUserChoice(next, palette);
+      if (!silent) {
+        const optionLabel = WEATHER_OPTIONS.find((item) => item.id === next)?.label ?? next;
+        notifyFeedback(`Updated: ${optionLabel}.`, "success");
+      }
     },
     [palette, persistUserChoice]
   );
@@ -256,6 +261,8 @@ export function AtmosphereProvider({
     (next: ScenePaletteMode) => {
       setPaletteState(next);
       persistUserChoice(effect, next);
+      const paletteLabel = PALETTE_OPTIONS.find((item) => item.id === next)?.label ?? next;
+      notifyFeedback(`Updated: Colour theme set to ${paletteLabel}.`, "success");
     },
     [effect, persistUserChoice]
   );
@@ -587,7 +594,7 @@ function AtmosphereFloatingDock({
   effect: WeatherEffectMode;
   palette: ScenePaletteMode;
   lastActiveEffect: Exclude<WeatherEffectMode, "off">;
-  setEffect: (effect: WeatherEffectMode) => void;
+  setEffect: (effect: WeatherEffectMode, silent?: boolean) => void;
   setPalette: (palette: ScenePaletteMode) => void;
 }) {
   const [open, setOpen] = useState(false);
@@ -663,7 +670,7 @@ function AtmosphereFloatingDock({
                     onClick={() => {
                       setPalette(item.id);
                       if (effect !== "off") {
-                        setEffect(item.suggestedEffect);
+                        setEffect(item.suggestedEffect, true);
                       }
                     }}
                     className={`flex items-center gap-2 rounded-[8px] border px-2 py-1.5 text-left text-[11px] font-medium transition ${
@@ -761,7 +768,7 @@ export function AtmosphereQuickStrip() {
               onClick={() => {
                 setPalette(item.id);
                 if (effect !== "off") {
-                  setEffect(item.suggestedEffect);
+                  setEffect(item.suggestedEffect, true);
                 }
               }}
               className={`h-5 w-5 rounded-full border transition ${

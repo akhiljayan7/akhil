@@ -8,6 +8,7 @@ import { HERITAGE_CAREER_CATEGORIES } from "@/data/career-categories";
 import { OPPORTUNITY_TYPES, WORKPLACE_OPTIONS } from "@/lib/careers/validation";
 import { useSavedJobs } from "@/lib/careers/use-saved-jobs";
 import type { NormalizedVacancyQuery, VacancySearchResult } from "@/lib/careers/vacancies-repository";
+import { doneTopLoading, notifyFeedback, startTopLoading } from "@/lib/feedback";
 import { ROUTES } from "@/lib/routes";
 import { VacancyCard } from "./VacancyCard";
 
@@ -89,6 +90,7 @@ export function JobsDirectoryClient({
 
     setLoading(true);
     setErrorMsg(null);
+    startTopLoading();
     try {
       const res = await fetch(`/api/vacancies${qs ? `?${qs}` : ""}`);
       if (!res.ok) {
@@ -96,9 +98,16 @@ export function JobsDirectoryClient({
       }
       const data = (await res.json()) as VacancySearchResult;
       setResult(data);
+      notifyFeedback(
+        `Showing ${data.total} ${data.total === 1 ? "job" : "jobs"}.`,
+        "info"
+      );
     } catch {
-      setErrorMsg("Unable to refresh directory right now. Please try again.");
+      const err = "Unable to refresh directory right now. Please try again.";
+      setErrorMsg(err);
+      notifyFeedback(err, "error");
     } finally {
+      doneTopLoading();
       setLoading(false);
     }
   };

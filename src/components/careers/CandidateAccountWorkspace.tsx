@@ -11,6 +11,7 @@ import {
   OPPORTUNITY_TYPES,
 } from "@/lib/careers/validation";
 import { type SavedJobSnapshot, useSavedJobs } from "@/lib/careers/use-saved-jobs";
+import { doneTopLoading, notifyFeedback, startTopLoading } from "@/lib/feedback";
 import { ROUTES } from "@/lib/routes";
 
 interface CandidateAccountWorkspaceProps {
@@ -68,6 +69,7 @@ export function CandidateAccountWorkspace({
     }
 
     setAuthSubmitting(true);
+    startTopLoading();
     try {
       const endpoint =
         authTab === "register" ? "/api/account/register" : "/api/account/login";
@@ -83,20 +85,30 @@ export function CandidateAccountWorkspace({
         message?: string;
         needsEmailConfirmation?: boolean;
       };
-      setAuthNotice(json.message || (json.ok ? "Success." : "Authentication failed."));
+      const msg = json.message || (json.ok ? "Success." : "Authentication failed.");
+      setAuthNotice(msg);
+      notifyFeedback(msg, json.ok ? "success" : "error");
       if (json.ok && !json.needsEmailConfirmation) {
         router.refresh();
       }
     } catch {
       setAuthNotice("Network error. Please retry.");
+      notifyFeedback("Network error. Please retry.", "error");
     } finally {
+      doneTopLoading();
       setAuthSubmitting(false);
     }
   };
 
   const handleSignOut = async () => {
-    await fetch("/api/account/logout", { method: "POST" });
-    router.refresh();
+    startTopLoading();
+    try {
+      await fetch("/api/account/logout", { method: "POST" });
+      notifyFeedback("Signed out of your account.", "info");
+      router.refresh();
+    } finally {
+      doneTopLoading();
+    }
   };
 
   const handleRemoveSaved = async (vacancyId: string) => {
@@ -110,6 +122,7 @@ export function CandidateAccountWorkspace({
     } else {
       removeSaved(vacancyId);
     }
+    notifyFeedback("Removed job from Saved jobs.", "info");
   };
 
   const handleAlertSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -118,13 +131,14 @@ export function CandidateAccountWorkspace({
     setAlertNotice(null);
 
     if (!supabaseConfigured || !initialUser) {
-      setAlertNotice(
-        `Alert preference "${alertName || "Heritage Digest"}" (${alertFrequency}) validated. Sign in with a Supabase candidate account to activate cloud alert delivery.`
-      );
+      const msg = `Alert preference "${alertName || "Heritage Digest"}" (${alertFrequency}) validated. Sign in with a Supabase candidate account to activate cloud alert delivery.`;
+      setAlertNotice(msg);
+      notifyFeedback("Alert settings checked.", "info");
       return;
     }
 
     setAlertSubmitting(true);
+    startTopLoading();
     try {
       const countries = alertCountries
         .split(",")
@@ -145,7 +159,9 @@ export function CandidateAccountWorkspace({
       });
       const json = (await res.json()) as { item?: JobAlertCriterion; error?: string };
       if (!res.ok || !json.item) {
-        setAlertNotice(json.error || "Unable to save alert.");
+        const err = json.error || "Unable to save alert.";
+        setAlertNotice(err);
+        notifyFeedback(err, "error");
         return;
       }
       setAlerts((prev) => [json.item!, ...prev]);
@@ -155,21 +171,32 @@ export function CandidateAccountWorkspace({
       setSelectedCategories([]);
       setSelectedTypes([]);
       setAlertNotice("Job alert saved to your account.");
+      notifyFeedback("Job alert saved to your account.", "success");
     } catch {
       setAlertNotice("Network error saving job alert.");
+      notifyFeedback("Network error saving job alert.", "error");
     } finally {
+      doneTopLoading();
       setAlertSubmitting(false);
     }
   };
 
   const handleDeleteAlert = async (id: string) => {
-    const res = await fetch("/api/account/alerts", {
-      method: "DELETE",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ id }),
-    });
-    if (res.ok) {
-      setAlerts((prev) => prev.filter((a) => a.id !== id));
+    startTopLoading();
+    try {
+      const res = await fetch("/api/account/alerts", {
+        method: "DELETE",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ id }),
+      });
+      if (res.ok) {
+        setAlerts((prev) => prev.filter((a) => a.id !== id));
+        notifyFeedback("Job alert deleted.", "info");
+      } else {
+        notifyFeedback("Unable to delete job alert.", "error");
+      }
+    } finally {
+      doneTopLoading();
     }
   };
 

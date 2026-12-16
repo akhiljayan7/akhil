@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import { AuthHashRedirector } from "@/components/auth/AuthHashRedirector";
 import { AtmosphereProvider } from "@/components/layout/AtmosphericEffects";
+import { FeedbackToastRegion } from "@/components/layout/FeedbackToast";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
+import { TopProgressBar } from "@/components/layout/TopProgressBar";
 import { AdSenseScript } from "@/components/monetisation/AdSenseScript";
 import { VERIFIED_PORTFOLIO } from "@/data/verified-profile";
 import { getAtmosphereDefaults } from "@/lib/monetisation/repository";
@@ -111,6 +113,8 @@ export default async function RootLayout({
           defaultPalette={atmosphere.defaultPalette}
           defaultEffect={atmosphere.defaultEffect}
         >
+          <TopProgressBar />
+          <FeedbackToastRegion />
           <AuthHashRedirector />
           <a className="skip-link" href="#main-content">
             Skip to main content
