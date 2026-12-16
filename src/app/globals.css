@@ -221,6 +221,43 @@
     0 2px 6px -1px rgba(15, 23, 42, 0.04);
 }
 
+.dhl-utility-bar {
+  background: linear-gradient(
+    90deg,
+    var(--accent-forest) 0%,
+    var(--accent-forest-hover) 58%,
+    var(--accent-bronze) 100%
+  );
+}
+
+.dhl-hero-banner {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent-forest) 86%, #0f172a) 0%,
+    color-mix(in srgb, var(--accent-forest-hover) 82%, #1e1b4b) 55%,
+    color-mix(in srgb, var(--accent-bronze) 76%, #0f172a) 100%
+  );
+}
+
+.dhl-callout-band {
+  background: linear-gradient(
+    125deg,
+    #fef3c7 0%,
+    #ecfdf5 55%,
+    #eef2ff 100%
+  );
+  border: 1px solid rgba(180, 83, 9, 0.24);
+}
+
+.page-title-box {
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--accent-forest) 10%, #ffffff) 0%,
+    color-mix(in srgb, var(--accent-bronze) 8%, #ffffff) 100%
+  );
+  border-inline-start: 4px solid var(--accent-bronze);
+}
+
 .heritage-accent-pill {
   background-color: var(--accent-pill-bg);
   color: var(--accent-pill-fg);

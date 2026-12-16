@@ -213,5 +213,5 @@ export const siteSettingsAdminSchema = z.object({
   paidCvReviewEnabled: z.boolean(),
   requireMfaForSuperAdmin: z.boolean(),
   defaultPalette: z.enum(["monsoon", "terracotta", "winter", "festival"]).optional(),
-  defaultEffect: z.enum(["rain", "snow", "petals", "fireflies", "off"]).optional(),
+  defaultEffect: z.enum(["rain", "snow", "petals", "fireflies", "mist", "stars", "breeze", "off"]).optional(),
 });

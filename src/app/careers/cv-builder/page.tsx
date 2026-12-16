@@ -17,10 +17,10 @@ export default async function CvBuilderPage() {
 
   return (
     <main className="mx-auto max-w-[1440px] px-5 py-12 text-left sm:py-16">
-      <div className="no-print mb-10 flex flex-wrap items-end justify-between gap-6">
+      <div className="no-print page-title-box mb-10 flex flex-wrap items-end justify-between gap-6 rounded-[18px] border border-black/[0.08] p-6 shadow-xs sm:p-8">
         <div className="max-w-[70ch]">
-          <h1 className="studio-statement scene-hero-text">CV and letter tools</h1>
-          <p className="scene-hero-sub mt-3 text-base leading-relaxed">
+          <h1 className="studio-statement text-black">CV and letter tools</h1>
+          <p className="mt-3 text-base leading-relaxed text-[#334155]">
             Academic, museum, conservation and European CV formats with instant PDF export.
           </p>
         </div>

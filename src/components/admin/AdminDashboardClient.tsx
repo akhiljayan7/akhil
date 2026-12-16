@@ -1356,6 +1356,9 @@ export function AdminDashboardClient({
                         <option value="snow">Winter Snow</option>
                         <option value="petals">Blossoms &amp; Leaves</option>
                         <option value="fireflies">Festival Fireflies</option>
+                        <option value="mist">Valley Mist</option>
+                        <option value="stars">Starlight</option>
+                        <option value="breeze">Warm Breeze</option>
                         <option value="off">Off (Calm Static)</option>
                       </select>
                     </div>

@@ -12,18 +12,29 @@ import {
 } from "react";
 import { usePathname } from "next/navigation";
 import {
+  CloudFog,
   CloudRain,
   Flower2,
+  MoonStar,
   Palette,
   Pause,
   Play,
   Snowflake,
   Sparkles,
+  Wind,
   X,
 } from "lucide-react";
 import { notifyFeedback } from "@/lib/feedback";
 
-export type WeatherEffectMode = "rain" | "snow" | "petals" | "fireflies" | "off";
+export type WeatherEffectMode =
+  | "rain"
+  | "snow"
+  | "petals"
+  | "fireflies"
+  | "mist"
+  | "stars"
+  | "breeze"
+  | "off";
 export type ScenePaletteMode = "monsoon" | "terracotta" | "winter" | "festival";
 
 interface AtmosphereState {
@@ -40,11 +51,14 @@ export const WEATHER_OPTIONS: ReadonlyArray<{
   label: string;
   shortLabel: string;
 }> = [
-  { id: "rain", label: "Background effect: rain", shortLabel: "Background effect: rain" },
-  { id: "snow", label: "Background effect: snow", shortLabel: "Background effect: snow" },
-  { id: "petals", label: "Background effect: leaves", shortLabel: "Background effect: leaves" },
-  { id: "fireflies", label: "Background effect: fireflies", shortLabel: "Background effect: fireflies" },
-  { id: "off", label: "Background effect: off", shortLabel: "Background effect: off" },
+  { id: "rain", label: "Rain", shortLabel: "Rain" },
+  { id: "snow", label: "Snow", shortLabel: "Snow" },
+  { id: "petals", label: "Leaves", shortLabel: "Leaves" },
+  { id: "fireflies", label: "Fireflies", shortLabel: "Fireflies" },
+  { id: "mist", label: "Mist", shortLabel: "Mist" },
+  { id: "stars", label: "Stars", shortLabel: "Stars" },
+  { id: "breeze", label: "Breeze", shortLabel: "Breeze" },
+  { id: "off", label: "Weather off", shortLabel: "Off" },
 ];
 
 export const PALETTE_OPTIONS: ReadonlyArray<{
@@ -141,7 +155,7 @@ interface SplashRipple {
   alpha: number;
 }
 
-function WeatherIcon({ mode, size = 14 }: { mode: WeatherEffectMode; size?: number }) {
+function WeatherIcon({ mode, size = 15 }: { mode: WeatherEffectMode; size?: number }) {
   switch (mode) {
     case "rain":
       return <CloudRain size={size} aria-hidden="true" />;
@@ -151,6 +165,12 @@ function WeatherIcon({ mode, size = 14 }: { mode: WeatherEffectMode; size?: numb
       return <Flower2 size={size} aria-hidden="true" />;
     case "fireflies":
       return <Sparkles size={size} aria-hidden="true" />;
+    case "mist":
+      return <CloudFog size={size} aria-hidden="true" />;
+    case "stars":
+      return <MoonStar size={size} aria-hidden="true" />;
+    case "breeze":
+      return <Wind size={size} aria-hidden="true" />;
     case "off":
       return <Pause size={size} aria-hidden="true" />;
   }
@@ -187,6 +207,9 @@ export function AtmosphereProvider({
           parsed.effect === "snow" ||
           parsed.effect === "petals" ||
           parsed.effect === "fireflies" ||
+          parsed.effect === "mist" ||
+          parsed.effect === "stars" ||
+          parsed.effect === "breeze" ||
           parsed.effect === "off"
         ) {
           savedEffect = parsed.effect;
@@ -251,7 +274,7 @@ export function AtmosphereProvider({
       persistUserChoice(next, palette);
       if (!silent) {
         const optionLabel = WEATHER_OPTIONS.find((item) => item.id === next)?.label ?? next;
-        notifyFeedback(`Updated: ${optionLabel}.`, "success");
+        notifyFeedback(`Updated weather: ${optionLabel}.`, "success");
       }
     },
     [palette, persistUserChoice]
@@ -421,6 +444,58 @@ function AtmosphericParticleCanvas({
           }))
         : [];
 
+    const mistSprite =
+      effect === "mist"
+        ? (() => {
+            const off = document.createElement("canvas");
+            off.width = 160;
+            off.height = 80;
+            const octx = off.getContext("2d");
+            if (octx) {
+              const g = octx.createRadialGradient(80, 40, 8, 80, 40, 80);
+              g.addColorStop(0, "rgba(255, 255, 255, 0.52)");
+              g.addColorStop(1, "rgba(255, 255, 255, 0)");
+              octx.fillStyle = g;
+              octx.fillRect(0, 0, 160, 80);
+            }
+            return off;
+          })()
+        : null;
+    const mistPuffs =
+      effect === "mist"
+        ? Array.from({ length: scaleCount(18) }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            w: 240 + Math.random() * 240,
+            h: 110 + Math.random() * 110,
+            vx: 14 + Math.random() * 18,
+            alpha: 0.28 + Math.random() * 0.25,
+          }))
+        : [];
+
+    const starField =
+      effect === "stars"
+        ? Array.from({ length: scaleCount(75) }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            r: 1.2 + Math.random() * 2.2,
+            phase: Math.random() * Math.PI * 2,
+            speed: 1.4 + Math.random() * 2,
+          }))
+        : [];
+
+    const breezeStreaks =
+      effect === "breeze"
+        ? Array.from({ length: scaleCount(34) }, () => ({
+            x: Math.random() * width,
+            y: Math.random() * height,
+            len: 50 + Math.random() * 85,
+            vx: 130 + Math.random() * 140,
+            vy: -12 + Math.random() * 24,
+            wave: Math.random() * Math.PI * 2,
+          }))
+        : [];
+
     let animId = 0;
     let lastTime = performance.now();
     let totalTime = 0;
@@ -554,6 +629,44 @@ function AtmosphericParticleCanvas({
           }
         }
         ctx.globalAlpha = 1;
+      } else if (effect === "mist" && mistSprite) {
+        for (const puff of mistPuffs) {
+          puff.x += puff.vx * dt;
+          if (puff.x - puff.w / 2 > width) {
+            puff.x = -puff.w / 2;
+            puff.y = Math.random() * height;
+          }
+          ctx.globalAlpha = puff.alpha;
+          ctx.drawImage(mistSprite, puff.x - puff.w / 2, puff.y - puff.h / 2, puff.w, puff.h);
+        }
+        ctx.globalAlpha = 1;
+      } else if (effect === "stars") {
+        const isDarkTheme = palette === "festival";
+        const starRgb = isDarkTheme ? "253, 224, 71" : "15, 118, 110";
+        for (const s of starField) {
+          const twinkle = 0.25 + 0.7 * (0.5 + 0.5 * Math.sin(totalTime * s.speed + s.phase));
+          ctx.fillStyle = `rgba(${starRgb}, ${twinkle})`;
+          ctx.beginPath();
+          ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      } else if (effect === "breeze") {
+        const isDarkTheme = palette === "festival";
+        ctx.strokeStyle = isDarkTheme ? "rgba(186, 230, 253, 0.34)" : "rgba(180, 83, 9, 0.24)";
+        ctx.lineWidth = 1.4;
+        ctx.lineCap = "round";
+        ctx.beginPath();
+        for (const b of breezeStreaks) {
+          b.x += b.vx * dt;
+          b.y += (b.vy + Math.sin(totalTime * 2 + b.wave) * 18) * dt;
+          if (b.x > width + b.len) {
+            b.x = -b.len;
+            b.y = Math.random() * height;
+          }
+          ctx.moveTo(b.x, b.y);
+          ctx.quadraticCurveTo(b.x + b.len * 0.5, b.y - 8, b.x + b.len, b.y + 3);
+        }
+        ctx.stroke();
       }
 
       animId = window.requestAnimationFrame(tick);
@@ -644,7 +757,7 @@ function AtmosphereFloatingDock({
           </div>
 
           <div className="mt-2.5">
-            <p className="text-[11px] font-semibold text-[#475569]">Animation</p>
+            <p className="text-[11px] font-semibold text-[#475569]">Weather symbol</p>
             <div className="mt-1.5 flex flex-wrap gap-1.5">
               {WEATHER_OPTIONS.map((item) => {
                 const active = effect === item.id;
@@ -653,15 +766,16 @@ function AtmosphereFloatingDock({
                     key={item.id}
                     type="button"
                     aria-pressed={active}
+                    aria-label={item.label}
+                    title={item.label}
                     onClick={() => setEffect(item.id)}
-                    className={`inline-flex items-center gap-1 rounded-[8px] px-2.5 py-1.5 text-[11px] font-semibold transition ${
+                    className={`inline-flex h-8 w-8 items-center justify-center rounded-[8px] transition ${
                       active
                         ? "heritage-accent-pill"
                         : "border border-black/10 bg-white/85 text-black hover:border-black/30"
                     }`}
                   >
-                    <WeatherIcon mode={item.id} size={12} />
-                    <span>{item.shortLabel}</span>
+                    <WeatherIcon mode={item.id} size={14} />
                   </button>
                 );
               })}
@@ -709,7 +823,8 @@ function AtmosphereFloatingDock({
           type="button"
           onClick={() => setOpen((prev) => !prev)}
           aria-expanded={open}
-          aria-label="Choose scene color palette and weather animation"
+          aria-label={`Weather (${currentOption.label}) and color theme`}
+          title={`${currentOption.label} • ${currentPalette.label}`}
           className="inline-flex h-9 items-center gap-1.5 rounded-full px-2.5 text-xs font-semibold text-black hover:bg-black/5"
         >
           <span
@@ -717,9 +832,8 @@ function AtmosphereFloatingDock({
             className="h-3 w-3 shrink-0 rounded-full border border-black/15"
             style={{ backgroundImage: currentPalette.swatch }}
           />
-          <WeatherIcon mode={effect} size={13} />
-          <span>{currentOption.shortLabel}</span>
-          <Palette size={12} className="hidden text-black/50 sm:inline" aria-hidden="true" />
+          <WeatherIcon mode={effect} size={14} />
+          <Palette size={12} className="text-black/55" aria-hidden="true" />
         </button>
 
         <button
@@ -741,8 +855,8 @@ export function AtmosphereQuickStrip() {
 
   return (
     <div
-      aria-label="Interactive scene mood and weather switcher"
-      className="colourful-card inline-flex flex-wrap items-center gap-1.5 rounded-[12px] p-1.5"
+      aria-label="Weather symbols and colour themes"
+      className="colourful-card inline-flex flex-wrap items-center gap-1 rounded-[12px] p-1.5"
     >
       {WEATHER_OPTIONS.map((item) => {
         const active = effect === item.id;
@@ -751,15 +865,16 @@ export function AtmosphereQuickStrip() {
             key={item.id}
             type="button"
             aria-pressed={active}
+            aria-label={item.label}
+            title={item.label}
             onClick={() => setEffect(item.id)}
-            className={`inline-flex items-center gap-1.5 rounded-[8px] px-2.5 py-1.5 text-xs font-semibold transition ${
+            className={`inline-flex h-8 w-8 items-center justify-center rounded-[8px] transition ${
               active
-                ? "heritage-accent-pill"
-                : "text-black/75 hover:bg-black/[0.05] hover:text-black"
+                ? "heritage-accent-pill shadow-xs"
+                : "text-black/75 hover:bg-black/[0.06] hover:text-black"
             }`}
           >
-            <WeatherIcon mode={item.id} size={13} />
-            <span>{item.shortLabel}</span>
+            <WeatherIcon mode={item.id} size={15} />
           </button>
         );
       })}

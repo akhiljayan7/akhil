@@ -50,7 +50,7 @@ export default function PortfolioPage() {
           {/* 01. Biography */}
           <section id="biography" tabIndex={-1}>
             <div className="max-w-[75ch]">
-              <div className="mb-6 flex flex-wrap items-center gap-4 rounded-[12px] border border-black/[0.08] bg-[#fafafa] p-4">
+              <div className="page-title-box mb-6 flex flex-wrap items-center gap-4 rounded-[12px] border border-black/[0.08] p-4 shadow-xs">
                 <img
                   src={VERIFIED_PORTFOLIO.portraitImage}
                   alt="Portrait of Akhil T J at an international museum conference"

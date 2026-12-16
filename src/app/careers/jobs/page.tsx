@@ -25,10 +25,10 @@ export default async function JobsDirectoryPage({ searchParams }: JobsPageProps)
 
   return (
     <main className="mx-auto max-w-[1440px] px-5 py-12 sm:py-16">
-      <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+      <div className="page-title-box mb-10 flex flex-wrap items-end justify-between gap-6 rounded-[18px] border border-black/[0.08] p-6 shadow-xs sm:p-8">
         <div className="max-w-3xl text-left">
-          <h1 className="studio-statement scene-hero-text">Heritage jobs</h1>
-          <p className="scene-hero-sub mt-3 max-w-[70ch] text-base leading-relaxed">
+          <h1 className="studio-statement text-black">Heritage jobs</h1>
+          <p className="mt-3 max-w-[70ch] text-base leading-relaxed text-[#334155]">
             Museum, conservation, archaeology, archive and fellowship listings.
           </p>
         </div>

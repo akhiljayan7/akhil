@@ -16,7 +16,7 @@ export default function EmployersPage() {
     <main className="mx-auto max-w-[1440px] px-5 py-12 text-left sm:py-16">
       <div className="grid gap-10 lg:grid-cols-12">
         <aside className="space-y-6 lg:col-span-4">
-          <div className="colourful-card rounded-[16px] p-6">
+          <div className="page-title-box rounded-[16px] border border-black/[0.08] p-6 shadow-xs">
             <h1 className="gallery-h2 text-[var(--text-ink)]">Submit a job</h1>
             <p className="mt-3 max-w-[65ch] text-sm leading-relaxed text-[var(--text-muted)]">
               Submit a museum, conservation, archaeology, archive, library, fellowship, or volunteer

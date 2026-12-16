@@ -142,7 +142,7 @@ export async function getActiveAffiliateLinks(): Promise<PublicAffiliateLink[]> 
 
 export interface AtmosphereDefaults {
   defaultPalette: "monsoon" | "terracotta" | "winter" | "festival";
-  defaultEffect: "rain" | "snow" | "petals" | "fireflies" | "off";
+  defaultEffect: "rain" | "snow" | "petals" | "fireflies" | "mist" | "stars" | "breeze" | "off";
 }
 
 export const DEFAULT_ATMOSPHERE: AtmosphereDefaults = {
@@ -177,6 +177,9 @@ export async function getAtmosphereDefaults(): Promise<AtmosphereDefaults> {
       raw.defaultEffect === "snow" ||
       raw.defaultEffect === "petals" ||
       raw.defaultEffect === "fireflies" ||
+      raw.defaultEffect === "mist" ||
+      raw.defaultEffect === "stars" ||
+      raw.defaultEffect === "breeze" ||
       raw.defaultEffect === "off"
         ? raw.defaultEffect
         : DEFAULT_ATMOSPHERE.defaultEffect;

@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 export default function ResourcesPage() {
   return (
     <main className="mx-auto max-w-[1440px] px-5 py-12 text-left sm:py-16">
-      <div className="colourful-card grid gap-6 rounded-[18px] p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
+      <div className="page-title-box grid gap-6 rounded-[18px] border border-black/[0.08] p-6 shadow-xs sm:p-8 lg:grid-cols-12 lg:items-center">
         <div className="max-w-[70ch] lg:col-span-8">
           <h1 className="gallery-display text-[var(--text-ink)]">
             Heritage career resources and application guides
