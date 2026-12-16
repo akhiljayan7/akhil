@@ -52,7 +52,7 @@ export default function PortfolioPage() {
   );
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-10 sm:px-8 sm:py-14">
+    <main className="brochure-sheet px-4 py-6 sm:px-7 sm:py-10">
       <div className="grid gap-10 lg:grid-cols-12">
         {/* Left Sticky Scrollspy Index */}
         <aside className="lg:col-span-3">

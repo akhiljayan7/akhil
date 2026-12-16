@@ -11,7 +11,7 @@ export const metadata: Metadata = {
 
 export default function DisclosuresPage() {
   return (
-    <main className="mx-auto max-w-4xl px-4 py-12 sm:px-8">
+    <main className="brochure-sheet px-4 py-6 sm:px-7 sm:py-8">
       <header className="border-b border-[var(--border-stone)] pb-6">
         <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-widest text-[var(--accent-bronze)] uppercase">
           <ShieldCheck size={15} aria-hidden="true" />

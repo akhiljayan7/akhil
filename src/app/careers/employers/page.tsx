@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 
 export default function EmployersPage() {
   return (
-    <main className="mx-auto max-w-7xl px-4 py-12 sm:px-8">
+    <main className="brochure-sheet px-4 py-6 sm:px-7 sm:py-8">
       <div className="grid gap-10 lg:grid-cols-12">
         <aside className="space-y-6 lg:col-span-4">
           <div className="rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] p-6">

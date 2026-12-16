@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Bookmark, Building2, ChevronLeft, ChevronRight, Filter, Search, ShieldCheck, X } from "lucide-react";
+import { Bookmark, Building2, ChevronLeft, ChevronRight, Filter, LayoutList, Rows3, Search, ShieldCheck, X } from "lucide-react";
 import { HERITAGE_CAREER_CATEGORIES } from "@/data/career-categories";
 import { OPPORTUNITY_TYPES, WORKPLACE_OPTIONS } from "@/lib/careers/validation";
 import { useSavedJobs } from "@/lib/careers/use-saved-jobs";
@@ -39,6 +39,13 @@ export function JobsDirectoryClient({
   const [result, setResult] = useState<VacancySearchResult>(initialResult);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+  const [viewMode, setViewMode] = useState<"notice" | "card">("notice");
+  const [showAdvanced, setShowAdvanced] = useState(false);
+  const [mountTimeMs, setMountTimeMs] = useState<number | null>(null);
+
+  useEffect(() => {
+    setMountTimeMs(Date.now());
+  }, []);
 
   const [q, setQ] = useState(initialQuery.q);
   const [category, setCategory] = useState(initialQuery.category);
@@ -201,7 +208,7 @@ export function JobsDirectoryClient({
                   enterKeyHint="search"
                   autoCorrect="off"
                   spellCheck={false}
-                  className="field-control pl-9"
+                  className="field-control field-control--search"
                 />
               </div>
             </div>
@@ -254,132 +261,143 @@ export function JobsDirectoryClient({
             </div>
           </div>
 
-          <div className="mt-5 grid gap-5 border-t border-[var(--border-stone)] pt-5 lg:grid-cols-12">
-            <fieldset className="lg:col-span-6">
-              <legend className="text-xs font-semibold tracking-wider text-[var(--text-ink)] uppercase">
-                Opportunity Type
-              </legend>
-              <div className="mt-2 flex flex-wrap gap-2">
-                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[var(--border-stone)] bg-[var(--bg-ivory)] px-3 py-1.5 text-xs font-medium">
-                  <input
-                    type="radio"
-                    name="type"
-                    value="all"
-                    checked={opportunityType === "all"}
-                    onChange={() => setOpportunityType("all")}
-                    className="accent-[var(--accent-forest)]"
-                  />
-                  <span>All</span>
-                </label>
-                {OPPORTUNITY_TYPES.map((opt) => (
-                  <label
-                    key={opt.value}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[var(--border-stone)] bg-[var(--bg-ivory)] px-3 py-1.5 text-xs font-medium"
-                  >
+          {showAdvanced ? (
+            <div className="mt-5 grid gap-5 border-t border-[var(--border-stone)] pt-5 lg:grid-cols-12">
+              <fieldset className="lg:col-span-6">
+                <legend className="text-xs font-semibold tracking-wider text-[var(--text-ink)] uppercase">
+                  Opportunity Type
+                </legend>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[var(--border-stone)] bg-[var(--bg-ivory)] px-3 py-1.5 text-xs font-medium">
                     <input
                       type="radio"
                       name="type"
-                      value={opt.value}
-                      checked={opportunityType === opt.value}
-                      onChange={() => setOpportunityType(opt.value)}
+                      value="all"
+                      checked={opportunityType === "all"}
+                      onChange={() => setOpportunityType("all")}
                       className="accent-[var(--accent-forest)]"
                     />
-                    <span>{opt.shortLabel}</span>
+                    <span>All</span>
                   </label>
-                ))}
-              </div>
-            </fieldset>
+                  {OPPORTUNITY_TYPES.map((opt) => (
+                    <label
+                      key={opt.value}
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[var(--border-stone)] bg-[var(--bg-ivory)] px-3 py-1.5 text-xs font-medium"
+                    >
+                      <input
+                        type="radio"
+                        name="type"
+                        value={opt.value}
+                        checked={opportunityType === opt.value}
+                        onChange={() => setOpportunityType(opt.value)}
+                        className="accent-[var(--accent-forest)]"
+                      />
+                      <span>{opt.shortLabel}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
 
-            <fieldset className="lg:col-span-3">
-              <legend className="text-xs font-semibold tracking-wider text-[var(--text-ink)] uppercase">
-                Workplace Mode
-              </legend>
-              <div className="mt-2 flex flex-wrap gap-2">
-                <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[var(--border-stone)] bg-[var(--bg-ivory)] px-3 py-1.5 text-xs font-medium">
-                  <input
-                    type="radio"
-                    name="workplace"
-                    value="all"
-                    checked={workplace === "all"}
-                    onChange={() => setWorkplace("all")}
-                    className="accent-[var(--accent-forest)]"
-                  />
-                  <span>Any</span>
-                </label>
-                {WORKPLACE_OPTIONS.map((wp) => (
-                  <label
-                    key={wp.value}
-                    className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[var(--border-stone)] bg-[var(--bg-ivory)] px-3 py-1.5 text-xs font-medium"
-                  >
+              <fieldset className="lg:col-span-3">
+                <legend className="text-xs font-semibold tracking-wider text-[var(--text-ink)] uppercase">
+                  Workplace Mode
+                </legend>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[var(--border-stone)] bg-[var(--bg-ivory)] px-3 py-1.5 text-xs font-medium">
                     <input
                       type="radio"
                       name="workplace"
-                      value={wp.value}
-                      checked={workplace === wp.value}
-                      onChange={() => setWorkplace(wp.value)}
+                      value="all"
+                      checked={workplace === "all"}
+                      onChange={() => setWorkplace("all")}
                       className="accent-[var(--accent-forest)]"
                     />
-                    <span>{wp.label}</span>
+                    <span>Any</span>
                   </label>
-                ))}
-              </div>
-            </fieldset>
+                  {WORKPLACE_OPTIONS.map((wp) => (
+                    <label
+                      key={wp.value}
+                      className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[var(--border-stone)] bg-[var(--bg-ivory)] px-3 py-1.5 text-xs font-medium"
+                    >
+                      <input
+                        type="radio"
+                        name="workplace"
+                        value={wp.value}
+                        checked={workplace === wp.value}
+                        onChange={() => setWorkplace(wp.value)}
+                        className="accent-[var(--accent-forest)]"
+                      />
+                      <span>{wp.label}</span>
+                    </label>
+                  ))}
+                </div>
+              </fieldset>
 
-            <div className="grid gap-3 sm:grid-cols-2 lg:col-span-3 lg:grid-cols-1">
-              <div>
-                <label
-                  htmlFor="job-deadline-mode"
-                  className="block text-xs font-semibold tracking-wider text-[var(--text-ink)] uppercase"
-                >
-                  Deadline Window
-                </label>
-                <select
-                  id="job-deadline-mode"
-                  name="deadline"
-                  value={deadline}
-                  onChange={(e) =>
-                    setDeadline(e.target.value as NormalizedVacancyQuery["deadline"])
-                  }
-                  className="field-control mt-1.5"
-                >
-                  <option value="active">Open &amp; Rolling Deadlines</option>
-                  <option value="closing_14d">Closing Within 14 Days</option>
-                  <option value="rolling">Rolling Deadlines Only</option>
-                  <option value="all">Include Expired</option>
-                </select>
-              </div>
+              <div className="grid gap-3 sm:grid-cols-2 lg:col-span-3 lg:grid-cols-1">
+                <div>
+                  <label
+                    htmlFor="job-deadline-mode"
+                    className="block text-xs font-semibold tracking-wider text-[var(--text-ink)] uppercase"
+                  >
+                    Deadline Window
+                  </label>
+                  <select
+                    id="job-deadline-mode"
+                    name="deadline"
+                    value={deadline}
+                    onChange={(e) =>
+                      setDeadline(e.target.value as NormalizedVacancyQuery["deadline"])
+                    }
+                    className="field-control mt-1.5"
+                  >
+                    <option value="active">Open &amp; Rolling Deadlines</option>
+                    <option value="closing_14d">Closing Within 14 Days</option>
+                    <option value="rolling">Rolling Deadlines Only</option>
+                    <option value="all">Include Expired</option>
+                  </select>
+                </div>
 
-              <div>
-                <label
-                  htmlFor="job-sort"
-                  className="block text-xs font-semibold tracking-wider text-[var(--text-ink)] uppercase"
-                >
-                  Sort By
-                </label>
-                <select
-                  id="job-sort"
-                  name="sort"
-                  value={sortBy}
-                  onChange={(e) => setSortBy(e.target.value as NormalizedVacancyQuery["sort"])}
-                  className="field-control mt-1.5"
-                >
-                  <option value="sponsored_first">Sponsored &amp; Newest</option>
-                  <option value="deadline_soon">Closing Soonest</option>
-                  <option value="newest">Recently Published</option>
-                  <option value="relevance">Keyword Relevance</option>
-                </select>
+                <div>
+                  <label
+                    htmlFor="job-sort"
+                    className="block text-xs font-semibold tracking-wider text-[var(--text-ink)] uppercase"
+                  >
+                    Sort By
+                  </label>
+                  <select
+                    id="job-sort"
+                    name="sort"
+                    value={sortBy}
+                    onChange={(e) => setSortBy(e.target.value as NormalizedVacancyQuery["sort"])}
+                    className="field-control mt-1.5"
+                  >
+                    <option value="sponsored_first">Sponsored &amp; Newest</option>
+                    <option value="deadline_soon">Closing Soonest</option>
+                    <option value="newest">Recently Published</option>
+                    <option value="relevance">Keyword Relevance</option>
+                  </select>
+                </div>
               </div>
             </div>
-          </div>
+          ) : null}
 
           <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[var(--border-stone)] pt-4">
-            <Link
-              href={ROUTES.careersAccount}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-forest)] hover:underline"
-            >
-              <Bookmark size={13} aria-hidden="true" />
-              <span>Saved Jobs ({savedJobs.length})</span>
-            </Link>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link
+                href={ROUTES.careersAccount}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-forest)] hover:underline"
+              >
+                <Bookmark size={13} aria-hidden="true" />
+                <span>Saved Jobs ({savedJobs.length})</span>
+              </Link>
+              <button
+                type="button"
+                onClick={() => setShowAdvanced((v) => !v)}
+                className="text-xs font-semibold text-[var(--accent-bronze)] hover:text-[var(--text-ink)] hover:underline"
+              >
+                {showAdvanced ? "Hide Detailed Filters ▲" : "More Filters (Type, Mode, Deadline) ▼"}
+              </button>
+            </div>
 
             <div className="flex items-center gap-2">
               <button
@@ -425,28 +443,78 @@ export function JobsDirectoryClient({
         </p>
       ) : null}
 
-      {/* Results Header */}
+      {/* Results Header & Layout Toggle */}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-sm text-[var(--text-muted)]" role="status" aria-live="polite">
           Showing <strong className="text-[var(--text-ink)]">{result.vacancies.length}</strong> of{" "}
           <strong className="text-[var(--text-ink)]">{result.total}</strong> verified{" "}
-          {result.total === 1 ? "opportunity" : "opportunities"}
-          {result.source === "unconfigured" ? " · Database connection activates in Stage 6" : ""}
+          {result.total === 1 ? "notification" : "notifications"}
+          {result.source === "unconfigured" ? " · Ready after connecting Supabase" : ""}
         </p>
-        <p className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--accent-forest)]">
-          <ShieldCheck size={14} aria-hidden="true" />
-          <span>Verified official links only · Zero scraped or invented listings</span>
-        </p>
+
+        <div className="flex flex-wrap items-center gap-3">
+          <div className="inline-flex overflow-hidden rounded border border-[var(--border-strong)] bg-[var(--bg-surface)] text-xs font-semibold">
+            <button
+              type="button"
+              onClick={() => setViewMode("notice")}
+              aria-pressed={viewMode === "notice"}
+              className={`inline-flex items-center gap-1 px-2.5 py-1.5 ${
+                viewMode === "notice"
+                  ? "bg-[var(--accent-forest)] text-white"
+                  : "text-[var(--text-ink)] hover:bg-[var(--bg-stone)]"
+              }`}
+            >
+              <Rows3 size={13} aria-hidden="true" />
+              <span>Notice List</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setViewMode("card")}
+              aria-pressed={viewMode === "card"}
+              className={`inline-flex items-center gap-1 border-l border-[var(--border-strong)] px-2.5 py-1.5 ${
+                viewMode === "card"
+                  ? "bg-[var(--accent-forest)] text-white"
+                  : "text-[var(--text-ink)] hover:bg-[var(--bg-stone)]"
+              }`}
+            >
+              <LayoutList size={13} aria-hidden="true" />
+              <span>Detailed Cards</span>
+            </button>
+          </div>
+
+          <p className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--accent-forest)]">
+            <ShieldCheck size={14} aria-hidden="true" />
+            <span>Verified links only</span>
+          </p>
+        </div>
       </div>
 
       {/* Vacancy Results or Honest Empty State */}
       {result.vacancies.length > 0 ? (
         <>
-          <div className="space-y-4">
-            {result.vacancies.map((vacancy) => (
-              <VacancyCard key={vacancy.id} vacancy={vacancy} />
-            ))}
-          </div>
+          {viewMode === "notice" ? (
+            <div className="overflow-hidden rounded border border-[var(--border-stone)] bg-[var(--bg-surface)]">
+              {result.vacancies.map((vacancy) => {
+                const pubMs = vacancy.published_at ? Date.parse(vacancy.published_at) : NaN;
+                const isNew =
+                  mountTimeMs !== null && Number.isFinite(pubMs) && mountTimeMs - pubMs < 14 * 86_400_000;
+                return (
+                  <VacancyCard
+                    key={vacancy.id}
+                    vacancy={vacancy}
+                    variant="notice"
+                    isNewNotice={isNew}
+                  />
+                );
+              })}
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {result.vacancies.map((vacancy) => (
+                <VacancyCard key={vacancy.id} vacancy={vacancy} variant="card" />
+              ))}
+            </div>
+          )}
 
           {result.totalPages > 1 ? (
             <nav

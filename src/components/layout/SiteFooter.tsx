@@ -1,108 +1,64 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { VERIFIED_PORTFOLIO } from "@/data/verified-profile";
 import { ROUTES } from "@/lib/routes";
 
+const FOOTER_LINKS = [
+  { href: ROUTES.home, label: "Home" },
+  { href: ROUTES.portfolio, label: "Portfolio" },
+  { href: ROUTES.careers, label: "Careers Hub" },
+  { href: ROUTES.jobs, label: "Job Notifications" },
+  { href: ROUTES.cvBuilder, label: "CV Builder" },
+  { href: ROUTES.letterBuilder, label: "Letter Builder" },
+  { href: ROUTES.resources, label: "Resources" },
+  { href: ROUTES.employers, label: "Employers" },
+  { href: ROUTES.disclosures, label: "Disclosures" },
+  { href: ROUTES.adminLogin, label: "Admin" },
+];
+
 export function SiteFooter() {
+  const pathname = usePathname() || "/";
+  const isAdminRoute = pathname.startsWith("/admin");
+
   return (
-    <footer className="site-footer no-print border-t border-[var(--border-stone)] bg-[var(--bg-stone)]">
-      <div className="mx-auto max-w-7xl px-4 py-12 sm:px-8">
-        <div className="grid gap-10 md:grid-cols-4">
-          <div className="md:col-span-2">
-            <p className="font-editorial text-xl font-bold text-[var(--text-ink)]">
-              {VERIFIED_PORTFOLIO.fullName}
-            </p>
-            <p className="mt-2 max-w-md text-sm leading-relaxed text-[var(--text-muted)]">
-              International digital platform at <strong>akhiltj.in</strong> uniting personal
-              museology, conservation, and heritage research with curated museum and cultural
-              heritage career opportunities worldwide.
-            </p>
-            <p className="mt-4 text-xs text-[var(--text-muted)]">
-              {VERIFIED_PORTFOLIO.location} ·{" "}
-              <a
-                href={`mailto:${VERIFIED_PORTFOLIO.contact.email}`}
-                className="underline decoration-[var(--accent-bronze)] underline-offset-4 hover:text-[var(--text-ink)]"
-              >
-                {VERIFIED_PORTFOLIO.contact.email}
-              </a>
-            </p>
-          </div>
-
-          <div>
-            <h2 className="text-xs font-semibold tracking-widest text-[var(--accent-bronze)] uppercase">
-              Platform
-            </h2>
-            <ul className="mt-3 space-y-2 text-sm">
-              <li>
-                <Link href={ROUTES.home} className="text-[var(--text-ink)] hover:underline">
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link href={ROUTES.portfolio} className="text-[var(--text-ink)] hover:underline">
-                  Portfolio &amp; CV Dossier
-                </Link>
-              </li>
-              <li>
-                <Link href={ROUTES.careers} className="text-[var(--text-ink)] hover:underline">
-                  Heritage Careers Hub
-                </Link>
-              </li>
-              <li>
-                <Link href={ROUTES.jobs} className="text-[var(--text-ink)] hover:underline">
-                  Vacancy Directory
-                </Link>
-              </li>
-              <li>
-                <Link href={ROUTES.cvBuilder} className="text-[var(--text-ink)] hover:underline">
-                  CV Builder
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href={ROUTES.letterBuilder}
-                  className="text-[var(--text-ink)] hover:underline"
+    <footer className="site-footer no-print">
+      <div className={isAdminRoute ? "mx-auto max-w-7xl" : "brochure-container"}>
+        <div className="border-t-2 border-[var(--accent-bronze)] bg-[#2f3331] px-4 py-7 text-[#d2d6d3] sm:px-6">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <div>
+              <p className="font-editorial text-sm font-bold text-white">
+                {VERIFIED_PORTFOLIO.fullName} · akhiltj.in
+              </p>
+              <p className="mt-1 text-xs text-[#b9bfbb]">
+                {VERIFIED_PORTFOLIO.location} ·{" "}
+                <a
+                  href={`mailto:${VERIFIED_PORTFOLIO.contact.email}`}
+                  className="text-white underline hover:text-[#e5e8e6]"
                 >
-                  Application Letter Builder
+                  {VERIFIED_PORTFOLIO.contact.email}
+                </a>
+              </p>
+            </div>
+
+            <nav aria-label="Footer" className="flex flex-wrap gap-x-4 gap-y-2 text-xs">
+              {FOOTER_LINKS.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="text-[#e2e5e3] hover:text-white hover:underline"
+                >
+                  {item.label}
                 </Link>
-              </li>
-            </ul>
+              ))}
+            </nav>
           </div>
 
-          <div>
-            <h2 className="text-xs font-semibold tracking-widest text-[var(--accent-bronze)] uppercase">
-              Institutions &amp; Governance
-            </h2>
-            <ul className="mt-3 space-y-2 text-sm">
-              <li>
-                <Link href={ROUTES.resources} className="text-[var(--text-ink)] hover:underline">
-                  Career Resources
-                </Link>
-              </li>
-              <li>
-                <Link href={ROUTES.employers} className="text-[var(--text-ink)] hover:underline">
-                  Employer Portal
-                </Link>
-              </li>
-              <li>
-                <Link href={ROUTES.disclosures} className="text-[var(--text-ink)] hover:underline">
-                  Sponsored &amp; Affiliate Disclosures
-                </Link>
-              </li>
-              <li>
-                <Link href={ROUTES.adminLogin} className="text-[var(--text-muted)] hover:underline">
-                  Administrator Sign In
-                </Link>
-              </li>
-            </ul>
+          <div className="mt-5 flex flex-col justify-between gap-2 border-t border-[#474d4a] pt-4 text-[11px] text-[#aeb4b0] sm:flex-row sm:items-center">
+            <p>© {new Date().getFullYear()} Akhil Thattaruparambil Jayan · Single-Domain Heritage Platform</p>
+            <p>Sponsored notices &amp; affiliate resources are clearly disclosed.</p>
           </div>
-        </div>
-
-        <div className="mt-10 flex flex-col justify-between gap-3 border-t border-[var(--border-stone)] pt-6 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} Akhil Thattaruparambil Jayan · akhiltj.in</p>
-          <p>
-            Sponsored listings, institutional partnerships, and affiliate recommendations are
-            clearly labelled on all pages.
-          </p>
         </div>
       </div>
     </footer>

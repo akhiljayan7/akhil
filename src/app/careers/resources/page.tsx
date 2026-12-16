@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 
 export default function ResourcesPage() {
   return (
-    <main className="mx-auto max-w-7xl px-4 py-12 sm:px-8">
+    <main className="brochure-sheet px-4 py-6 sm:px-7 sm:py-8">
       <div className="max-w-3xl border-b border-[var(--border-stone)] pb-6">
         <p className="font-mono-meta text-xs font-semibold tracking-widest text-[var(--accent-bronze)] uppercase">
           akhiltj.in/careers/resources

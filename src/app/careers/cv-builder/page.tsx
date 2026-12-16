@@ -16,7 +16,7 @@ export default async function CvBuilderPage() {
   const controls = await getMonetisationControls();
 
   return (
-    <main className="mx-auto max-w-7xl px-4 py-10 sm:px-8">
+    <main className="brochure-sheet px-4 py-6 sm:px-7 sm:py-8">
       <div className="no-print mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-stone)] pb-6">
         <div>
           <p className="font-mono-meta text-xs font-semibold tracking-widest text-[var(--accent-bronze)] uppercase">

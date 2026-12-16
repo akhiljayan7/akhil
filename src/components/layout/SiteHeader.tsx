@@ -1,379 +1,179 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ChevronDown, Menu, X } from "lucide-react";
+import { Bell, Menu, X } from "lucide-react";
 import { ROUTES } from "@/lib/routes";
 
-const CAREERS_SUBMENU_LINKS = [
-  { href: ROUTES.careers, label: "Careers Hub" },
-  { href: ROUTES.jobs, label: "Vacancy Directory" },
-  { href: ROUTES.careersAccount, label: "Saved Jobs & Alerts" },
-  { href: ROUTES.cvBuilder, label: "CV Builder" },
-  { href: ROUTES.letterBuilder, label: "Letter Builder" },
+const PRIMARY_TABS = [
+  { href: ROUTES.home, label: "Home" },
+  { href: ROUTES.portfolio, label: "Portfolio" },
+  { href: ROUTES.careers, label: "Careers" },
+  { href: ROUTES.jobs, label: "Notifications" },
+  { href: ROUTES.cvBuilder, label: "CV & Letters" },
+  { href: ROUTES.employers, label: "Employers" },
+];
+
+const EXTRA_MOBILE_LINKS = [
+  { href: ROUTES.letterBuilder, label: "Application Letter Builder" },
   { href: ROUTES.resources, label: "Career Resources" },
-  { href: ROUTES.employers, label: "Employer Portal" },
+  { href: ROUTES.careersAccount, label: "Saved Jobs & Alerts" },
 ];
 
 export function SiteHeader() {
   const pathname = usePathname() || "/";
-  const headerRef = useRef<HTMLElement>(null);
-  const innerRef = useRef<HTMLDivElement>(null);
-  const menuRef = useRef<HTMLUListElement>(null);
-  const submenuRef = useRef<HTMLUListElement>(null);
-  const dropdownItemRef = useRef<HTMLLIElement>(null);
-  const dropdownTriggerRef = useRef<HTMLButtonElement>(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
-  const [isWide, setIsWide] = useState(true);
-  const [menuOpen, setMenuOpen] = useState(false);
-  const [submenuOpen, setSubmenuOpen] = useState(false);
-  const menuOpenRef = useRef(false);
-  const hoverPreviewRef = useRef(false);
-  const lastCollapsedWidthRef = useRef(0);
+  const isAdminRoute = pathname.startsWith("/admin");
 
-  const isCareersActive = pathname.startsWith("/careers");
-
-  // Close mobile popover or dropdown when route changes
-  useEffect(() => {
-    menuOpenRef.current = false;
-    setMenuOpen(false);
-    setSubmenuOpen(false);
-    const menu = menuRef.current;
-    if (menu && menu.hasAttribute("popover")) {
-      try {
-        if (menu.matches(":popover-open")) {
-          menu.hidePopover();
-        }
-      } catch {
-        // Fallback when Popover API is unavailable
-      }
+  const isTabActive = (href: string) => {
+    if (href === "/") return pathname === "/";
+    if (href === "/careers") return pathname === "/careers";
+    if (href === "/careers/cv-builder") {
+      return pathname === "/careers/cv-builder" || pathname === "/careers/letter-builder";
     }
-    const submenu = submenuRef.current;
-    if (submenu && submenu.hasAttribute("popover")) {
-      try {
-        if (submenu.matches(":popover-open")) {
-          submenu.hidePopover();
-        }
-      } catch {
-        // Ignore
-      }
-    }
-  }, [pathname]);
-
-  useEffect(() => {
-    const header = headerRef.current;
-    const inner = innerRef.current;
-    const menu = menuRef.current;
-    const submenu = submenuRef.current;
-    const trigger = dropdownTriggerRef.current;
-    if (!header || !inner || !menu || !submenu || !trigger) return;
-
-    const supportsPopover =
-      typeof HTMLElement !== "undefined" && Object.hasOwn(HTMLElement.prototype, "popover");
-
-    const syncSubmenuPopoverPlacement = () => {
-      if (typeof CSS !== "undefined" && CSS.supports("position-area", "block-end")) return;
-      const tRect = trigger.getBoundingClientRect();
-      const sRect = submenu.getBoundingClientRect();
-      let top = tRect.bottom + 8;
-      if (top + sRect.height > window.innerHeight && tRect.top - sRect.height - 8 > 0) {
-        top = tRect.top - sRect.height - 8;
-      }
-      const left = Math.max(8, Math.min(tRect.left, window.innerWidth - sRect.width - 8));
-      submenu.style.top = `${top}px`;
-      submenu.style.left = `${left}px`;
-    };
-
-    const measureAndSyncLayout = () => {
-      const currentWidth = header.getBoundingClientRect().width;
-      const wasWide = header.classList.contains("is-wide");
-
-      // Avoid layout thrash when collapsed unless header has grown
-      if (!wasWide && lastCollapsedWidthRef.current > 0 && currentWidth <= lastCollapsedWidthRef.current) {
-        return;
-      }
-
-      const menuWasOpen = supportsPopover
-        ? menu.hasAttribute("popover") && menu.matches(":popover-open")
-        : menuOpenRef.current;
-
-      header.classList.add("is-measuring");
-      header.classList.add("is-wide");
-      menu.removeAttribute("popover");
-      submenu.setAttribute("popover", "auto");
-      submenu.hidden = false;
-
-      const fitsInline = inner.scrollWidth <= inner.clientWidth + 1;
-
-      if (fitsInline) {
-        lastCollapsedWidthRef.current = 0;
-        header.classList.add("is-wide");
-        menu.removeAttribute("popover");
-        menu.hidden = false;
-        if (supportsPopover) {
-          submenu.setAttribute("popover", "auto");
-        } else {
-          submenu.removeAttribute("popover");
-        }
-        submenu.hidden = false;
-        trigger.setAttribute("aria-expanded", "false");
-        setIsWide(true);
-      } else {
-        lastCollapsedWidthRef.current = currentWidth;
-        header.classList.remove("is-wide");
-        if (supportsPopover) {
-          menu.setAttribute("popover", "auto");
-          menu.hidden = false;
-        } else {
-          menu.removeAttribute("popover");
-          menu.hidden = !menuWasOpen;
-        }
-        submenu.removeAttribute("popover");
-        submenu.hidden = true;
-        trigger.setAttribute("aria-expanded", "false");
-        setIsWide(false);
-        setSubmenuOpen(false);
-
-        if (menuWasOpen && supportsPopover) {
-          try {
-            menu.showPopover();
-          } catch {
-            // Ignore if not visible
-          }
-        }
-      }
-
-      requestAnimationFrame(() => {
-        header.classList.remove("is-measuring");
-      });
-    };
-
-    measureAndSyncLayout();
-
-    const observer = new ResizeObserver(() => {
-      measureAndSyncLayout();
-    });
-    observer.observe(header);
-    observer.observe(menu);
-
-    const onMenuToggle = (event: Event) => {
-      const toggleEvent = event as ToggleEvent;
-      const open = toggleEvent.newState === "open";
-      menuOpenRef.current = open;
-      setMenuOpen(open);
-    };
-
-    const onSubmenuToggle = (event: Event) => {
-      const toggleEvent = event as ToggleEvent;
-      const open = toggleEvent.newState === "open";
-      trigger.setAttribute("aria-expanded", String(open));
-      setSubmenuOpen(open);
-      if (open) {
-        syncSubmenuPopoverPlacement();
-      } else {
-        hoverPreviewRef.current = false;
-      }
-    };
-
-    menu.addEventListener("toggle", onMenuToggle);
-    submenu.addEventListener("toggle", onSubmenuToggle);
-
-    return () => {
-      observer.disconnect();
-      menu.removeEventListener("toggle", onMenuToggle);
-      submenu.removeEventListener("toggle", onSubmenuToggle);
-    };
-  }, []);
-
-  const handleSubmenuButtonClick = (e: React.MouseEvent<HTMLButtonElement>) => {
-    const submenu = submenuRef.current;
-    const trigger = dropdownTriggerRef.current;
-    if (!submenu || !trigger) return;
-
-    if (isWide) {
-      if (hoverPreviewRef.current) {
-        // Click while hover-previewed pins the popover open rather than closing it
-        hoverPreviewRef.current = false;
-        e.preventDefault();
-        return;
-      }
-      if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
-        const next = !submenuOpen;
-        submenu.hidden = !next;
-        trigger.setAttribute("aria-expanded", String(next));
-        setSubmenuOpen(next);
-      }
-    } else {
-      e.preventDefault();
-      const next = submenu.hidden;
-      submenu.hidden = !next;
-      trigger.setAttribute("aria-expanded", String(next));
-      setSubmenuOpen(next);
-    }
-  };
-
-  const handleMobileMenuClick = () => {
-    const menu = menuRef.current;
-    if (!menu) return;
-    if (!Object.hasOwn(HTMLElement.prototype, "popover")) {
-      const next = !menuOpenRef.current;
-      menuOpenRef.current = next;
-      menu.hidden = !next;
-      setMenuOpen(next);
-    }
+    return pathname.startsWith(href);
   };
 
   return (
-    <header ref={headerRef} className="site-header is-wide no-print">
-      <div ref={innerRef} className="header-inner">
-        <Link
-          href={ROUTES.home}
-          className="flex items-baseline gap-2.5 text-[var(--text-ink)] no-underline"
-        >
-          <span className="font-editorial text-xl font-bold tracking-tight">AKHIL TJ</span>
-          <span className="hidden text-xs font-medium tracking-widest text-[var(--accent-bronze)] uppercase sm:inline">
-            akhiltj.in
-          </span>
-        </Link>
-
-        <nav className="site-nav" aria-label="Primary">
-          <button
-            className="menu-button"
-            type="button"
-            popoverTarget="site-menu"
-            popoverTargetAction="toggle"
-            aria-controls="site-menu"
-            aria-expanded={menuOpen}
-            onClick={handleMobileMenuClick}
-          >
-            {menuOpen ? <X size={16} aria-hidden="true" /> : <Menu size={16} aria-hidden="true" />}
-            <span>Menu</span>
-          </button>
-
-          <ul
-            ref={menuRef}
-            id="site-menu"
-            className="site-menu"
-          >
-            <li>
-              <Link
-                href={ROUTES.home}
-                className="nav-link"
-                aria-current={pathname === "/" ? "page" : undefined}
-              >
-                Home
-              </Link>
-            </li>
-            <li>
-              <Link
-                href={ROUTES.portfolio}
-                className="nav-link"
-                aria-current={pathname === "/portfolio" ? "page" : undefined}
-              >
-                Portfolio
-              </Link>
-            </li>
-            <li
-              ref={dropdownItemRef}
-              className="nav-dropdown"
-              onPointerEnter={(e) => {
-                if (
-                  isWide &&
-                  e.pointerType !== "touch" &&
-                  window.matchMedia("(hover: hover)").matches &&
-                  submenuRef.current &&
-                  Object.hasOwn(HTMLElement.prototype, "popover")
-                ) {
-                  try {
-                    if (!submenuRef.current.matches(":popover-open")) {
-                      hoverPreviewRef.current = true;
-                      (
-                        submenuRef.current as HTMLElement & {
-                          showPopover: (opts?: { source?: HTMLElement }) => void;
-                        }
-                      ).showPopover({ source: dropdownTriggerRef.current ?? undefined });
-                    }
-                  } catch {
-                    // Ignore unsupported source option
-                  }
-                }
-              }}
-              onPointerLeave={() => {
-                if (isWide && hoverPreviewRef.current && submenuRef.current) {
-                  try {
-                    submenuRef.current.hidePopover();
-                  } catch {
-                    // Ignore
-                  }
-                  hoverPreviewRef.current = false;
-                }
-              }}
-              onBlur={(e) => {
-                if (
-                  isWide &&
-                  dropdownItemRef.current &&
-                  e.relatedTarget instanceof Node &&
-                  !dropdownItemRef.current.contains(e.relatedTarget) &&
-                  submenuRef.current
-                ) {
-                  try {
-                    if (submenuRef.current.matches(":popover-open")) {
-                      submenuRef.current.hidePopover();
-                    }
-                  } catch {
-                    // Ignore
-                  }
-                }
-              }}
+    <header className="site-header no-print">
+      <div className={isAdminRoute ? "mx-auto max-w-7xl" : "brochure-container"}>
+        {/* Classic Museum Header Banner */}
+        <div className="museum-banner px-4 py-4 sm:px-6 sm:py-5">
+          <div className="flex flex-wrap items-center justify-between gap-4">
+            <Link
+              href={ROUTES.home}
+              onClick={() => setMobileOpen(false)}
+              className="flex items-center gap-3.5 text-white no-underline"
             >
-              <button
-                ref={dropdownTriggerRef}
-                className="dropdown-trigger"
-                type="button"
-                aria-expanded={submenuOpen}
-                aria-controls="careers-submenu"
-                aria-current={isCareersActive ? "page" : undefined}
-                popoverTarget={isWide ? "careers-submenu" : undefined}
-                onClick={handleSubmenuButtonClick}
+              <span
+                className="flex h-11 w-11 shrink-0 items-center justify-center rounded border border-[#6e7b72] bg-[#242826] font-editorial text-lg font-bold tracking-wide text-white"
+                aria-hidden="true"
               >
-                <span>Heritage Careers</span>
-                <ChevronDown size={15} aria-hidden="true" />
-              </button>
-              <ul ref={submenuRef} id="careers-submenu" className="dropdown-list">
-                {CAREERS_SUBMENU_LINKS.map((item) => (
-                  <li key={item.href}>
+                AT
+              </span>
+              <span>
+                <span className="block font-editorial text-lg font-bold tracking-wide text-white sm:text-xl">
+                  Akhil Thattaruparambil Jayan
+                </span>
+                <span className="block text-xs text-[var(--museum-banner-sub)]">
+                  Museology, Heritage Conservation &amp; International Careers · akhiltj.in
+                </span>
+              </span>
+            </Link>
+
+            <div className="hidden text-right text-xs text-[var(--museum-banner-sub)] sm:block">
+              <p className="font-semibold text-white">ICOM Individual Member</p>
+              <p className="mt-0.5">
+                <Link href={ROUTES.careersAccount} className="underline hover:text-white">
+                  Saved Jobs &amp; Alerts
+                </Link>
+                {" · "}
+                <Link href={ROUTES.resources} className="underline hover:text-white">
+                  Resources
+                </Link>
+              </p>
+            </div>
+          </div>
+        </div>
+
+        {/* Flat Single-Row Navigation Strip + Responsive Menu Toggle */}
+        <div className="museum-nav-strip">
+          <div className="flex items-center justify-between px-3 py-2 md:hidden">
+            <span className="text-xs font-semibold tracking-wider text-[var(--text-muted)] uppercase">
+              Navigation
+            </span>
+            <button
+              type="button"
+              onClick={() => setMobileOpen((prev) => !prev)}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-nav-list"
+              className="inline-flex items-center gap-1.5 rounded border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-semibold text-[var(--text-ink)]"
+            >
+              {mobileOpen ? <X size={15} aria-hidden="true" /> : <Menu size={15} aria-hidden="true" />}
+              <span>{mobileOpen ? "Close" : "Menu"}</span>
+            </button>
+          </div>
+
+          <nav aria-label="Primary">
+            {/* Desktop Flat Single-Row Navigation Tabs */}
+            <div className="hidden items-center justify-between md:flex">
+              <ul className="m-0 flex list-none flex-wrap p-0">
+                {PRIMARY_TABS.map((tab) => (
+                  <li key={tab.href}>
                     <Link
-                      href={item.href}
-                      className="nav-link"
-                      aria-current={pathname === item.href ? "page" : undefined}
+                      href={tab.href}
+                      className="museum-nav-link"
+                      aria-current={isTabActive(tab.href) ? "page" : undefined}
                     >
-                      {item.label}
+                      {tab.label}
                     </Link>
                   </li>
                 ))}
               </ul>
-            </li>
-            <li>
+
               <Link
-                href={ROUTES.cvBuilder}
-                className="nav-link"
-                aria-current={pathname === ROUTES.cvBuilder ? "page" : undefined}
+                href={ROUTES.resources}
+                className="px-4 text-xs font-semibold text-[var(--accent-bronze)] hover:text-[var(--text-ink)] hover:underline"
               >
-                CV Builder
+                Resources →
               </Link>
-            </li>
-            <li>
+            </div>
+
+            {/* Mobile Expanded Link Drawer */}
+            {mobileOpen ? (
+              <ul
+                id="mobile-nav-list"
+                className="m-0 list-none border-t border-[var(--border-stone)] bg-[var(--bg-surface)] p-2 md:hidden"
+              >
+                {[...PRIMARY_TABS, ...EXTRA_MOBILE_LINKS].map((item) => {
+                  const active = isTabActive(item.href);
+                  return (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        onClick={() => setMobileOpen(false)}
+                        aria-current={active ? "page" : undefined}
+                        className={`block rounded px-3 py-2 text-sm font-semibold ${
+                          active
+                            ? "bg-[var(--accent-forest)] text-white"
+                            : "text-[var(--text-ink)] hover:bg-[var(--bg-stone)]"
+                        }`}
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            ) : null}
+          </nav>
+        </div>
+
+        {/* Single-Line Latest Notification Strip (Public Pages) */}
+        {!isAdminRoute ? (
+          <div className="latest-notice-bar flex flex-wrap items-center justify-between gap-2 px-4 py-2 text-xs sm:px-6">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="notice-new-badge">Notice Board</span>
               <Link
-                href={ROUTES.employers}
-                className="nav-link"
-                aria-current={pathname === ROUTES.employers ? "page" : undefined}
+                href={ROUTES.jobs}
+                className="inline-flex items-center gap-1.5 font-medium text-[var(--text-ink)] hover:text-[var(--accent-forest)] hover:underline"
               >
-                For Employers
+                <Bell size={13} className="shrink-0 text-[var(--accent-bronze)]" aria-hidden="true" />
+                <span>
+                  Open calls, conservation fellowships &amp; international heritage job notifications
+                </span>
               </Link>
-            </li>
-          </ul>
-        </nav>
+            </div>
+            <Link
+              href={ROUTES.jobs}
+              className="font-semibold text-[var(--accent-bronze)] hover:text-[var(--text-ink)] hover:underline"
+            >
+              View Notifications →
+            </Link>
+          </div>
+        ) : null}
       </div>
     </header>
   );

@@ -11,6 +11,16 @@ import {
   Trash2,
 } from "lucide-react";
 import { OPPORTUNITY_TYPES, WORKPLACE_OPTIONS } from "@/lib/careers/validation";
+
+function toVacancySlug(title: string): string {
+  const base = title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 52);
+  const stamp = Math.random().toString(36).slice(2, 6);
+  return `${base || "heritage-notice"}-${stamp}`;
+}
 import { ROUTES } from "@/lib/routes";
 import {
   ADMIN_MODULES,
@@ -94,6 +104,8 @@ export function AdminDashboardClient({
 
   const [showVacancyForm, setShowVacancyForm] = useState(false);
   const [editingVacancy, setEditingVacancy] = useState<VacancyRow | null>(null);
+  const [quickPostOpen, setQuickPostOpen] = useState(true);
+  const [quickPostKey, setQuickPostKey] = useState(0);
 
   const loadModule = useCallback(async (slug: AdminModuleSlug) => {
     setLoading(true);
@@ -181,6 +193,9 @@ export function AdminDashboardClient({
     }
     setFeedback(successMsg);
     await loadModule(slug);
+    if (activeModule === "overview" && slug !== "overview") {
+      await loadModule("overview");
+    }
     return true;
   };
 
@@ -319,6 +334,155 @@ export function AdminDashboardClient({
                   <p className="font-mono-meta text-xs text-[var(--text-muted)]">Registered Users</p>
                   <p className="font-editorial mt-1 text-3xl font-bold">{overview.counts.users}</p>
                 </div>
+              </div>
+
+              {/* Quick Job Notification Publisher */}
+              <div className="rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-5">
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 className="font-editorial text-lg font-bold text-[var(--text-ink)]">
+                      Quick Post Job Notification
+                    </h3>
+                    <p className="text-xs text-[var(--text-muted)]">
+                      Publish a job, fellowship, internship, or museum circular directly to{" "}
+                      <code>/careers/jobs</code> in seconds.
+                    </p>
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setQuickPostOpen((v) => !v)}
+                    className="inline-flex items-center gap-1 rounded-md border border-[var(--border-strong)] bg-[var(--bg-stone)] px-3 py-1.5 text-xs font-semibold text-[var(--text-ink)]"
+                  >
+                    <Plus size={13} aria-hidden="true" />
+                    <span>{quickPostOpen ? "Hide Quick Form" : "Post New Notification"}</span>
+                  </button>
+                </div>
+
+                {quickPostOpen ? (
+                  <form
+                    key={quickPostKey}
+                    className="mt-4 grid gap-3 border-t border-[var(--border-stone)] pt-4 sm:grid-cols-2"
+                    onSubmit={async (e) => {
+                      e.preventDefault();
+                      const fd = new FormData(e.currentTarget);
+                      const title = String(fd.get("title") || "").trim();
+                      const details = String(fd.get("details") || "").trim();
+                      const saveAsDraft = fd.get("save_draft") === "on";
+                      const summary = details.length > 260 ? `${details.slice(0, 257)}...` : details;
+
+                      const ok = await mutateResource(
+                        "vacancies",
+                        "POST",
+                        {
+                          slug: toVacancySlug(title),
+                          title,
+                          institution_name_override:
+                            String(fd.get("institution_name_override") || "").trim() || null,
+                          category_id: String(fd.get("category_id")),
+                          opportunity_type: String(fd.get("opportunity_type")),
+                          workplace_type: String(fd.get("workplace_type")),
+                          country: String(fd.get("country") || "").trim(),
+                          deadline_at: String(fd.get("deadline_at") || "").trim() || null,
+                          is_rolling_deadline: fd.get("is_rolling_deadline") === "on",
+                          official_apply_url: String(fd.get("official_apply_url") || "").trim(),
+                          summary,
+                          description: details,
+                          is_sponsored: false,
+                          status: saveAsDraft ? "draft" : "published",
+                        },
+                        saveAsDraft
+                          ? "Notification saved as draft."
+                          : "Job notification published live to /careers/jobs!"
+                      );
+                      if (ok) {
+                        setQuickPostKey((k) => k + 1);
+                      }
+                    }}
+                  >
+                    <input
+                      name="title"
+                      required
+                      minLength={4}
+                      placeholder="Notification Title (e.g. Manuscript Conservation Fellow)"
+                      className="field-control sm:col-span-2"
+                    />
+                    <input
+                      name="institution_name_override"
+                      placeholder="Organization / Museum / University Name"
+                      className="field-control"
+                    />
+                    <input
+                      name="country"
+                      required
+                      minLength={2}
+                      placeholder="Country (e.g. India, Germany, UK)"
+                      className="field-control"
+                    />
+                    <select
+                      name="category_id"
+                      defaultValue={categories[0]?.id ?? ""}
+                      required
+                      className="field-control"
+                    >
+                      {categories.map((c) => (
+                        <option key={c.id} value={c.id}>
+                          {c.name}
+                        </option>
+                      ))}
+                    </select>
+                    <div className="grid grid-cols-2 gap-2">
+                      <select name="opportunity_type" defaultValue="job" className="field-control">
+                        {OPPORTUNITY_TYPES.map((o) => (
+                          <option key={o.value} value={o.value}>
+                            {o.shortLabel}
+                          </option>
+                        ))}
+                      </select>
+                      <select name="workplace_type" defaultValue="onsite" className="field-control">
+                        {WORKPLACE_OPTIONS.map((w) => (
+                          <option key={w.value} value={w.value}>
+                            {w.label}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                    <input
+                      name="official_apply_url"
+                      type="url"
+                      required
+                      placeholder="https://official-circular-or-apply-link.org"
+                      className="field-control"
+                    />
+                    <input name="deadline_at" type="date" aria-label="Deadline date" className="field-control" />
+                    <textarea
+                      name="details"
+                      rows={3}
+                      required
+                      minLength={30}
+                      placeholder="Brief notification summary & eligibility details (30+ chars)..."
+                      className="field-control sm:col-span-2"
+                    />
+                    <div className="flex flex-wrap items-center justify-between gap-3 sm:col-span-2">
+                      <div className="flex flex-wrap gap-4 text-xs text-[var(--text-ink)]">
+                        <label className="inline-flex items-center gap-1.5">
+                          <input type="checkbox" name="is_rolling_deadline" />
+                          <span>Rolling / no fixed deadline</span>
+                        </label>
+                        <label className="inline-flex items-center gap-1.5">
+                          <input type="checkbox" name="save_draft" />
+                          <span>Save as draft only</span>
+                        </label>
+                      </div>
+                      <button
+                        type="submit"
+                        className="inline-flex items-center gap-1.5 rounded-md bg-[var(--accent-forest)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-forest-hover)]"
+                      >
+                        <Plus size={14} aria-hidden="true" />
+                        <span>Publish Job Notification</span>
+                      </button>
+                    </div>
+                  </form>
+                ) : null}
               </div>
 
               <AdminTable
