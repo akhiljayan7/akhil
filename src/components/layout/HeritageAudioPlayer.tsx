@@ -167,71 +167,76 @@ export function HeritageAudioPlayer() {
         aria-pressed={isPlaying}
         aria-label={
           isPlaying
-            ? `Music playing (${currentTrack.title}). Click disk to crack and stop music.`
-            : "Music off. Click disk to play Kerala heritage music."
+            ? `Kerala heritage audio: ${currentTrack.title}. Press to pause audio.`
+            : "Kerala heritage audio: off. Press to play audio."
         }
         title={
           isPlaying
-            ? `Playing: ${currentTrack.title} — Click to crack & stop`
-            : "Click disk to play Kerala heritage music"
+            ? `Kerala heritage audio: ${currentTrack.title}`
+            : "Kerala heritage audio: off"
         }
-        className={`group relative flex h-12 w-12 items-center justify-center rounded-full shadow-md transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black ${
-          isCrackingAnim ? "vinyl-crack-shake" : "hover:scale-105 active:scale-95"
+        className={`frosted-pill group relative inline-flex h-12 items-center gap-2 rounded-full pr-3.5 pl-1 shadow-sm transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black ${
+          isCrackingAnim ? "vinyl-crack-shake" : "hover:scale-[1.02] active:scale-95"
         }`}
       >
-        <svg
-          viewBox="0 0 64 64"
-          className={`h-12 w-12 ${isPlaying ? "vinyl-spinning" : ""} ${
-            isCracked ? "opacity-85" : "opacity-100"
-          }`}
-          aria-hidden="true"
-        >
-          <circle cx="32" cy="32" r="30" fill="#121212" stroke="#2c2c2c" strokeWidth="1.5" />
-          <circle cx="32" cy="32" r="24" fill="none" stroke="#262626" strokeWidth="1" />
-          <circle cx="32" cy="32" r="19" fill="none" stroke="#2e2e2e" strokeWidth="1" />
-          <circle cx="32" cy="32" r="14" fill="none" stroke="#262626" strokeWidth="0.9" />
-          <path
-            d="M 16 14 A 24 24 0 0 1 48 14"
-            fill="none"
-            stroke="rgba(255,255,255,0.22)"
-            strokeWidth="2"
-            strokeLinecap="round"
-          />
-          <path
-            d="M 16 50 A 24 24 0 0 0 48 50"
-            fill="none"
-            stroke="rgba(255,255,255,0.14)"
-            strokeWidth="1.5"
-            strokeLinecap="round"
-          />
-          <circle cx="32" cy="32" r="9.5" fill="#f5f5f5" />
-          <circle cx="32" cy="32" r="2.6" fill="#121212" />
-        </svg>
-
-        {isCracked ? (
+        <span className="relative flex h-10 w-10 shrink-0 items-center justify-center">
           <svg
             viewBox="0 0 64 64"
-            className="pointer-events-none absolute inset-0 h-12 w-12"
+            className={`h-10 w-10 ${isPlaying ? "vinyl-spinning" : ""} ${
+              isCracked ? "opacity-85" : "opacity-100"
+            }`}
             aria-hidden="true"
           >
+            <circle cx="32" cy="32" r="30" fill="#121212" stroke="#2c2c2c" strokeWidth="1.5" />
+            <circle cx="32" cy="32" r="24" fill="none" stroke="#262626" strokeWidth="1" />
+            <circle cx="32" cy="32" r="19" fill="none" stroke="#2e2e2e" strokeWidth="1" />
+            <circle cx="32" cy="32" r="14" fill="none" stroke="#262626" strokeWidth="0.9" />
             <path
-              d="M 13 11 L 27 25 L 22 33 L 38 41 L 34 48 L 51 54"
+              d="M 16 14 A 24 24 0 0 1 48 14"
               fill="none"
-              stroke="#ffffff"
-              strokeWidth="2.8"
+              stroke="rgba(255,255,255,0.22)"
+              strokeWidth="2"
               strokeLinecap="round"
-              strokeLinejoin="round"
             />
             <path
-              d="M 13 11 L 27 25 L 22 33 L 38 41 L 34 48 L 51 54"
+              d="M 16 50 A 24 24 0 0 0 48 50"
               fill="none"
-              stroke="#000000"
-              strokeWidth="1.2"
+              stroke="rgba(255,255,255,0.14)"
+              strokeWidth="1.5"
               strokeLinecap="round"
-              strokeLinejoin="round"
             />
+            <circle cx="32" cy="32" r="9.5" fill="#f5f5f5" />
+            <circle cx="32" cy="32" r="2.6" fill="#121212" />
           </svg>
-        ) : null}
+
+          {isCracked ? (
+            <svg
+              viewBox="0 0 64 64"
+              className="pointer-events-none absolute inset-0 h-10 w-10"
+              aria-hidden="true"
+            >
+              <path
+                d="M 13 11 L 27 25 L 22 33 L 38 41 L 34 48 L 51 54"
+                fill="none"
+                stroke="#ffffff"
+                strokeWidth="2.8"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M 13 11 L 27 25 L 22 33 L 38 41 L 34 48 L 51 54"
+                fill="none"
+                stroke="#000000"
+                strokeWidth="1.2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+          ) : null}
+        </span>
+        <span className="text-xs font-semibold text-black whitespace-nowrap">
+          {isPlaying ? "Audio: on" : "Audio: off"}
+        </span>
       </button>
     </div>
   );
