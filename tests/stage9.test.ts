@@ -103,7 +103,7 @@ describe("Stage 9 Platform QA, SEO & Security Regression Audit", () => {
   it("includes all generated heritage images and atmospheric effects cleanly", () => {
     const expectedImages = [
       "akhil-portrait.jpg",
-      "akhiltj-logo.png",
+      "akhiltj-mark.png",
       "hero-vazhachal-rainforest.jpg",
       "conservation-manuscripts-studio.jpg",
       "heritage-museum-gallery.jpg",

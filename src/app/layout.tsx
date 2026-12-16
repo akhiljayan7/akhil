@@ -19,7 +19,7 @@ export const metadata: Metadata = {
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
-      { url: "/images/akhiltj-logo.png", sizes: "512x512", type: "image/png" },
+      { url: "/images/akhiltj-mark.png", sizes: "512x512", type: "image/png" },
     ],
     apple: "/apple-icon.png",
   },
@@ -32,10 +32,10 @@ export const metadata: Metadata = {
       "Personal museology portfolio and international recruitment platform for museums, archaeology, conservation, archives, and cultural heritage.",
     images: [
       {
-        url: "/images/akhiltj-logo.png",
+        url: "/images/akhiltj-mark.png",
         width: 512,
         height: 512,
-        alt: "akhiltj.in — Akhil TJ Museum & Heritage Careers Emblem",
+        alt: "akhiltj.in — ATJ Brand Logo",
       },
     ],
   },
@@ -44,7 +44,7 @@ export const metadata: Metadata = {
     title: "Akhil TJ — Museologist & International Heritage Careers",
     description:
       "Official museology portfolio and international museum & heritage careers platform on akhiltj.in.",
-    images: ["/images/akhiltj-logo.png"],
+    images: ["/images/akhiltj-mark.png"],
   },
 };
 

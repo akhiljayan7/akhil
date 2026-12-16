@@ -6,11 +6,11 @@ interface BrandMarkProps {
 export function BrandMark({ size = 40, className = "" }: BrandMarkProps) {
   return (
     <img
-      src="/images/akhiltj-logo.png"
-      alt="akhiltj.in — Akhil TJ Museum & Heritage Emblem"
+      src="/icon.svg"
+      alt="akhiltj.in — ATJ Brand Logo"
       width={size}
       height={size}
-      className={`shrink-0 rounded-full border border-[#d4a853]/60 bg-[#0f3d32] object-cover shadow-xs ${className}`}
+      className={`shrink-0 rounded-[25%] shadow-xs ${className}`}
       style={{ width: size, height: size }}
     />
   );

@@ -48,14 +48,14 @@ export function SiteHeader() {
           onClick={() => setMobileOpen(false)}
           className="frosted-pill pointer-events-auto flex shrink-0 items-center gap-2.5 rounded-[12px] p-1 text-black no-underline md:pr-3.5"
         >
-          <span className="flex shrink-0 items-center">
+          <span className="flex shrink-0 items-center gap-1.5">
             <BrandMark size={38} />
             <img
               src={VERIFIED_PORTFOLIO.portraitImage}
               alt="Akhil Thattaruparambil Jayan"
               width={38}
               height={38}
-              className="-ml-2 h-[38px] w-[38px] shrink-0 rounded-full border-2 border-white object-cover shadow-xs"
+              className="h-[38px] w-[38px] shrink-0 rounded-full border border-black/[0.08] object-cover shadow-xs"
             />
           </span>
           <span className="hidden md:block">
