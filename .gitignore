@@ -29,8 +29,12 @@ coverage/
 playwright-report/
 test-results/
 
-# Vercel local state
+# Vercel & Cloudflare local state
 .vercel
+.open-next/
+.wrangler/
+.dev.vars
+.dev.vars.*
 
 # Private user documents (never commit raw CVs, certificates, or unpublished drafts)
 private-docs/

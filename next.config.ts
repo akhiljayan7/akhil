@@ -1,4 +1,9 @@
 import type { NextConfig } from "next";
+import { initOpenNextCloudflareForDev } from "@opennextjs/cloudflare";
+
+if (process.env.npm_lifecycle_event === "dev" || process.argv.includes("dev")) {
+  void initOpenNextCloudflareForDev();
+}
 
 const securityHeaders = [
   {
