@@ -24,7 +24,7 @@ export function SiteFooter() {
 
   return (
     <>
-      <footer className="site-footer no-print mx-auto w-full max-w-[1440px] px-5 pt-10 pb-14">
+      <footer className="site-footer no-print mx-auto w-full max-w-[1440px] px-5 pt-10 pb-24">
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
           <Link
             href={ROUTES.home}
@@ -35,7 +35,7 @@ export function SiteFooter() {
 
           <nav
             aria-label="Footer"
-            className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 sm:gap-y-2"
+            className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 sm:gap-y-2 sm:pr-36"
           >
             <a
               href={`mailto:${VERIFIED_PORTFOLIO.contact.email}`}

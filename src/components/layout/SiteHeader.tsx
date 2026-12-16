@@ -41,11 +41,11 @@ export function SiteHeader() {
   return (
     <header className="site-header pointer-events-none no-print px-5 pt-5">
       <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4">
-        {/* Top-Left: Circular 41px Avatar + Stacked Name & Title (Hidden Title on Narrow Mobile like reference) */}
+        {/* Top-Left: Circular 41px Avatar + Stacked Name & Title */}
         <Link
           href={ROUTES.home}
           onClick={() => setMobileOpen(false)}
-          className="pointer-events-auto flex shrink-0 items-center gap-2.5 text-black no-underline"
+          className="frosted-pill pointer-events-auto flex shrink-0 items-center gap-2.5 rounded-[12px] p-1 text-black no-underline md:pr-3"
         >
           <img
             src={VERIFIED_PORTFOLIO.portraitImage}
