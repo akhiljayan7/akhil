@@ -12,7 +12,7 @@ import {
 } from "lucide-react";
 import { getDeadlineStatus, isSafeHttpUrl, OPPORTUNITY_TYPES } from "@/lib/careers/validation";
 import { getPublishedVacancyBySlug } from "@/lib/careers/vacancies-repository";
-import { ROUTES } from "@/lib/routes";
+import { ROUTES, SITE_URL } from "@/lib/routes";
 
 interface VacancyDetailProps {
   params: Promise<{ slug: string }>;
@@ -27,6 +27,9 @@ export async function generateMetadata({ params }: VacancyDetailProps): Promise<
   return {
     title: `${vacancy.title} — Heritage Careers`,
     description: vacancy.summary,
+    alternates: {
+      canonical: `${SITE_URL}${ROUTES.jobs}/${vacancy.slug}`,
+    },
   };
 }
 
@@ -43,9 +46,36 @@ export default async function VacancyDetailPage({ params }: VacancyDetailProps) 
   const opportunityMeta = OPPORTUNITY_TYPES.find((o) => o.value === vacancy.opportunity_type);
   const deadline = getDeadlineStatus(vacancy.deadline_at, vacancy.is_rolling_deadline);
   const safeApplyUrl = isSafeHttpUrl(vacancy.official_apply_url);
+  const jobPostingJsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "JobPosting",
+    title: vacancy.title,
+    description: vacancy.description || vacancy.summary,
+    datePosted: vacancy.published_at || vacancy.created_at,
+    validThrough: vacancy.deadline_at || undefined,
+    employmentType: vacancy.opportunity_type.toUpperCase(),
+    hiringOrganization: {
+      "@type": "Organization",
+      name: institutionName,
+    },
+    jobLocationType: vacancy.workplace_type === "remote" ? "TELECOMMUTE" : undefined,
+    jobLocation: {
+      "@type": "Place",
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: vacancy.city || undefined,
+        addressCountry: vacancy.country,
+      },
+    },
+    url: `${SITE_URL}${ROUTES.jobs}/${vacancy.slug}`,
+  }).replace(/</g, "\\u003c");
 
   return (
     <main className="mx-auto max-w-5xl px-5 py-10 sm:px-10 sm:py-14">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jobPostingJsonLd }}
+      />
       <nav aria-label="Breadcrumbs" className="breadcrumb mb-6">
         <ol>
           <li>

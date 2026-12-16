@@ -4,12 +4,16 @@ import { AtmosphereProvider } from "@/components/layout/AtmosphericEffects";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { AdSenseScript } from "@/components/monetisation/AdSenseScript";
+import { VERIFIED_PORTFOLIO } from "@/data/verified-profile";
 import { getAtmosphereDefaults } from "@/lib/monetisation/repository";
-import { SITE_URL } from "@/lib/routes";
+import { ROUTES, SITE_URL } from "@/lib/routes";
 import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
+  alternates: {
+    canonical: "./",
+  },
   title: {
     default: "Akhil T J — Museologist & International Heritage Careers | akhiltj.in",
     template: "%s | akhiltj.in",
@@ -54,10 +58,43 @@ export default async function RootLayout({
   children: React.ReactNode;
 }>) {
   const atmosphere = await getAtmosphereDefaults();
+  const structuredData = [
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      name: "Akhil T J",
+      alternateName: "Akhil T J Digital Platform",
+      url: SITE_URL,
+      potentialAction: {
+        "@type": "SearchAction",
+        target: `${SITE_URL}${ROUTES.jobs}?q={search_term_string}`,
+        "query-input": "required name=search_term_string",
+      },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      name: VERIFIED_PORTFOLIO.fullName,
+      alternateName: VERIFIED_PORTFOLIO.shortName,
+      url: `${SITE_URL}${ROUTES.portfolio}`,
+      image: `${SITE_URL}${VERIFIED_PORTFOLIO.portraitImage}`,
+      jobTitle: "Museologist & Heritage Professional",
+      memberOf: {
+        "@type": "Organization",
+        name: "International Council of Museums (ICOM)",
+      },
+      sameAs: [VERIFIED_PORTFOLIO.contact.linkedinUrl, VERIFIED_PORTFOLIO.contact.instagramUrl],
+    },
+  ];
+  const jsonLd = JSON.stringify(structuredData).replace(/</g, "\\u003c");
 
   return (
     <html lang="en" data-scene-palette={atmosphere.defaultPalette}>
       <body className="flex min-h-dvh flex-col antialiased">
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: jsonLd }}
+        />
         <AdSenseScript />
         <AtmosphereProvider
           defaultPalette={atmosphere.defaultPalette}
