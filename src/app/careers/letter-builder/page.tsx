@@ -11,20 +11,19 @@ export const metadata: Metadata = {
 
 export default function LetterBuilderPage() {
   return (
-    <main className="mx-auto max-w-7xl px-5 py-10 sm:px-10 sm:py-14">
-      <div className="no-print mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-stone)] pb-6">
-        <div>
-          <h1 className="gallery-display text-[var(--text-ink)]">
-            Application Letter &amp; Statement Builder
+    <main className="mx-auto max-w-[1440px] bg-white px-5 py-12 text-black sm:py-16">
+      <div className="no-print mb-10 flex flex-wrap items-end justify-between gap-6">
+        <div className="max-w-3xl">
+          <h1 className="studio-statement text-black">
+            Application letter builder.{" "}
+            <span className="text-[#6e6e6e]">
+              Cover letters, FSJ/BFD motivation letters, Statements of Purpose &amp; emails.
+            </span>
           </h1>
-          <p className="mt-2 max-w-2xl text-sm text-[var(--text-muted)]">
-            Craft formal cover letters, scholarship or FSJ/BFD motivation letters, Statements of
-            Purpose, and direct emails with real-time word count and PDF export.
-          </p>
         </div>
         <Link
           href={ROUTES.cvBuilder}
-          className="border border-[var(--border-strong)] bg-transparent px-4 py-2 text-xs font-medium text-[var(--text-ink)] hover:border-[var(--text-ink)]"
+          className="rounded-[10px] border border-black/15 bg-white px-4 py-2.5 text-xs font-medium text-black no-underline transition hover:border-black"
         >
           Switch to CV Builder →
         </Link>

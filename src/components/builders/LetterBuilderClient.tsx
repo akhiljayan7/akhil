@@ -104,11 +104,11 @@ export function LetterBuilderClient() {
         {/* Left: Structured Letter Editor */}
         <section
           aria-labelledby={`tab-${variant}`}
-          className="no-print space-y-4 rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] p-6 lg:col-span-5"
+          className="no-print space-y-4 rounded-[12px] border border-black/[0.06] bg-[#fafafa] p-6 lg:col-span-5"
         >
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label htmlFor="lt-senderName" className="block text-xs font-semibold uppercase">
+              <label htmlFor="lt-senderName" className="block text-xs font-medium text-[#6e6e6e]">
                 Your Name
               </label>
               <input
@@ -120,7 +120,7 @@ export function LetterBuilderClient() {
               />
             </div>
             <div>
-              <label htmlFor="lt-date" className="block text-xs font-semibold uppercase">
+              <label htmlFor="lt-date" className="block text-xs font-medium text-[#6e6e6e]">
                 Date
               </label>
               <input
@@ -132,7 +132,7 @@ export function LetterBuilderClient() {
               />
             </div>
             <div>
-              <label htmlFor="lt-senderEmail" className="block text-xs font-semibold uppercase">
+              <label htmlFor="lt-senderEmail" className="block text-xs font-medium text-[#6e6e6e]">
                 Your Email
               </label>
               <input
@@ -144,7 +144,7 @@ export function LetterBuilderClient() {
               />
             </div>
             <div>
-              <label htmlFor="lt-senderLocation" className="block text-xs font-semibold uppercase">
+              <label htmlFor="lt-senderLocation" className="block text-xs font-medium text-[#6e6e6e]">
                 Your City / Country
               </label>
               <input
@@ -159,7 +159,7 @@ export function LetterBuilderClient() {
 
           <div className="grid gap-3 border-t border-[var(--border-stone)] pt-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="lt-recipient" className="block text-xs font-semibold uppercase">
+              <label htmlFor="lt-recipient" className="block text-xs font-medium text-[#6e6e6e]">
                 Recipient / Committee
               </label>
               <input
@@ -171,7 +171,7 @@ export function LetterBuilderClient() {
               />
             </div>
             <div>
-              <label htmlFor="lt-inst" className="block text-xs font-semibold uppercase">
+              <label htmlFor="lt-inst" className="block text-xs font-medium text-[#6e6e6e]">
                 Institution
               </label>
               <input
@@ -183,7 +183,7 @@ export function LetterBuilderClient() {
               />
             </div>
             <div className="sm:col-span-2">
-              <label htmlFor="lt-instAddr" className="block text-xs font-semibold uppercase">
+              <label htmlFor="lt-instAddr" className="block text-xs font-medium text-[#6e6e6e]">
                 {variant === "application_email"
                   ? "Recipient Email Address"
                   : "Institution Address"}
@@ -197,7 +197,7 @@ export function LetterBuilderClient() {
               />
             </div>
             <div className="sm:col-span-2">
-              <label htmlFor="lt-subject" className="block text-xs font-semibold uppercase">
+              <label htmlFor="lt-subject" className="block text-xs font-medium text-[#6e6e6e]">
                 Subject / Reference Line
               </label>
               <input
@@ -212,7 +212,7 @@ export function LetterBuilderClient() {
 
           <div className="space-y-3 border-t border-[var(--border-stone)] pt-4">
             <div>
-              <label htmlFor="lt-salutation" className="block text-xs font-semibold uppercase">
+              <label htmlFor="lt-salutation" className="block text-xs font-medium text-[#6e6e6e]">
                 Salutation
               </label>
               <input
@@ -224,7 +224,7 @@ export function LetterBuilderClient() {
               />
             </div>
             <div>
-              <label htmlFor="lt-open" className="block text-xs font-semibold uppercase">
+              <label htmlFor="lt-open" className="block text-xs font-medium text-[#6e6e6e]">
                 Opening Paragraph
               </label>
               <textarea
@@ -236,7 +236,7 @@ export function LetterBuilderClient() {
               />
             </div>
             <div>
-              <label htmlFor="lt-fit" className="block text-xs font-semibold uppercase">
+              <label htmlFor="lt-fit" className="block text-xs font-medium text-[#6e6e6e]">
                 Experience &amp; Alignment
               </label>
               <textarea
@@ -248,7 +248,7 @@ export function LetterBuilderClient() {
               />
             </div>
             <div>
-              <label htmlFor="lt-res" className="block text-xs font-semibold uppercase">
+              <label htmlFor="lt-res" className="block text-xs font-medium text-[#6e6e6e]">
                 {variant === "statement_of_purpose"
                   ? "Research Methodology & Host Fit"
                   : variant === "application_email"
@@ -264,7 +264,7 @@ export function LetterBuilderClient() {
               />
             </div>
             <div>
-              <label htmlFor="lt-close" className="block text-xs font-semibold uppercase">
+              <label htmlFor="lt-close" className="block text-xs font-medium text-[#6e6e6e]">
                 Closing Paragraph
               </label>
               <textarea
@@ -276,7 +276,7 @@ export function LetterBuilderClient() {
               />
             </div>
             <div>
-              <label htmlFor="lt-signoff" className="block text-xs font-semibold uppercase">
+              <label htmlFor="lt-signoff" className="block text-xs font-medium text-[#6e6e6e]">
                 Sign-off
               </label>
               <input
@@ -292,9 +292,9 @@ export function LetterBuilderClient() {
 
         {/* Right: Live Printable Preview */}
         <div className="space-y-4 lg:sticky lg:top-24 lg:col-span-7">
-          <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border-stone)] bg-[var(--bg-stone)] px-4 py-3">
-            <span className="font-mono-meta text-xs font-semibold text-[var(--text-ink)]">
-              LIVE PREVIEW · {bodyWordCount} WORDS
+          <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-[12px] border border-black/[0.06] bg-[#f5f5f5] px-4 py-3">
+            <span className="text-xs font-medium text-black tabular-nums">
+              Live preview · {bodyWordCount} words
             </span>
             <BuilderActionsBar
               getPlainText={() => formatLetterAsPlainText(variant, doc)}
@@ -308,11 +308,11 @@ export function LetterBuilderClient() {
           <article
             id="builder-print-sheet"
             aria-label="Live Letter Preview"
-            className="rounded-xl border border-[var(--border-strong)] bg-white p-8 text-sm leading-relaxed text-[#181b16] shadow-sm sm:p-12"
+            className="rounded-[12px] border border-black/[0.08] bg-white p-8 text-sm leading-relaxed text-black sm:p-12"
           >
             {variant === "application_email" ? (
               <div className="space-y-5">
-                <div className="space-y-1.5 rounded-lg border border-[#ded7c9] bg-[#faf8f4] p-4 font-mono-meta text-xs">
+                <div className="space-y-1.5 rounded-[10px] border border-black/[0.06] bg-[#fafafa] p-4 text-xs">
                   <p>
                     <strong>To:</strong> {doc.institutionAddress || doc.institutionName}
                   </p>
@@ -331,29 +331,31 @@ export function LetterBuilderClient() {
                 <div>
                   <p>{doc.signOff}</p>
                   <p className="mt-2 font-semibold">{doc.senderName}</p>
-                  <p className="text-xs text-[#52574d]">
+                  <p className="text-xs text-[#6e6e6e]">
                     {doc.senderEmail} · {doc.senderPhone} · {doc.senderLocation}
                   </p>
                 </div>
               </div>
             ) : (
               <div className="space-y-5">
-                <header className="border-b border-[#ded7c9] pb-4">
-                  <h2 className="font-editorial text-2xl font-bold">{doc.senderName}</h2>
-                  <p className="text-xs text-[#52574d]">
+                <header className="border-b border-black/[0.08] pb-4">
+                  <h2 className="text-2xl font-semibold tracking-[-0.03em] text-black">
+                    {doc.senderName}
+                  </h2>
+                  <p className="text-xs text-[#6e6e6e]">
                     {doc.senderLocation} · {doc.senderEmail} · {doc.senderPhone}
                   </p>
                 </header>
 
-                <p className="font-mono-meta text-xs text-[#52574d]">{doc.dateText}</p>
+                <p className="text-xs text-[#6e6e6e] tabular-nums">{doc.dateText}</p>
 
                 <div className="text-xs leading-snug">
-                  <p className="font-semibold">{doc.recipientNameOrCommittee}</p>
+                  <p className="font-semibold text-black">{doc.recipientNameOrCommittee}</p>
                   <p>{doc.institutionName}</p>
-                  <p className="text-[#52574d]">{doc.institutionAddress}</p>
+                  <p className="text-[#6e6e6e]">{doc.institutionAddress}</p>
                 </div>
 
-                <p className="font-semibold text-[#1e3a2b]">Re: {doc.subjectLine}</p>
+                <p className="font-semibold text-black">Re: {doc.subjectLine}</p>
 
                 <p>{doc.salutation}</p>
                 <p>{doc.openingParagraph}</p>

@@ -46,10 +46,10 @@ export function BuilderActionsBar({
         <button
           type="button"
           onClick={() => void handleCopy()}
-          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--text-ink)] hover:border-[var(--accent-forest)]"
+          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-[10px] border border-black/15 bg-white px-4 py-2 text-xs font-medium text-black hover:border-black"
         >
           {copied ? (
-            <Check size={14} className="text-[var(--accent-forest)]" aria-hidden="true" />
+            <Check size={14} className="text-black" aria-hidden="true" />
           ) : (
             <Copy size={14} aria-hidden="true" />
           )}
@@ -59,7 +59,7 @@ export function BuilderActionsBar({
         <button
           type="button"
           onClick={() => window.print()}
-          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-md bg-[var(--accent-forest)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-forest-hover)]"
+          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-[10px] bg-black px-4 py-2 text-xs font-medium text-white transition hover:bg-black/80"
         >
           <Printer size={14} aria-hidden="true" />
           <span>Export PDF</span>
@@ -69,7 +69,7 @@ export function BuilderActionsBar({
           type="button"
           disabled={saving}
           onClick={() => void handleSave()}
-          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--text-ink)] hover:border-[var(--accent-forest)] disabled:opacity-50"
+          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-[10px] border border-black/15 bg-white px-4 py-2 text-xs font-medium text-black hover:border-black disabled:opacity-50"
         >
           <Save size={14} aria-hidden="true" />
           <span>{saving ? "Saving..." : "Save Draft"}</span>
@@ -81,7 +81,7 @@ export function BuilderActionsBar({
             onReset();
             setStatusMessage("Template reset to sample structure.");
           }}
-          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-md border border-transparent px-3 py-2 text-xs font-medium text-[var(--text-muted)] hover:bg-[var(--bg-stone)] hover:text-[var(--text-ink)]"
+          className="inline-flex min-h-[42px] items-center gap-1.5 rounded-[10px] px-3 py-2 text-xs font-medium text-[#6e6e6e] hover:bg-[#f5f5f5] hover:text-black"
         >
           <RotateCcw size={14} aria-hidden="true" />
           <span>Reset</span>

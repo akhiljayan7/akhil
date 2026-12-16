@@ -114,11 +114,11 @@ export function CvBuilderClient() {
         {/* Left: Structured Editable Form */}
         <section
           aria-labelledby={`tab-${variant}`}
-          className="no-print space-y-6 rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] p-6 lg:col-span-5"
+          className="no-print space-y-6 rounded-[12px] border border-black/[0.06] bg-[#fafafa] p-6 lg:col-span-5"
         >
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
-              <label htmlFor="cv-fullName" className="block text-xs font-semibold uppercase">
+              <label htmlFor="cv-fullName" className="block text-xs font-medium text-[#6e6e6e]">
                 Full Name
               </label>
               <input
@@ -131,7 +131,7 @@ export function CvBuilderClient() {
             </div>
 
             <div className="sm:col-span-2">
-              <label htmlFor="cv-headline" className="block text-xs font-semibold uppercase">
+              <label htmlFor="cv-headline" className="block text-xs font-medium text-[#6e6e6e]">
                 Professional Headline
               </label>
               <input
@@ -144,7 +144,7 @@ export function CvBuilderClient() {
             </div>
 
             <div>
-              <label htmlFor="cv-email" className="block text-xs font-semibold uppercase">
+              <label htmlFor="cv-email" className="block text-xs font-medium text-[#6e6e6e]">
                 Email
               </label>
               <input
@@ -157,7 +157,7 @@ export function CvBuilderClient() {
             </div>
 
             <div>
-              <label htmlFor="cv-phone" className="block text-xs font-semibold uppercase">
+              <label htmlFor="cv-phone" className="block text-xs font-medium text-[#6e6e6e]">
                 Phone
               </label>
               <input
@@ -170,7 +170,7 @@ export function CvBuilderClient() {
             </div>
 
             <div>
-              <label htmlFor="cv-location" className="block text-xs font-semibold uppercase">
+              <label htmlFor="cv-location" className="block text-xs font-medium text-[#6e6e6e]">
                 Location
               </label>
               <input
@@ -183,7 +183,7 @@ export function CvBuilderClient() {
             </div>
 
             <div>
-              <label htmlFor="cv-link" className="block text-xs font-semibold uppercase">
+              <label htmlFor="cv-link" className="block text-xs font-medium text-[#6e6e6e]">
                 Portfolio / LinkedIn
               </label>
               <input
@@ -197,7 +197,7 @@ export function CvBuilderClient() {
           </div>
 
           <div>
-            <label htmlFor="cv-summary" className="block text-xs font-semibold uppercase">
+            <label htmlFor="cv-summary" className="block text-xs font-medium text-[#6e6e6e]">
               Profile / Research Summary
             </label>
             <textarea
@@ -395,7 +395,7 @@ export function CvBuilderClient() {
 
           <div className="space-y-4 border-t border-[var(--border-stone)] pt-4">
             <div>
-              <label htmlFor="cv-special" className="block text-xs font-semibold uppercase">
+              <label htmlFor="cv-special" className="block text-xs font-medium text-[#6e6e6e]">
                 {currentMeta.specialFieldLabel}
               </label>
               <textarea
@@ -408,7 +408,7 @@ export function CvBuilderClient() {
             </div>
 
             <div>
-              <label htmlFor="cv-pubs" className="block text-xs font-semibold uppercase">
+              <label htmlFor="cv-pubs" className="block text-xs font-medium text-[#6e6e6e]">
                 {currentMeta.publicationsFieldLabel}
               </label>
               <textarea
@@ -421,7 +421,7 @@ export function CvBuilderClient() {
             </div>
 
             <div>
-              <label htmlFor="cv-skills" className="block text-xs font-semibold uppercase">
+              <label htmlFor="cv-skills" className="block text-xs font-medium text-[#6e6e6e]">
                 Skills &amp; Software
               </label>
               <textarea
@@ -434,7 +434,7 @@ export function CvBuilderClient() {
             </div>
 
             <div>
-              <label htmlFor="cv-languages" className="block text-xs font-semibold uppercase">
+              <label htmlFor="cv-languages" className="block text-xs font-medium text-[#6e6e6e]">
                 Languages (CEFR)
               </label>
               <input
@@ -447,7 +447,7 @@ export function CvBuilderClient() {
             </div>
 
             <div>
-              <label htmlFor="cv-refs" className="block text-xs font-semibold uppercase">
+              <label htmlFor="cv-refs" className="block text-xs font-medium text-[#6e6e6e]">
                 References
               </label>
               <input
@@ -463,9 +463,9 @@ export function CvBuilderClient() {
 
         {/* Right: Live Printable A4 Preview */}
         <div className="space-y-4 lg:sticky lg:top-24 lg:col-span-7">
-          <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-xl border border-[var(--border-stone)] bg-[var(--bg-stone)] px-4 py-3">
-            <span className="font-mono-meta text-xs font-semibold text-[var(--text-ink)]">
-              LIVE PREVIEW · {currentMeta.shortLabel.toUpperCase()}
+          <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-[12px] border border-black/[0.06] bg-[#f5f5f5] px-4 py-3">
+            <span className="text-xs font-medium text-black">
+              Live preview · {currentMeta.shortLabel}
             </span>
             <BuilderActionsBar
               getPlainText={() => formatCvAsPlainText(variant, doc)}
@@ -479,48 +479,46 @@ export function CvBuilderClient() {
           <article
             id="builder-print-sheet"
             aria-label="Live CV Document Preview"
-            className="rounded-xl border border-[var(--border-strong)] bg-white p-8 text-[#181b16] shadow-sm sm:p-10"
+            className="rounded-[12px] border border-black/[0.08] bg-white p-8 text-black sm:p-10"
           >
             {variant === "european_cv" ? (
               /* European Two-Column Structured Layout */
               <div className="grid gap-8 sm:grid-cols-12">
-                <div className="space-y-5 border-b border-[#ded7c9] pb-5 sm:col-span-4 sm:border-r sm:border-b-0 sm:pr-5 sm:pb-0">
+                <div className="space-y-5 border-b border-black/[0.08] pb-5 sm:col-span-4 sm:border-r sm:border-b-0 sm:pr-5 sm:pb-0">
                   <div>
-                    <p className="font-mono-meta text-[10px] tracking-widest text-[#8a6230] uppercase">
+                    <p className="text-[11px] font-medium tracking-wide text-[#6e6e6e]">
                       Curriculum Vitae
                     </p>
-                    <h2 className="font-editorial mt-1 text-2xl font-bold">{doc.fullName}</h2>
-                    <p className="mt-1 text-xs font-medium text-[#1e3a2b]">{doc.headline}</p>
+                    <h2 className="mt-1 text-2xl font-semibold tracking-[-0.03em] text-black">
+                      {doc.fullName}
+                    </h2>
+                    <p className="mt-1 text-xs font-medium text-[#6e6e6e]">{doc.headline}</p>
                   </div>
-                  <div className="space-y-1 text-xs text-[#52574d]">
+                  <div className="space-y-1 text-xs text-[#6e6e6e]">
                     <p>{doc.location}</p>
                     <p>{doc.email}</p>
                     <p>{doc.phone}</p>
                     {doc.linkedinOrWebsite ? <p className="break-all">{doc.linkedinOrWebsite}</p> : null}
                   </div>
                   <div>
-                    <h3 className="text-[11px] font-bold tracking-wider text-[#8a6230] uppercase">
-                      Languages
-                    </h3>
-                    <p className="mt-1 text-xs leading-relaxed">{doc.languages}</p>
+                    <h3 className="text-xs font-semibold text-black">Languages</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-[#444]">{doc.languages}</p>
                   </div>
                   <div>
-                    <h3 className="text-[11px] font-bold tracking-wider text-[#8a6230] uppercase">
-                      Digital &amp; Skills
-                    </h3>
-                    <p className="mt-1 text-xs leading-relaxed">{doc.skills}</p>
+                    <h3 className="text-xs font-semibold text-black">Digital &amp; Skills</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-[#444]">{doc.skills}</p>
                   </div>
                 </div>
 
                 <div className="space-y-5 sm:col-span-8">
                   <div>
-                    <h3 className="border-b border-[#ded7c9] pb-1 text-xs font-bold tracking-wider text-[#1e3a2b] uppercase">
+                    <h3 className="border-b border-black/[0.08] pb-1 text-xs font-semibold text-black">
                       Personal Statement
                     </h3>
-                    <p className="mt-2 text-xs leading-relaxed text-[#3a3e37]">{doc.summary}</p>
+                    <p className="mt-2 text-xs leading-relaxed text-[#333]">{doc.summary}</p>
                   </div>
                   <div>
-                    <h3 className="border-b border-[#ded7c9] pb-1 text-xs font-bold tracking-wider text-[#1e3a2b] uppercase">
+                    <h3 className="border-b border-black/[0.08] pb-1 text-xs font-semibold text-black">
                       Work Experience
                     </h3>
                     <div className="mt-2 space-y-3">
@@ -528,18 +526,18 @@ export function CvBuilderClient() {
                         <div key={`prev-eu-exp-${idx}`} className="text-xs">
                           <div className="flex justify-between gap-2 font-semibold">
                             <span>{exp.role}</span>
-                            <span className="font-mono-meta text-[11px] text-[#52574d]">
+                            <span className="text-[11px] font-normal text-[#6e6e6e] tabular-nums">
                               {exp.period}
                             </span>
                           </div>
-                          <p className="text-[#1e3a2b]">{exp.organisation}</p>
-                          <p className="mt-1 text-[#52574d]">{exp.details}</p>
+                          <p className="font-medium text-black/75">{exp.organisation}</p>
+                          <p className="mt-1 text-[#555]">{exp.details}</p>
                         </div>
                       ))}
                     </div>
                   </div>
                   <div>
-                    <h3 className="border-b border-[#ded7c9] pb-1 text-xs font-bold tracking-wider text-[#1e3a2b] uppercase">
+                    <h3 className="border-b border-black/[0.08] pb-1 text-xs font-semibold text-black">
                       Education &amp; Training
                     </h3>
                     <div className="mt-2 space-y-3">
@@ -547,60 +545,58 @@ export function CvBuilderClient() {
                         <div key={`prev-eu-edu-${idx}`} className="text-xs">
                           <div className="flex justify-between gap-2 font-semibold">
                             <span>{edu.degree}</span>
-                            <span className="font-mono-meta text-[11px] text-[#52574d]">
+                            <span className="text-[11px] font-normal text-[#6e6e6e] tabular-nums">
                               {edu.period}
                             </span>
                           </div>
-                          <p className="text-[#1e3a2b]">{edu.institution}</p>
-                          <p className="mt-1 text-[#52574d]">{edu.details}</p>
+                          <p className="font-medium text-black/75">{edu.institution}</p>
+                          <p className="mt-1 text-[#555]">{edu.details}</p>
                         </div>
                       ))}
                     </div>
                   </div>
                   <div>
-                    <h3 className="border-b border-[#ded7c9] pb-1 text-xs font-bold tracking-wider text-[#1e3a2b] uppercase">
+                    <h3 className="border-b border-black/[0.08] pb-1 text-xs font-semibold text-black">
                       {currentMeta.specialFieldLabel}
                     </h3>
-                    <p className="mt-2 text-xs leading-relaxed text-[#3a3e37]">
+                    <p className="mt-2 text-xs leading-relaxed text-[#333]">
                       {doc.conservationOrFieldwork}
                     </p>
                   </div>
                   <div>
-                    <h3 className="border-b border-[#ded7c9] pb-1 text-xs font-bold tracking-wider text-[#1e3a2b] uppercase">
+                    <h3 className="border-b border-black/[0.08] pb-1 text-xs font-semibold text-black">
                       {currentMeta.publicationsFieldLabel}
                     </h3>
-                    <p className="mt-2 text-xs leading-relaxed text-[#3a3e37]">
+                    <p className="mt-2 text-xs leading-relaxed text-[#333]">
                       {doc.publicationsAndExhibitions}
                     </p>
                   </div>
-                  <p className="border-t border-[#ded7c9] pt-3 text-[11px] text-[#52574d]">
+                  <p className="border-t border-black/[0.08] pt-3 text-[11px] text-[#6e6e6e]">
                     {doc.referencesNote}
                   </p>
                 </div>
               </div>
             ) : (
-              /* Classic Editorial Archival Layout (Academic / Museum / Conservation) */
+              /* Clean Monochrome Studio CV Layout (Academic / Museum / Conservation) */
               <div className="space-y-5">
-                <header className="border-b-2 border-[#1e3a2b] pb-4">
-                  <h2 className="font-editorial text-3xl font-bold">{doc.fullName}</h2>
-                  <p className="mt-1 text-sm font-medium text-[#1e3a2b]">{doc.headline}</p>
-                  <p className="mt-2 text-xs text-[#52574d]">
+                <header className="border-b border-black pb-4">
+                  <h2 className="text-3xl font-semibold tracking-[-0.04em] text-black">
+                    {doc.fullName}
+                  </h2>
+                  <p className="mt-1 text-sm font-medium text-[#6e6e6e]">{doc.headline}</p>
+                  <p className="mt-2 text-xs text-[#6e6e6e]">
                     {doc.location} · {doc.email} · {doc.phone}
                     {doc.linkedinOrWebsite ? ` · ${doc.linkedinOrWebsite}` : ""}
                   </p>
                 </header>
 
                 <div>
-                  <h3 className="text-xs font-bold tracking-widest text-[#8a6230] uppercase">
-                    Profile
-                  </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#333]">{doc.summary}</p>
+                  <h3 className="text-xs font-semibold text-[#6e6e6e]">Profile</h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#222]">{doc.summary}</p>
                 </div>
 
                 <div>
-                  <h3 className="text-xs font-bold tracking-widest text-[#8a6230] uppercase">
-                    Education
-                  </h3>
+                  <h3 className="text-xs font-semibold text-[#6e6e6e]">Education</h3>
                   <div className="mt-2 space-y-2.5">
                     {doc.education.map((edu, idx) => (
                       <div key={`prev-edu-${idx}`} className="text-xs">
@@ -608,20 +604,18 @@ export function CvBuilderClient() {
                           <span>
                             {edu.degree} — {edu.institution}
                           </span>
-                          <span className="font-mono-meta text-[11px] text-[#52574d]">
+                          <span className="text-[11px] font-normal text-[#6e6e6e] tabular-nums">
                             {edu.period}
                           </span>
                         </div>
-                        <p className="mt-0.5 text-[#52574d]">{edu.details}</p>
+                        <p className="mt-0.5 text-[#555]">{edu.details}</p>
                       </div>
                     ))}
                   </div>
                 </div>
 
                 <div>
-                  <h3 className="text-xs font-bold tracking-widest text-[#8a6230] uppercase">
-                    Experience
-                  </h3>
+                  <h3 className="text-xs font-semibold text-[#6e6e6e]">Experience</h3>
                   <div className="mt-2 space-y-2.5">
                     {doc.experience.map((exp, idx) => (
                       <div key={`prev-exp-${idx}`} className="text-xs">
@@ -629,50 +623,46 @@ export function CvBuilderClient() {
                           <span>
                             {exp.role} · {exp.organisation}
                           </span>
-                          <span className="font-mono-meta text-[11px] text-[#52574d]">
+                          <span className="text-[11px] font-normal text-[#6e6e6e] tabular-nums">
                             {exp.period}
                           </span>
                         </div>
-                        <p className="mt-0.5 text-[#52574d]">{exp.details}</p>
+                        <p className="mt-0.5 text-[#555]">{exp.details}</p>
                       </div>
                     ))}
                   </div>
                 </div>
 
                 <div>
-                  <h3 className="text-xs font-bold tracking-widest text-[#8a6230] uppercase">
+                  <h3 className="text-xs font-semibold text-[#6e6e6e]">
                     {currentMeta.specialFieldLabel}
                   </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#333]">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#222]">
                     {doc.conservationOrFieldwork}
                   </p>
                 </div>
 
                 <div>
-                  <h3 className="text-xs font-bold tracking-widest text-[#8a6230] uppercase">
+                  <h3 className="text-xs font-semibold text-[#6e6e6e]">
                     {currentMeta.publicationsFieldLabel}
                   </h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#333]">
+                  <p className="mt-1.5 text-xs leading-relaxed text-[#222]">
                     {doc.publicationsAndExhibitions}
                   </p>
                 </div>
 
-                <div className="grid gap-4 border-t border-[#ded7c9] pt-4 sm:grid-cols-2">
+                <div className="grid gap-4 border-t border-black/[0.08] pt-4 sm:grid-cols-2">
                   <div>
-                    <h3 className="text-xs font-bold tracking-widest text-[#8a6230] uppercase">
-                      Skills &amp; Tools
-                    </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-[#333]">{doc.skills}</p>
+                    <h3 className="text-xs font-semibold text-[#6e6e6e]">Skills &amp; Tools</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-[#222]">{doc.skills}</p>
                   </div>
                   <div>
-                    <h3 className="text-xs font-bold tracking-widest text-[#8a6230] uppercase">
-                      Languages
-                    </h3>
-                    <p className="mt-1 text-xs leading-relaxed text-[#333]">{doc.languages}</p>
+                    <h3 className="text-xs font-semibold text-[#6e6e6e]">Languages</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-[#222]">{doc.languages}</p>
                   </div>
                 </div>
 
-                <p className="border-t border-[#ded7c9] pt-3 text-[11px] text-[#52574d]">
+                <p className="border-t border-black/[0.08] pt-3 text-[11px] text-[#6e6e6e]">
                   {doc.referencesNote}
                 </p>
               </div>

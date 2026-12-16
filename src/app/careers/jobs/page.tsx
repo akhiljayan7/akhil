@@ -24,28 +24,27 @@ export default async function JobsDirectoryPage({ searchParams }: JobsPageProps)
   const initialResult = await searchVacancies(normalized);
 
   return (
-    <main className="mx-auto max-w-7xl px-5 py-10 sm:px-10 sm:py-14">
-      <div className="mb-8 flex flex-wrap items-end justify-between gap-6 border-b border-[var(--border-stone)] pb-6">
-        <div className="max-w-2xl">
-          <h1 className="gallery-display text-[var(--text-ink)]">
-            Job &amp; Heritage <em className="text-[var(--accent-bronze)]">Notifications</em>
+    <main className="mx-auto max-w-[1440px] bg-white px-5 py-12 text-black sm:py-16">
+      <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
+        <div className="max-w-3xl">
+          <h1 className="studio-statement text-black">
+            Job notifications.{" "}
+            <span className="text-[#6e6e6e]">
+              Verified museum vacancies, conservation fellowships &amp; institutional calls.
+            </span>
           </h1>
-          <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
-            Curated official vacancies, conservation fellowships, internships, and institutional
-            calls across the cultural sector.
-          </p>
         </div>
 
         <div className="flex flex-wrap gap-3">
           <Link
             href={ROUTES.careersAccount}
-            className="border border-[var(--border-strong)] bg-transparent px-4 py-2.5 text-xs font-medium text-[var(--text-ink)] transition hover:border-[var(--text-ink)]"
+            className="rounded-[10px] border border-black/15 bg-white px-4 py-2.5 text-xs font-medium text-black transition hover:border-black"
           >
             Saved Jobs &amp; Alerts
           </Link>
           <Link
             href={ROUTES.employers}
-            className="bg-[var(--text-ink)] px-5 py-2.5 text-xs font-medium text-[#fcfbf8] transition hover:bg-[var(--accent-forest)]"
+            className="rounded-[10px] bg-black px-5 py-2.5 text-xs font-medium text-white transition hover:bg-black/80"
           >
             Submit Notice
           </Link>

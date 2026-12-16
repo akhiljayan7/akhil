@@ -16,20 +16,19 @@ export default async function CvBuilderPage() {
   const controls = await getMonetisationControls();
 
   return (
-    <main className="mx-auto max-w-7xl px-5 py-10 sm:px-10 sm:py-14">
-      <div className="no-print mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-stone)] pb-6">
-        <div>
-          <h1 className="gallery-display text-[var(--text-ink)]">
-            Museum &amp; Heritage CV Builder
+    <main className="mx-auto max-w-[1440px] bg-white px-5 py-12 text-black sm:py-16">
+      <div className="no-print mb-10 flex flex-wrap items-end justify-between gap-6">
+        <div className="max-w-3xl">
+          <h1 className="studio-statement text-black">
+            Museum &amp; heritage CV builder.{" "}
+            <span className="text-[#6e6e6e]">
+              Academic, Museum, Conservation &amp; European formats with instant PDF export.
+            </span>
           </h1>
-          <p className="mt-2 max-w-2xl text-sm text-[var(--text-muted)]">
-            Choose an international format, customize sections with live preview, copy plain text,
-            or export cleanly to PDF.
-          </p>
         </div>
         <Link
           href={ROUTES.letterBuilder}
-          className="border border-[var(--border-strong)] bg-transparent px-4 py-2 text-xs font-medium text-[var(--text-ink)] hover:border-[var(--text-ink)]"
+          className="rounded-[10px] border border-black/15 bg-white px-4 py-2.5 text-xs font-medium text-black no-underline transition hover:border-black"
         >
           Switch to Letter Builder →
         </Link>

@@ -13,26 +13,23 @@ export const metadata: Metadata = {
 
 export default function CareersHubPage() {
   return (
-    <main className="mx-auto max-w-7xl px-5 py-10 sm:px-10 sm:py-16">
-      {/* Masthead & Integrated Directory Search */}
-      <section className="border-b border-[var(--border-stone)] pb-12">
-        <div className="max-w-3xl">
-          <h1 className="gallery-display text-[var(--text-ink)]">
-            International heritage &amp; <em className="text-[var(--accent-bronze)]">museum</em>{" "}
-            careers.
+    <main className="mx-auto max-w-[1440px] bg-white px-5 py-12 text-black sm:py-16">
+      {/* Studio Statement & Minimal Search */}
+      <section className="pb-14">
+        <div className="max-w-4xl">
+          <h1 className="studio-statement text-black">
+            International heritage &amp; museum careers.{" "}
+            <span className="text-[#6e6e6e]">
+              Verified positions, fellowships, internships, and European FSJ/BFD placements.
+            </span>
           </h1>
-          <p className="mt-4 text-base leading-relaxed text-[var(--text-muted)]">
-            Verified positions, fellowships, internships, scholarships, volunteering, and European
-            FSJ/BFD placements across museums, conservation laboratories, archives, libraries, and
-            archaeology.
-          </p>
         </div>
 
-        <search className="mt-8">
+        <search className="mt-10">
           <form
             action={ROUTES.jobs}
             method="GET"
-            className="grid gap-3 border border-[var(--border-stone)] bg-[var(--bg-surface)] p-4 sm:grid-cols-12"
+            className="grid gap-3 rounded-[12px] border border-black/[0.06] bg-[#fafafa] p-3.5 sm:grid-cols-12"
           >
             <div className="sm:col-span-5">
               <label htmlFor="hub-q" className="visually-hidden">
@@ -41,14 +38,14 @@ export default function CareersHubPage() {
               <div className="relative">
                 <Search
                   size={16}
-                  className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-[var(--text-muted)]"
+                  className="pointer-events-none absolute top-1/2 left-3 -translate-y-1/2 text-[#6e6e6e]"
                   aria-hidden="true"
                 />
                 <input
                   id="hub-q"
                   name="q"
                   type="search"
-                  placeholder="Role, institution, or material..."
+                  placeholder="Role, conservation, institution..."
                   enterKeyHint="search"
                   className="field-control field-control--search"
                 />
@@ -86,7 +83,7 @@ export default function CareersHubPage() {
             <div className="sm:col-span-2">
               <button
                 type="submit"
-                className="min-h-[46px] w-full bg-[var(--text-ink)] px-4 py-2 text-sm font-medium text-[#fcfbf8] transition hover:bg-[var(--accent-forest)]"
+                className="min-h-[46px] w-full rounded-[10px] bg-black px-4 py-2 text-sm font-medium text-white transition hover:bg-black/80"
               >
                 Search
               </button>
@@ -94,135 +91,111 @@ export default function CareersHubPage() {
           </form>
         </search>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-[var(--text-muted)]">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-[#6e6e6e]">
           <span>Verified official links only · Zero unauthorised scraping</span>
-          <div className="flex flex-wrap gap-5">
-            <Link href={ROUTES.jobs} className="font-medium text-[var(--text-ink)] underline">
-              Browse Full Notifications Index →
+          <div className="flex flex-wrap gap-6">
+            <Link href={ROUTES.jobs} className="font-medium text-black hover:underline">
+              Open notifications directory →
             </Link>
-            <Link href={ROUTES.disclosures} className="underline hover:text-[var(--text-ink)]">
-              Editorial Policy
+            <Link href={ROUTES.disclosures} className="hover:text-black">
+              Editorial policy
             </Link>
           </div>
         </div>
       </section>
 
-      {/* Editorial Index: Formats & Disciplines */}
-      <section className="grid gap-12 border-b border-[var(--border-stone)] py-14 lg:grid-cols-12">
+      {/* Clean Asymmetric Lists: Formats & Disciplines */}
+      <section className="grid gap-12 border-t border-black/[0.08] py-14 lg:grid-cols-12">
         <div className="lg:col-span-6">
-          <h2 className="gallery-h2 text-[var(--text-ink)]">Browse by Opportunity Format</h2>
-          <p className="mt-2 text-sm text-[var(--text-muted)]">
-            Filter active listings directly by appointment type, including FSJ Kultur and BFD
-            placements.
+          <h2 className="gallery-h2 text-black">Opportunity formats</h2>
+          <p className="mt-2 text-sm text-[#6e6e6e]">
+            Filter directly by appointment type, including FSJ Kultur and BFD roles.
           </p>
 
-          <div className="mt-6 divide-y divide-[var(--border-stone)] border-y border-[var(--border-stone)]">
-            {OPPORTUNITY_TYPES.map((opt, idx) => (
+          <div className="mt-6 divide-y divide-black/[0.06]">
+            {OPPORTUNITY_TYPES.map((opt) => (
               <Link
                 key={opt.value}
                 href={`${ROUTES.jobs}?type=${opt.value}`}
                 className="group flex items-baseline justify-between gap-4 py-3.5 no-underline"
               >
                 <div>
-                  <span className="mr-2.5 text-xs text-[var(--accent-bronze)] tabular-nums">
-                    0{idx + 1}
-                  </span>
-                  <span className="font-editorial text-lg text-[var(--text-ink)] group-hover:text-[var(--accent-bronze)] group-hover:underline">
+                  <span className="text-base font-semibold tracking-[-0.02em] text-black group-hover:text-black/60">
                     {opt.label}
                   </span>
-                  <p className="mt-0.5 pl-6 text-xs text-[var(--text-muted)]">{opt.description}</p>
+                  <p className="mt-0.5 text-xs text-[#6e6e6e]">{opt.description}</p>
                 </div>
-                <span className="shrink-0 text-xs text-[var(--text-muted)] group-hover:text-[var(--text-ink)]">
-                  →
-                </span>
+                <span className="shrink-0 text-xs text-black/40 group-hover:text-black">→</span>
               </Link>
             ))}
           </div>
         </div>
 
         <div className="lg:col-span-6">
-          <h2 className="gallery-h2 text-[var(--text-ink)]">Eight Cultural Heritage Sectors</h2>
-          <p className="mt-2 text-sm text-[var(--text-muted)]">
-            Explore vacancies organized across museum curation, preservation science, and research.
+          <h2 className="gallery-h2 text-black">Heritage sectors</h2>
+          <p className="mt-2 text-sm text-[#6e6e6e]">
+            Explore opportunities organized across museum curation, preservation, and research.
           </p>
 
-          <div className="mt-6 divide-y divide-[var(--border-stone)] border-y border-[var(--border-stone)]">
-            {HERITAGE_CAREER_CATEGORIES.map((cat, idx) => (
+          <div className="mt-6 divide-y divide-black/[0.06]">
+            {HERITAGE_CAREER_CATEGORIES.map((cat) => (
               <Link
                 key={cat.slug}
                 href={`${ROUTES.jobs}?category=${cat.slug}`}
                 className="group flex items-baseline justify-between gap-4 py-3.5 no-underline"
               >
                 <div>
-                  <span className="mr-2.5 text-xs text-[var(--accent-bronze)] tabular-nums">
-                    0{idx + 1}
-                  </span>
-                  <span className="font-editorial text-lg text-[var(--text-ink)] group-hover:text-[var(--accent-bronze)] group-hover:underline">
+                  <span className="text-base font-semibold tracking-[-0.02em] text-black group-hover:text-black/60">
                     {cat.name}
                   </span>
-                  <p className="mt-0.5 pl-6 text-xs text-[var(--text-muted)]">{cat.description}</p>
+                  <p className="mt-0.5 text-xs text-[#6e6e6e]">{cat.description}</p>
                 </div>
-                <span className="shrink-0 text-xs text-[var(--text-muted)] group-hover:text-[var(--text-ink)]">
-                  →
-                </span>
+                <span className="shrink-0 text-xs text-black/40 group-hover:text-black">→</span>
               </Link>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Asymmetric Utility Split */}
-      <section className="grid border-x border-b border-[var(--border-stone)] lg:grid-cols-12">
-        <div className="bg-[var(--bg-stone)] p-8 sm:p-10 lg:col-span-7">
-          <h2 className="font-editorial text-2xl text-[var(--text-ink)]">
-            CV, Application Letter &amp; Resource Guides
-          </h2>
-          <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-[var(--text-muted)]">
+      {/* Minimal Monochrome Utility Pair */}
+      <section className="grid gap-[10px] pt-4 lg:grid-cols-12">
+        <div className="rounded-[12px] border border-black/[0.05] bg-[#f5f5f5] p-8 sm:p-10 lg:col-span-7">
+          <h2 className="gallery-h2 text-black">CV, Letter &amp; Resource Guides</h2>
+          <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-[#6e6e6e]">
             Prepare tailored Academic, Museum, Conservation, or European-style CVs alongside Cover,
             Motivation, and Statement of Purpose templates with PDF export.
           </p>
           <div className="mt-6 flex flex-wrap gap-6 text-sm font-medium">
-            <Link
-              href={ROUTES.cvBuilder}
-              className="text-[var(--text-ink)] underline decoration-[var(--accent-bronze)] underline-offset-4 hover:text-[var(--accent-bronze)]"
-            >
-              Open CV Builder →
+            <Link href={ROUTES.cvBuilder} className="text-black no-underline hover:underline">
+              CV Builder →
             </Link>
-            <Link
-              href={ROUTES.letterBuilder}
-              className="text-[var(--text-ink)] underline decoration-[var(--accent-bronze)] underline-offset-4 hover:text-[var(--accent-bronze)]"
-            >
-              Open Letter Builder →
+            <Link href={ROUTES.letterBuilder} className="text-black no-underline hover:underline">
+              Letter Builder →
             </Link>
-            <Link
-              href={ROUTES.resources}
-              className="text-[var(--text-muted)] underline underline-offset-4 hover:text-[var(--text-ink)]"
-            >
-              Career Guides
+            <Link href={ROUTES.resources} className="text-[#6e6e6e] no-underline hover:text-black">
+              Career guides →
             </Link>
           </div>
         </div>
 
-        <div className="flex flex-col justify-between bg-[var(--accent-forest)] p-8 text-[#f6f2ea] sm:p-10 lg:col-span-5">
+        <div className="flex flex-col justify-between rounded-[12px] bg-[#111111] p-8 text-white sm:p-10 lg:col-span-5">
           <div>
-            <h2 className="font-editorial text-2xl text-white">
-              Institutions &amp; Candidate Alerts
-            </h2>
-            <p className="mt-2 text-sm leading-relaxed text-[#cfd4d0]">
+            <h2 className="gallery-h2 text-white">Institutions &amp; alerts</h2>
+            <p className="mt-2 text-sm leading-relaxed text-white/60">
               Submit an official heritage opportunity for moderation, or manage your saved job
               watchlist and email notifications.
             </p>
           </div>
-          <div className="mt-6 flex flex-wrap gap-5 text-sm font-medium">
+          <div className="mt-6 flex flex-wrap items-center gap-4 text-xs font-medium">
             <Link
               href={ROUTES.employers}
-              className="border border-white px-4 py-2 text-xs text-white transition hover:bg-white hover:text-[var(--text-ink)]"
+              className="rounded-[10px] bg-white px-4 py-2.5 text-black no-underline transition hover:bg-white/90"
             >
               Submit Institutional Listing
             </Link>
             <Link
               href={ROUTES.careersAccount}
-              className="py-2 text-xs text-[#ebe6dc] underline underline-offset-4 hover:text-white"
+              className="py-2 text-white/70 no-underline hover:text-white"
             >
               Saved Jobs &amp; Alerts →
             </Link>

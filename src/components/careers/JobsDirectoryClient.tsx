@@ -178,7 +178,7 @@ export function JobsDirectoryClient({
         <form
           action={ROUTES.jobs}
           method="GET"
-          className="border border-[var(--border-stone)] bg-[var(--bg-surface)] p-5"
+          className="rounded-[12px] border border-black/[0.06] bg-[#fafafa] p-5"
           onSubmit={(e) => {
             e.preventDefault();
             void executeSearch({ page: 1 });
@@ -403,14 +403,14 @@ export function JobsDirectoryClient({
               <button
                 type="button"
                 onClick={handleResetFilters}
-                className="border border-[var(--border-stone)] px-4 py-2 text-xs font-medium text-[var(--text-ink)] hover:border-[var(--text-ink)]"
+                className="rounded-[10px] border border-black/15 bg-white px-4 py-2 text-xs font-medium text-black hover:border-black"
               >
                 Reset
               </button>
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex items-center bg-[var(--text-ink)] px-5 py-2 text-xs font-medium text-[#fcfbf8] transition hover:bg-[var(--accent-forest)] disabled:opacity-60"
+                className="inline-flex items-center rounded-[10px] bg-black px-5 py-2 text-xs font-medium text-white transition hover:bg-black/80 disabled:opacity-60"
               >
                 <span>{loading ? "Searching..." : "Apply Filters"}</span>
               </button>
@@ -452,15 +452,15 @@ export function JobsDirectoryClient({
         </p>
 
         <div className="flex flex-wrap items-center gap-4">
-          <div className="inline-flex border border-[var(--border-stone)] bg-[var(--bg-surface)] text-xs font-medium">
+          <div className="inline-flex overflow-hidden rounded-[10px] border border-black/[0.08] bg-white text-xs font-medium">
             <button
               type="button"
               onClick={() => setViewMode("notice")}
               aria-pressed={viewMode === "notice"}
               className={`inline-flex items-center gap-1.5 px-3 py-1.5 ${
                 viewMode === "notice"
-                  ? "bg-[var(--text-ink)] text-[#fcfbf8]"
-                  : "text-[var(--text-ink)] hover:bg-[var(--bg-stone)]"
+                  ? "bg-black text-white"
+                  : "text-black/70 hover:bg-[#f5f5f5]"
               }`}
             >
               <Rows3 size={13} aria-hidden="true" />
@@ -470,10 +470,10 @@ export function JobsDirectoryClient({
               type="button"
               onClick={() => setViewMode("card")}
               aria-pressed={viewMode === "card"}
-              className={`inline-flex items-center gap-1.5 border-l border-[var(--border-stone)] px-3 py-1.5 ${
+              className={`inline-flex items-center gap-1.5 border-l border-black/[0.08] px-3 py-1.5 ${
                 viewMode === "card"
-                  ? "bg-[var(--text-ink)] text-[#fcfbf8]"
-                  : "text-[var(--text-ink)] hover:bg-[var(--bg-stone)]"
+                  ? "bg-black text-white"
+                  : "text-black/70 hover:bg-[#f5f5f5]"
               }`}
             >
               <LayoutList size={13} aria-hidden="true" />
@@ -540,40 +540,31 @@ export function JobsDirectoryClient({
           ) : null}
         </>
       ) : (
-        <div className="border-y border-[var(--border-stone)] bg-[var(--bg-surface)] px-6 py-12 sm:px-10 sm:py-14">
+        <div className="rounded-[12px] border border-black/[0.05] bg-[#f5f5f5] px-6 py-10 sm:px-10 sm:py-12">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
-              <p className="text-xs font-semibold tracking-widest text-[var(--accent-bronze)] uppercase">
-                Editorial Verification Standard
-              </p>
-              <h2 className="mt-2 font-editorial text-2xl text-[var(--text-ink)] sm:text-3xl">
-                No active vacancies published right now
-              </h2>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-[var(--text-muted)]">
-                By policy, <strong>akhiltj.in</strong> never scrapes third-party job boards without
-                permission or invents sample listings. Verified museum calls, fellowships, and
-                institutional opportunities appear in this ledger as soon as they are published from
-                the Admin dashboard or approved from institutional submissions.
+              <h2 className="gallery-h2 text-black">No active vacancies published right now</h2>
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#6e6e6e]">
+                <strong>akhiltj.in</strong> never scrapes third-party job boards without permission
+                or invents sample listings. Verified calls appear here as soon as they are published
+                in the Admin portal or approved from institutional submissions.
               </p>
             </div>
             <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:flex-col lg:items-end">
               <Link
                 href={ROUTES.employers}
-                className="inline-flex min-h-[44px] items-center justify-center bg-[var(--text-ink)] px-6 py-2.5 text-xs font-medium text-[#fcfbf8] transition hover:bg-[var(--accent-forest)]"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-[10px] bg-black px-6 py-2.5 text-xs font-medium text-white no-underline transition hover:bg-black/80"
               >
                 Submit an Institutional Listing
               </Link>
               <div className="flex flex-wrap gap-5 text-xs">
                 <Link
                   href={ROUTES.careersAccount}
-                  className="font-medium text-[var(--text-ink)] underline decoration-[var(--accent-bronze)] underline-offset-4 hover:text-[var(--accent-bronze)]"
+                  className="font-medium text-black underline underline-offset-4"
                 >
                   Create Email Job Alert
                 </Link>
-                <Link
-                  href={ROUTES.resources}
-                  className="text-[var(--text-muted)] underline underline-offset-4 hover:text-[var(--text-ink)]"
-                >
+                <Link href={ROUTES.resources} className="text-[#6e6e6e] hover:text-black">
                   Read Career Guides
                 </Link>
               </div>

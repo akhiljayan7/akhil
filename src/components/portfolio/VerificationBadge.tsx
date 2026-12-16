@@ -7,15 +7,15 @@ interface VerificationBadgeProps {
 export function VerificationBadge({ status }: VerificationBadgeProps) {
   if (status === "verified") {
     return (
-      <span className="inline-flex items-center rounded-full border border-[#b6cabd] bg-[#edf4ef] px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-[var(--accent-forest)]">
-        Verified Record
+      <span className="inline-flex items-center rounded-[6px] bg-[#f5f5f5] px-2.5 py-0.5 text-[12px] font-medium tracking-[-0.01em] text-black/60">
+        Verified
       </span>
     );
   }
 
   return (
-    <span className="inline-flex items-center rounded-full border border-[var(--accent-amber-border)] bg-[var(--accent-amber-bg)] px-2.5 py-0.5 text-[11px] font-semibold tracking-wide text-[var(--accent-bronze)]">
-      Confirmation Required
+    <span className="inline-flex items-center rounded-[6px] border border-black/15 bg-white px-2.5 py-0.5 text-[12px] font-medium tracking-[-0.01em] text-black">
+      Confirmation required
     </span>
   );
 }

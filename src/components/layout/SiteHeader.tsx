@@ -4,15 +4,26 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
+import { VERIFIED_PORTFOLIO } from "@/data/verified-profile";
 import { ROUTES } from "@/lib/routes";
 
-const PRIMARY_LINKS = [
+const DESKTOP_LINKS = [
   { href: ROUTES.portfolio, label: "Portfolio" },
+  { href: ROUTES.jobs, label: "Jobs" },
+  { href: ROUTES.cvBuilder, label: "Builders" },
   { href: ROUTES.careers, label: "Careers" },
-  { href: ROUTES.jobs, label: "Notifications" },
-  { href: ROUTES.cvBuilder, label: "CV & Letters" },
+];
+
+const ALL_MENU_LINKS = [
+  { href: ROUTES.home, label: "Home" },
+  { href: ROUTES.portfolio, label: "Portfolio" },
+  { href: ROUTES.jobs, label: "Job Notifications" },
+  { href: ROUTES.careers, label: "Careers Hub" },
+  { href: ROUTES.cvBuilder, label: "CV Builder" },
+  { href: ROUTES.letterBuilder, label: "Letter Builder" },
   { href: ROUTES.resources, label: "Resources" },
-  { href: ROUTES.employers, label: "Employers" },
+  { href: ROUTES.employers, label: "For Employers" },
+  { href: ROUTES.careersAccount, label: "Saved Jobs & Alerts" },
 ];
 
 export function SiteHeader() {
@@ -28,106 +39,120 @@ export function SiteHeader() {
   };
 
   return (
-    <header className="site-header no-print">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 py-4 sm:px-10">
-        {/* Understated Editorial Signature */}
+    <header className="site-header pointer-events-none no-print px-5 pt-5">
+      <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4">
+        {/* Top-Left: Circular 41px Avatar + Stacked Name & Title (Hidden Title on Narrow Mobile like reference) */}
         <Link
           href={ROUTES.home}
           onClick={() => setMobileOpen(false)}
-          className="group flex shrink-0 items-baseline gap-3 whitespace-nowrap text-[var(--text-ink)] no-underline"
+          className="pointer-events-auto flex shrink-0 items-center gap-2.5 text-black no-underline"
         >
-          <span className="font-editorial text-xl tracking-tight text-[var(--text-ink)] sm:text-2xl">
-            Akhil TJ
-          </span>
-          <span className="hidden text-xs tracking-wide text-[var(--text-muted)] xl:inline">
-            Museology &amp; Heritage Careers
+          <img
+            src={VERIFIED_PORTFOLIO.portraitImage}
+            alt="Akhil Thattaruparambil Jayan"
+            width={41}
+            height={41}
+            className="h-[41px] w-[41px] shrink-0 rounded-full border border-black/[0.06] object-cover"
+          />
+          <span className="hidden md:block">
+            <span className="block text-[14px] leading-tight font-bold tracking-[-0.02em] text-black">
+              Akhil TJ
+            </span>
+            <span className="block text-[14px] leading-tight font-medium tracking-[-0.02em] text-black/50">
+              Museologist &amp; Heritage Advisor
+            </span>
           </span>
         </Link>
 
-        {/* Desktop Underlined Navigation (Zero boxes, zero dropdown bloat) */}
-        <nav aria-label="Primary" className="hidden items-center gap-6 lg:flex lg:gap-7">
-          {PRIMARY_LINKS.map((item) => (
-            <Link
-              key={item.href}
-              href={item.href}
-              className="gallery-nav-link"
-              aria-current={isLinkActive(item.href) ? "page" : undefined}
-            >
-              {item.label}
-            </Link>
-          ))}
-          <Link
-            href={ROUTES.careersAccount}
-            className="whitespace-nowrap text-xs font-medium text-[var(--text-muted)] underline decoration-[var(--border-strong)] underline-offset-4 hover:text-[var(--text-ink)]"
+        {/* Top-Right: Compact Frosted Translucent Navigation Pill */}
+        <div className="pointer-events-auto relative">
+          <nav
+            aria-label="Primary"
+            className="frosted-pill flex items-center gap-5 rounded-[10px] px-4 py-2.5"
           >
-            Saved &amp; Alerts
-          </Link>
-        </nav>
-
-        {/* Mobile & Tablet Menu Trigger */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-expanded={mobileOpen}
-          aria-controls="gallery-mobile-menu"
-          className="inline-flex shrink-0 items-center gap-1.5 border border-[var(--border-stone)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs font-medium text-[var(--text-ink)] lg:hidden"
-        >
-          {mobileOpen ? <X size={15} aria-hidden="true" /> : <Menu size={15} aria-hidden="true" />}
-          <span>{mobileOpen ? "Close" : "Menu"}</span>
-        </button>
-      </div>
-
-      {/* Mobile & Tablet Drawer */}
-      {mobileOpen ? (
-        <nav
-          id="gallery-mobile-menu"
-          aria-label="Mobile navigation"
-          className="border-t border-[var(--border-stone)] bg-[var(--bg-surface)] px-5 py-4 lg:hidden"
-        >
-          <ul className="space-y-1">
-            <li>
-              <Link
-                href={ROUTES.home}
-                onClick={() => setMobileOpen(false)}
-                aria-current={pathname === "/" ? "page" : undefined}
-                className="block border-b border-[var(--border-stone)] py-2.5 text-sm font-medium text-[var(--text-ink)]"
-              >
-                Home
-              </Link>
-            </li>
-            {PRIMARY_LINKS.map((item) => (
-              <li key={item.href}>
+            {/* Desktop Clean Unboxed Links */}
+            <div className="hidden items-center gap-5 md:flex">
+              {DESKTOP_LINKS.map((item) => (
                 <Link
+                  key={item.href}
                   href={item.href}
-                  onClick={() => setMobileOpen(false)}
+                  className="gallery-nav-link"
                   aria-current={isLinkActive(item.href) ? "page" : undefined}
-                  className="block border-b border-[var(--border-stone)] py-2.5 text-sm font-medium text-[var(--text-ink)]"
                 >
                   {item.label}
                 </Link>
-              </li>
-            ))}
-            <li>
+              ))}
               <Link
-                href={ROUTES.letterBuilder}
-                onClick={() => setMobileOpen(false)}
-                className="block border-b border-[var(--border-stone)] py-2.5 text-sm font-medium text-[var(--text-muted)]"
+                href={ROUTES.employers}
+                className="gallery-nav-link"
+                aria-current={pathname.startsWith(ROUTES.employers) ? "page" : undefined}
               >
-                Application Letter Builder
+                Employers
               </Link>
-            </li>
-            <li>
+            </div>
+
+            {/* Mobile Clean Links + Toggle Inside Same Compact Frosted Pill */}
+            <div className="flex items-center gap-3.5 md:hidden">
               <Link
-                href={ROUTES.careersAccount}
+                href={ROUTES.portfolio}
                 onClick={() => setMobileOpen(false)}
-                className="block py-2.5 text-sm font-medium text-[var(--accent-bronze)]"
+                className="gallery-nav-link"
+                aria-current={pathname === "/portfolio" ? "page" : undefined}
               >
-                Saved Jobs &amp; Alerts
+                Works
               </Link>
-            </li>
-          </ul>
-        </nav>
-      ) : null}
+              <Link
+                href={ROUTES.jobs}
+                onClick={() => setMobileOpen(false)}
+                className="gallery-nav-link"
+                aria-current={pathname.startsWith(ROUTES.jobs) ? "page" : undefined}
+              >
+                Jobs
+              </Link>
+              <button
+                type="button"
+                onClick={() => setMobileOpen((prev) => !prev)}
+                aria-expanded={mobileOpen}
+                aria-controls="frosted-mobile-drawer"
+                aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+                className="inline-flex items-center gap-1 text-[14px] font-medium tracking-[-0.02em] text-black/75 hover:text-black"
+              >
+                {mobileOpen ? <X size={15} aria-hidden="true" /> : <Menu size={15} aria-hidden="true" />}
+              </button>
+            </div>
+          </nav>
+
+          {/* Frosted Mobile Menu Sheet */}
+          {mobileOpen ? (
+            <nav
+              id="frosted-mobile-drawer"
+              aria-label="Full navigation"
+              className="frosted-pill absolute top-full right-0 mt-2 w-56 rounded-[12px] p-2 shadow-sm md:hidden"
+            >
+              <ul className="space-y-0.5">
+                {ALL_MENU_LINKS.map((item) => {
+                  const active = pathname === item.href;
+                  return (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        onClick={() => setMobileOpen(false)}
+                        className={`block rounded-[8px] px-3 py-2 text-[14px] font-medium tracking-[-0.02em] ${
+                          active
+                            ? "bg-black text-white"
+                            : "text-black/70 hover:bg-black/[0.04] hover:text-black"
+                        }`}
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  );
+                })}
+              </ul>
+            </nav>
+          ) : null}
+        </div>
+      </div>
     </header>
   );
 }

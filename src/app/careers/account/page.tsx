@@ -99,7 +99,7 @@ export default async function CareersAccountPage() {
   }
 
   return (
-    <main className="mx-auto max-w-7xl px-5 py-10 sm:px-10 sm:py-14">
+    <main className="mx-auto max-w-[1440px] bg-white px-5 py-12 text-black sm:py-16">
       <div className="mb-8 max-w-3xl border-b border-[var(--border-stone)] pb-6">
         <h1 className="gallery-display text-[var(--text-ink)]">
           Candidate Workspace, Saved Jobs &amp; Alerts

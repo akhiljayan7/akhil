@@ -52,7 +52,7 @@ export default function PortfolioPage() {
             <div className="grid gap-8 md:grid-cols-12 md:items-start">
               <div className="md:col-span-4">
                 <figure>
-                  <div className="overflow-hidden bg-[var(--bg-stone)]">
+                  <div className="overflow-hidden rounded-[10px] border border-black/[0.05] bg-[#f5f5f5]">
                     <img
                       src={VERIFIED_PORTFOLIO.portraitImage}
                       alt={VERIFIED_PORTFOLIO.fullName}
@@ -62,7 +62,7 @@ export default function PortfolioPage() {
                       className="aspect-[4/5] w-full object-cover"
                     />
                   </div>
-                  <figcaption className="mt-2.5 border-b border-[var(--border-stone)] pb-2 text-xs text-[var(--text-muted)]">
+                  <figcaption className="mt-2.5 pb-1 text-xs text-[#6e6e6e]">
                     27th ICOM General Conference, Dubai · Nov 2025
                   </figcaption>
                 </figure>
@@ -88,11 +88,11 @@ export default function PortfolioPage() {
                   ))}
                 </div>
 
-                <div className="no-print mt-7 flex flex-wrap items-center gap-4">
+                <div className="no-print mt-7 flex flex-wrap items-center gap-3">
                   <CvDossierModal triggerLabel="Inspect & Print CV Dossier" />
                   <a
                     href="#contact"
-                    className="border border-[var(--border-strong)] px-5 py-2.5 text-sm font-medium text-[var(--text-ink)] transition hover:border-[var(--text-ink)]"
+                    className="rounded-[10px] border border-black/15 bg-white px-5 py-2.5 text-sm font-medium text-black transition hover:border-black"
                   >
                     Professional Contact
                   </a>
@@ -273,14 +273,14 @@ export default function PortfolioPage() {
           <section
             id="vazhachal"
             tabIndex={-1}
-            className="bg-[var(--bg-stone)] px-6 py-8 sm:px-10 sm:py-10"
+            className="rounded-[12px] border border-black/[0.05] bg-[#f5f5f5] px-6 py-8 sm:px-10 sm:py-10"
           >
-            <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-[var(--border-strong)] pb-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-black/[0.08] pb-4">
               <div>
-                <p className="text-xs font-medium tracking-wider text-[var(--accent-bronze)] uppercase">
-                  Flagship Institutional Planning Project
+                <p className="text-xs font-medium text-[#6e6e6e]">
+                  Flagship institutional planning project
                 </p>
-                <h2 className="gallery-h2 mt-1 text-[var(--text-ink)]">
+                <h2 className="gallery-h2 mt-1 text-black">
                   Vazhachal Forest Museum &amp; Interpretation Centre
                 </h2>
               </div>
@@ -400,11 +400,11 @@ export default function PortfolioPage() {
                       width={520}
                       height={380}
                       loading="lazy"
-                      className="aspect-[4/3] w-full object-cover"
+                      className="aspect-[4/3] w-full rounded-[10px] border border-black/[0.05] object-cover"
                     />
                   ) : (
-                    <div className="flex aspect-[4/3] items-center justify-center border border-[var(--accent-amber-border)] bg-[var(--accent-amber-bg)] p-6 text-center">
-                      <p className="text-xs leading-relaxed text-[var(--text-ink)]">
+                    <div className="flex aspect-[4/3] items-center justify-center rounded-[10px] border border-black/[0.08] bg-[#f5f5f5] p-6 text-center">
+                      <p className="text-xs leading-relaxed text-[#6e6e6e]">
                         {item.subject}
                       </p>
                     </div>
@@ -505,25 +505,23 @@ export default function PortfolioPage() {
           <section
             id="contact"
             tabIndex={-1}
-            className="border-t border-[var(--border-strong)] bg-[var(--bg-stone)] px-6 py-8 sm:px-10 sm:py-10"
+            className="rounded-[12px] border border-black/[0.05] bg-[#f5f5f5] px-6 py-8 sm:px-10 sm:py-10"
           >
-            <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-[var(--border-stone)] pb-4">
-              <h2 className="gallery-h2 text-[var(--text-ink)]">Professional Contact</h2>
+            <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-black/[0.08] pb-4">
+              <h2 className="gallery-h2 text-black">Professional Contact</h2>
               <VerificationBadge status="verified" />
             </div>
 
             <div className="mt-6 grid gap-8 sm:grid-cols-2">
               <div>
-                <p className="text-xs font-semibold tracking-wider text-[var(--accent-bronze)] uppercase">
-                  Direct Email
-                </p>
-                <p className="mt-2 text-base font-medium text-[var(--text-ink)]">
+                <p className="text-xs font-medium text-[#6e6e6e]">Direct Email</p>
+                <p className="mt-2 text-base font-medium text-black">
                   {VERIFIED_PORTFOLIO.contact.email}
                 </p>
                 <div className="no-print mt-4 flex flex-wrap gap-3">
                   <a
                     href={`mailto:${VERIFIED_PORTFOLIO.contact.email}`}
-                    className="bg-[var(--text-ink)] px-4 py-2 text-xs font-medium text-white transition hover:bg-[var(--accent-forest)]"
+                    className="rounded-[10px] bg-black px-4 py-2 text-xs font-medium text-white transition hover:bg-black/80"
                   >
                     Send Email
                   </a>
@@ -535,9 +533,7 @@ export default function PortfolioPage() {
               </div>
 
               <div>
-                <p className="text-xs font-semibold tracking-wider text-[var(--accent-bronze)] uppercase">
-                  Telephone &amp; Location
-                </p>
+                <p className="text-xs font-medium text-[#6e6e6e]">Telephone &amp; Location</p>
                 <p className="mt-2 text-base font-medium text-[var(--text-ink)] tabular-nums">
                   <a href={`tel:${VERIFIED_PORTFOLIO.contact.phone.replace(/\s+/g, "")}`}>
                     {VERIFIED_PORTFOLIO.contact.phone}

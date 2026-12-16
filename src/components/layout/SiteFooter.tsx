@@ -1,102 +1,71 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { PenLine } from "lucide-react";
 import { VERIFIED_PORTFOLIO } from "@/data/verified-profile";
 import { ROUTES } from "@/lib/routes";
 
+const FOOTER_LINKS = [
+  { href: ROUTES.portfolio, label: "Portfolio" },
+  { href: ROUTES.jobs, label: "Jobs" },
+  { href: ROUTES.cvBuilder, label: "CV Builder" },
+  { href: ROUTES.letterBuilder, label: "Letter Builder" },
+  { href: ROUTES.resources, label: "Resources" },
+  { href: ROUTES.employers, label: "Employers" },
+  { href: ROUTES.careersAccount, label: "Alerts" },
+  { href: ROUTES.disclosures, label: "Disclosures" },
+  { href: ROUTES.adminLogin, label: "Admin" },
+];
+
 export function SiteFooter() {
+  const pathname = usePathname() || "/";
+  const isAdminRoute = pathname.startsWith("/admin");
+
   return (
-    <footer className="site-footer no-print bg-[#151715] text-[#ebe6dc]">
-      <div className="mx-auto max-w-7xl px-5 py-14 sm:px-10">
-        <div className="grid gap-10 md:grid-cols-12">
-          <div className="md:col-span-5">
-            <p className="font-editorial text-2xl text-white">{VERIFIED_PORTFOLIO.fullName}</p>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-[#b3aea4]">
-              Personal curatorial archive, museum conservation dossier, and international heritage
-              careers index published on a single domain at{" "}
-              <span className="text-white">akhiltj.in</span>.
-            </p>
-            <p className="mt-5 text-xs text-[#9c978d]">
-              {VERIFIED_PORTFOLIO.location} ·{" "}
-              <a
-                href={`mailto:${VERIFIED_PORTFOLIO.contact.email}`}
-                className="text-[#ebe6dc] underline decoration-[#6d6960] underline-offset-4 hover:text-white"
+    <>
+      <footer className="site-footer no-print mx-auto w-full max-w-[1440px] px-5 pt-10 pb-14">
+        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+          <Link
+            href={ROUTES.home}
+            className="text-[14px] font-bold tracking-[-0.02em] text-black no-underline"
+          >
+            Akhil TJ
+          </Link>
+
+          <nav
+            aria-label="Footer"
+            className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 sm:gap-y-2"
+          >
+            <a
+              href={`mailto:${VERIFIED_PORTFOLIO.contact.email}`}
+              className="text-[14px] font-bold tracking-[-0.02em] text-black/50 transition hover:text-black"
+            >
+              Email
+            </a>
+            {FOOTER_LINKS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                className="text-[14px] font-bold tracking-[-0.02em] text-black/50 transition hover:text-black"
               >
-                {VERIFIED_PORTFOLIO.contact.email}
-              </a>
-            </p>
-          </div>
-
-          <div className="md:col-span-3 md:col-start-7">
-            <p className="text-xs font-semibold tracking-widest text-[#9c978d] uppercase">
-              Practice &amp; Tools
-            </p>
-            <ul className="mt-3 space-y-2 text-sm">
-              <li>
-                <Link href={ROUTES.home} className="hover:underline">
-                  Home
-                </Link>
-              </li>
-              <li>
-                <Link href={ROUTES.portfolio} className="hover:underline">
-                  Portfolio Monograph
-                </Link>
-              </li>
-              <li>
-                <Link href={ROUTES.jobs} className="hover:underline">
-                  Job Notifications
-                </Link>
-              </li>
-              <li>
-                <Link href={ROUTES.cvBuilder} className="hover:underline">
-                  CV Builder
-                </Link>
-              </li>
-              <li>
-                <Link href={ROUTES.letterBuilder} className="hover:underline">
-                  Letter &amp; SoP Builder
-                </Link>
-              </li>
-            </ul>
-          </div>
-
-          <div className="md:col-span-3">
-            <p className="text-xs font-semibold tracking-widest text-[#9c978d] uppercase">
-              Institutions &amp; Governance
-            </p>
-            <ul className="mt-3 space-y-2 text-sm">
-              <li>
-                <Link href={ROUTES.careers} className="hover:underline">
-                  Careers Hub
-                </Link>
-              </li>
-              <li>
-                <Link href={ROUTES.resources} className="hover:underline">
-                  Career Resources
-                </Link>
-              </li>
-              <li>
-                <Link href={ROUTES.employers} className="hover:underline">
-                  Submit a Vacancy
-                </Link>
-              </li>
-              <li>
-                <Link href={ROUTES.disclosures} className="hover:underline">
-                  Editorial Disclosures
-                </Link>
-              </li>
-              <li>
-                <Link href={ROUTES.adminLogin} className="text-[#9c978d] hover:text-white hover:underline">
-                  Admin Sign In
-                </Link>
-              </li>
-            </ul>
-          </div>
+                {item.label}
+              </Link>
+            ))}
+          </nav>
         </div>
+      </footer>
 
-        <div className="mt-12 flex flex-col justify-between gap-3 border-t border-[#2d302c] pt-6 text-xs text-[#8f8a80] sm:flex-row sm:items-center">
-          <p>© {new Date().getFullYear()} {VERIFIED_PORTFOLIO.fullName} · akhiltj.in</p>
-          <p>Verified heritage opportunities only · No unauthorised scraping or invented vacancies.</p>
-        </div>
-      </div>
-    </footer>
+      {/* Signature Floating Bottom-Right Frosted CTA ("Get in touch") */}
+      {!isAdminRoute ? (
+        <Link
+          href={`${ROUTES.portfolio}#contact`}
+          className="frosted-pill no-print fixed right-5 bottom-5 z-40 inline-flex items-center gap-2 rounded-[14px] px-4 py-2.5 text-[13px] font-semibold tracking-[-0.02em] text-black no-underline transition hover:bg-white"
+        >
+          <PenLine size={14} strokeWidth={2} aria-hidden="true" />
+          <span>Get in touch</span>
+        </Link>
+      ) : null}
+    </>
   );
 }
