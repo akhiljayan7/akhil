@@ -480,6 +480,8 @@ export async function POST(
       }
       const row = {
         ...parsed.data,
+        image_url: parsed.data.image_url || null,
+        video_url: parsed.data.video_url || null,
         target_url: parsed.data.target_url || null,
         created_by: parsed.data.id ? undefined : ctx.userId,
       };

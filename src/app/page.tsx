@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AdSlotBanner } from "@/components/monetisation/AdSlotBanner";
 import { VERIFIED_PORTFOLIO } from "@/data/verified-profile";
 import { ROUTES } from "@/lib/routes";
 
@@ -61,9 +62,9 @@ const FOCUS_AREAS = [
 export default function HomePage() {
   return (
     <main className="bg-white text-black">
-      {/* 1. Asymmetric High-Negative-Space Hero (Matches Mobile order swap & low desktop statement) */}
+      {/* 1. Concise Hero: Brief About Akhil TJ + What Is Inside This Website */}
       <section className="mx-auto flex max-w-[1440px] flex-col justify-between px-5 pt-6 pb-14 lg:min-h-[calc(100dvh-76px)] lg:pb-32">
-        {/* Top-Right Studio Media Frame (Appears second on mobile via order) */}
+        {/* Top-Right Studio Portrait (Second on mobile, right on desktop) */}
         <div className="order-2 mt-8 flex justify-end lg:order-1 lg:mt-0">
           <div className="relative h-[340px] w-full overflow-hidden rounded-[10px] border border-black/[0.05] bg-[#f5f5f5] sm:h-[401px] sm:w-[339px]">
             <img
@@ -77,19 +78,20 @@ export default function HomePage() {
           </div>
         </div>
 
-        {/* Bottom Tight-Tracked Mixed-Tone Editorial Statement (Appears first on mobile) */}
+        {/* Bottom Brief About Akhil + Website Scope */}
         <div className="order-1 pt-8 lg:order-2 lg:pt-12">
           <h1 className="studio-statement max-w-[1225px] text-black">
-            Akhil is a museologist &amp; heritage advisor based in Kerala, advancing exhibition
-            research, manuscript care, and international museum careers.{" "}
+            I am Akhil TJ, a museologist and heritage professional documenting museums and cultural
+            preservation.{" "}
             <span className="text-[#6e6e6e]">
-              Affiliated with ICOM, PAMA Institute, Deccan College, and ASSF.
+              Inside this website: my verified portfolio, heritage job notifications, and free CV
+              and application letter builders.
             </span>
           </h1>
         </div>
       </section>
 
-      {/* 2. Selected Work (Tight 10px 3x2 Showcase Grid) */}
+      {/* 2. Selected Work (Tight 10px 3x2 Grid) */}
       <section className="mx-auto max-w-[1440px] px-5 pt-6">
         <div className="flex items-baseline justify-between gap-4">
           <h2 className="gallery-h2 text-black">Selected work</h2>
@@ -140,7 +142,36 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* 3. Asymmetric 50/50 Focus Areas Split */}
+      {/* 3. Inline Photo / Display Ad & Trending News Video Space */}
+      <section className="mx-auto max-w-[1440px] px-5 pt-16">
+        <div className="flex items-baseline justify-between gap-4">
+          <h2 className="gallery-h2 text-black">Featured media &amp; sponsorships</h2>
+          <Link
+            href={ROUTES.disclosures}
+            className="text-xs font-medium text-[#6e6e6e] underline hover:text-black"
+          >
+            Ad disclosures
+          </Link>
+        </div>
+        <div className="mt-5 grid gap-[10px] lg:grid-cols-2">
+          <AdSlotBanner
+            placement="home_inline"
+            showPreviewPlaceholder
+            mediaKind="photo"
+            placeholderTitle="Ad photo & sponsor banner space"
+            placeholderHint="Dedicated 16:9 placement for cultural institutions, photo ads, or Google AdSense units alongside page content."
+          />
+          <AdSlotBanner
+            placement="trending_video"
+            showPreviewPlaceholder
+            mediaKind="video"
+            placeholderTitle="Trending news & partner video player space"
+            placeholderHint="Watch featured heritage news reels, exhibition trailers, or sponsored MP4 video placements inline."
+          />
+        </div>
+      </section>
+
+      {/* 4. Asymmetric 50/50 Focus Areas Split */}
       <section className="mx-auto max-w-[1440px] px-5 pt-20 pb-20 lg:pt-24 lg:pb-28">
         <div className="grid gap-8 md:grid-cols-2 md:items-start">
           <div>

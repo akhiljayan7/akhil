@@ -8,6 +8,7 @@ import { GET as getAdsTxt } from "@/app/ads.txt/route";
 import { POST as postServiceInquiry } from "@/app/api/monetisation/service-inquiry/route";
 import { POST as postTrackEvent } from "@/app/api/monetisation/track/route";
 import { GET as getAffiliateRedirect } from "@/app/go/[slug]/route";
+import { advertisementAdminSchema } from "@/lib/admin/validation";
 import {
   formatAdsTxtRecord,
   isValidAdSenseClientId,
@@ -92,5 +93,29 @@ describe("Stage 8 Monetisation, AdSense, Affiliates & Disclosures", () => {
     );
     expect(portfolioSrc).not.toContain("AdSlotBanner");
     expect(portfolioSrc).not.toContain("adsbygoogle");
+    expect(portfolioSrc.toLowerCase()).not.toContain("heritage advisor");
+  });
+
+  it("validates photo/video advertisement placements safely and rejects unsafe media URLs", () => {
+    const validVideoAd = advertisementAdminSchema.safeParse({
+      title: "International Conservation Talk",
+      placement: "trending_video",
+      network: "direct",
+      image_url: "https://cdn.example.org/poster.jpg",
+      video_url: "https://cdn.example.org/clip.mp4",
+      target_url: "https://museum.example.org/watch",
+      disclosure_label: "Sponsored Media",
+      is_active: true,
+    });
+    expect(validVideoAd.success).toBe(true);
+
+    const badVideoAd = advertisementAdminSchema.safeParse({
+      title: "Unsafe Media",
+      placement: "home_inline",
+      network: "direct",
+      video_url: "javascript:alert(1)",
+      is_active: true,
+    });
+    expect(badVideoAd.success).toBe(false);
   });
 });

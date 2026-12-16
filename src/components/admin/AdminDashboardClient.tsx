@@ -911,7 +911,7 @@ export function AdminDashboardClient({
           {activeModule === "ads" ? (
             <div className="space-y-4">
               <form
-                className="grid gap-3 rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] p-4 sm:grid-cols-4"
+                className="grid gap-3 rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] p-4 sm:grid-cols-2"
                 onSubmit={async (e) => {
                   e.preventDefault();
                   const fd = new FormData(e.currentTarget);
@@ -922,6 +922,10 @@ export function AdminDashboardClient({
                       title: String(fd.get("title")),
                       placement: String(fd.get("placement")),
                       network: String(fd.get("network")),
+                      sponsor_name: String(fd.get("sponsor_name") || "") || null,
+                      image_url: String(fd.get("image_url") || "") || null,
+                      video_url: String(fd.get("video_url") || "") || null,
+                      target_url: String(fd.get("target_url") || "") || null,
                       adsense_slot_id: String(fd.get("adsense_slot_id")) || null,
                       disclosure_label: "Sponsored Advertisement",
                       is_active: true,
@@ -931,8 +935,11 @@ export function AdminDashboardClient({
                   if (ok) e.currentTarget.reset();
                 }}
               >
-                <input name="title" placeholder="Ad Campaign Title" required className="field-control" />
+                <input name="title" placeholder="Ad / Video / Trending Clip Title" required className="field-control" />
+                <input name="sponsor_name" placeholder="Sponsor or Partner Name (optional)" className="field-control" />
                 <select name="placement" className="field-control">
+                  <option value="home_inline">Homepage Inline Photo/Banner Space</option>
+                  <option value="trending_video">Trending Video &amp; Partner Clip Space</option>
                   <option value="careers_top_banner">Careers Top Banner</option>
                   <option value="jobs_sidebar">Jobs Sidebar</option>
                   <option value="jobs_in_feed">Jobs In-Feed</option>
@@ -940,12 +947,15 @@ export function AdminDashboardClient({
                   <option value="builder_footer">Builder Footer</option>
                 </select>
                 <select name="network" className="field-control">
+                  <option value="direct">Direct Photo / Video Sponsor</option>
+                  <option value="institutional_partner">Institutional Partner Media</option>
                   <option value="adsense">Google AdSense</option>
-                  <option value="direct">Direct Sponsor</option>
-                  <option value="institutional_partner">Institutional Partner</option>
                 </select>
+                <input name="image_url" type="url" placeholder="Photo / Poster Image URL (https://...)" className="field-control" />
+                <input name="video_url" type="url" placeholder="Video MP4 / WebM URL (https://...)" className="field-control" />
+                <input name="target_url" type="url" placeholder="Click Destination URL (https://...)" className="field-control" />
                 <div className="flex gap-2">
-                  <input name="adsense_slot_id" placeholder="AdSense Slot ID" className="field-control" />
+                  <input name="adsense_slot_id" placeholder="AdSense Slot ID (if AdSense)" className="field-control" />
                   <button type="submit" className="shrink-0 rounded-md bg-[var(--accent-forest)] px-4 text-xs font-semibold text-white">
                     Add
                   </button>

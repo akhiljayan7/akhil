@@ -59,7 +59,7 @@ export function SiteHeader() {
               Akhil TJ
             </span>
             <span className="block text-[14px] leading-tight font-medium tracking-[-0.02em] text-black/50">
-              Museologist &amp; Heritage Advisor
+              Museologist &amp; Heritage Professional
             </span>
           </span>
         </Link>

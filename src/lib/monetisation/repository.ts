@@ -17,6 +17,8 @@ export const DEFAULT_MONETISATION_CONTROLS: MonetisationControls = {
 };
 
 export type AdPlacement =
+  | "home_inline"
+  | "trending_video"
   | "careers_top_banner"
   | "jobs_sidebar"
   | "jobs_in_feed"
@@ -30,6 +32,7 @@ export interface PublicAdvertisement {
   network: "adsense" | "direct" | "institutional_partner";
   sponsor_name: string | null;
   image_url: string | null;
+  video_url: string | null;
   target_url: string | null;
   adsense_slot_id: string | null;
   disclosure_label: string;
@@ -104,14 +107,17 @@ export async function getActiveAdsForPlacement(
   const { data } = await supabase
     .from("advertisements")
     .select(
-      "id, title, placement, network, sponsor_name, image_url, target_url, adsense_slot_id, disclosure_label"
+      "id, title, placement, network, sponsor_name, image_url, video_url, target_url, adsense_slot_id, disclosure_label"
     )
     .eq("placement", placement)
     .eq("is_active", true)
     .limit(3);
 
   return ((data ?? []) as PublicAdvertisement[]).filter(
-    (ad) => !ad.target_url || isSafeHttpUrl(ad.target_url)
+    (ad) =>
+      (!ad.target_url || isSafeHttpUrl(ad.target_url)) &&
+      (!ad.image_url || isSafeHttpUrl(ad.image_url)) &&
+      (!ad.video_url || isSafeHttpUrl(ad.video_url))
   );
 }
 

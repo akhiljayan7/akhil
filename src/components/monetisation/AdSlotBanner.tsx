@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { ExternalLink } from "lucide-react";
+import { ExternalLink, Image as ImageIcon, PlayCircle } from "lucide-react";
+import { isSafeHttpUrl } from "@/lib/careers/validation";
 import { getPublicEnv } from "@/lib/env";
 import {
   type AdPlacement,
@@ -11,39 +12,97 @@ import { ROUTES } from "@/lib/routes";
 
 interface AdSlotBannerProps {
   placement: AdPlacement;
+  showPreviewPlaceholder?: boolean;
+  mediaKind?: "photo" | "video" | "any";
+  placeholderTitle?: string;
+  placeholderHint?: string;
 }
 
-export async function AdSlotBanner({ placement }: AdSlotBannerProps) {
+export async function AdSlotBanner({
+  placement,
+  showPreviewPlaceholder = false,
+  mediaKind = "any",
+  placeholderTitle = "Sponsored photo or video space",
+  placeholderHint = "Reserved inline placement for partner photos, Google AdSense, or trending video features. Configured under Admin → Advertisements.",
+}: AdSlotBannerProps) {
   const [controls, ads] = await Promise.all([
     getMonetisationControls(),
     getActiveAdsForPlacement(placement),
   ]);
 
   const directAd = ads.find((ad) => ad.network !== "adsense");
-  if (directAd && directAd.target_url) {
+  if (directAd) {
+    const safeVideoUrl = directAd.video_url && isSafeHttpUrl(directAd.video_url) ? directAd.video_url : null;
+    const safeImageUrl = directAd.image_url && isSafeHttpUrl(directAd.image_url) ? directAd.image_url : null;
+    const safeTargetUrl =
+      directAd.target_url && isSafeHttpUrl(directAd.target_url) ? directAd.target_url : null;
+
     return (
       <aside
         aria-label={directAd.disclosure_label}
-        className="no-print my-6 rounded-xl border border-[var(--accent-amber-border)] bg-[var(--accent-amber-bg)]/60 p-4"
+        className="no-print my-6 rounded-[12px] border border-black/[0.08] bg-[#f5f5f5] p-5"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
-          <span className="font-mono-meta font-semibold tracking-wider text-[var(--accent-bronze)] uppercase">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#6e6e6e]">
+          <span className="font-medium text-black">
             {directAd.disclosure_label}
             {directAd.sponsor_name ? ` · ${directAd.sponsor_name}` : ""}
           </span>
-          <Link href={ROUTES.disclosures} className="text-[var(--text-muted)] underline">
+          <Link href={ROUTES.disclosures} className="underline hover:text-black">
             Disclosure
           </Link>
         </div>
-        <a
-          href={directAd.target_url}
-          target="_blank"
-          rel="noopener noreferrer sponsored"
-          className="mt-2 flex items-center justify-between gap-3 text-sm font-semibold text-[var(--text-ink)] hover:text-[var(--accent-forest)] hover:underline"
-        >
-          <span>{directAd.title}</span>
-          <ExternalLink size={14} aria-hidden="true" />
-        </a>
+
+        {safeVideoUrl ? (
+          <div className="mt-3 overflow-hidden rounded-[10px] border border-black/[0.06] bg-black">
+            <video
+              controls
+              playsInline
+              preload="metadata"
+              poster={safeImageUrl ?? undefined}
+              className="aspect-video w-full object-cover"
+            >
+              <source src={safeVideoUrl} />
+            </video>
+          </div>
+        ) : safeImageUrl ? (
+          safeTargetUrl ? (
+            <a
+              href={safeTargetUrl}
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+              className="mt-3 block overflow-hidden rounded-[10px] border border-black/[0.06]"
+            >
+              <img
+                src={safeImageUrl}
+                alt={directAd.title}
+                className="aspect-[16/9] max-h-[340px] w-full object-cover"
+              />
+            </a>
+          ) : (
+            <div className="mt-3 overflow-hidden rounded-[10px] border border-black/[0.06]">
+              <img
+                src={safeImageUrl}
+                alt={directAd.title}
+                className="aspect-[16/9] max-h-[340px] w-full object-cover"
+              />
+            </div>
+          )
+        ) : null}
+
+        <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+          <p className="text-sm font-medium text-black">{directAd.title}</p>
+          {safeTargetUrl ? (
+            <a
+              href={safeTargetUrl}
+              target="_blank"
+              rel="noopener noreferrer sponsored"
+              className="inline-flex items-center gap-1.5 rounded-[8px] bg-black px-3.5 py-1.5 text-xs font-medium text-white no-underline hover:bg-black/80"
+            >
+              <span>Visit Sponsor</span>
+              <ExternalLink size={12} aria-hidden="true" />
+            </a>
+          ) : null}
+        </div>
       </aside>
     );
   }
@@ -59,11 +118,9 @@ export async function AdSlotBanner({ placement }: AdSlotBannerProps) {
     return (
       <aside
         aria-label="Advertisement"
-        className="no-print my-6 min-h-[100px] rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] p-3 text-center"
+        className="no-print my-6 min-h-[120px] rounded-[12px] border border-black/[0.08] bg-[#fafafa] p-4 text-center"
       >
-        <p className="mb-1 font-mono-meta text-[10px] tracking-wider text-[var(--text-muted)] uppercase">
-          {adsenseAd.disclosure_label}
-        </p>
+        <p className="mb-2 text-[11px] font-medium text-[#6e6e6e]">{adsenseAd.disclosure_label}</p>
         <ins
           className="adsbygoogle block"
           data-ad-client={env.NEXT_PUBLIC_ADSENSE_CLIENT_ID}
@@ -75,6 +132,49 @@ export async function AdSlotBanner({ placement }: AdSlotBannerProps) {
     );
   }
 
-  // Collapse cleanly when no active sponsor or AdSense campaign is enabled
-  return null;
+  if (!showPreviewPlaceholder) {
+    return null;
+  }
+
+  return (
+    <aside
+      aria-label="Reserved advertisement and media space"
+      className="no-print rounded-[12px] border border-dashed border-black/15 bg-[#fafafa] p-5"
+    >
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#6e6e6e]">
+        <span className="font-medium text-black">
+          {mediaKind === "video"
+            ? "Sponsored & Trending Video Space"
+            : mediaKind === "photo"
+              ? "Sponsored Photo & Display Ad Space"
+              : "Sponsored Media Space"}
+        </span>
+        <Link href={ROUTES.disclosures} className="underline hover:text-black">
+          Ad Disclosure
+        </Link>
+      </div>
+
+      <div className="mt-3 flex min-h-[160px] flex-col items-center justify-center rounded-[10px] border border-black/[0.06] bg-white px-5 py-7 text-center">
+        {mediaKind === "video" ? (
+          <PlayCircle size={28} strokeWidth={1.5} className="text-black/60" aria-hidden="true" />
+        ) : (
+          <ImageIcon size={28} strokeWidth={1.5} className="text-black/60" aria-hidden="true" />
+        )}
+        <p className="mt-2.5 text-sm font-semibold tracking-[-0.02em] text-black">
+          {placeholderTitle}
+        </p>
+        <p className="mt-1 max-w-md text-xs leading-relaxed text-[#6e6e6e]">
+          {placeholderHint}
+        </p>
+        <div className="mt-4 flex flex-wrap justify-center gap-4 text-xs">
+          <Link href={ROUTES.employers} className="font-medium text-black underline underline-offset-4">
+            Sponsor / Partner Inquiry →
+          </Link>
+          <Link href={ROUTES.adminLogin} className="text-[#6e6e6e] hover:text-black">
+            Manage in Admin
+          </Link>
+        </div>
+      </div>
+    </aside>
+  );
 }

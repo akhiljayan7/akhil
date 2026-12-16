@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Search } from "lucide-react";
+import { AdSlotBanner } from "@/components/monetisation/AdSlotBanner";
 import { HERITAGE_CAREER_CATEGORIES } from "@/data/career-categories";
 import { OPPORTUNITY_TYPES } from "@/lib/careers/validation";
 import { ROUTES } from "@/lib/routes";
@@ -101,6 +102,26 @@ export default function CareersHubPage() {
               Editorial policy
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* Inline Video & Partner Ad Space Within Careers Text */}
+      <section className="py-8">
+        <div className="grid gap-[10px] lg:grid-cols-2">
+          <AdSlotBanner
+            placement="careers_top_banner"
+            showPreviewPlaceholder
+            mediaKind="photo"
+            placeholderTitle="Sponsored career display & AdSense banner"
+            placeholderHint="Visible banner/photo ad placement within the heritage careers hub."
+          />
+          <AdSlotBanner
+            placement="trending_video"
+            showPreviewPlaceholder
+            mediaKind="video"
+            placeholderTitle="Trending news & museum sector video space"
+            placeholderHint="Inline 16:9 player for trending museum sector clips or sponsored partner videos."
+          />
         </div>
       </section>
 

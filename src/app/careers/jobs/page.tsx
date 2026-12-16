@@ -51,8 +51,25 @@ export default async function JobsDirectoryPage({ searchParams }: JobsPageProps)
         </div>
       </div>
 
-      <AdSlotBanner placement="careers_top_banner" />
+      <div className="mb-8">
+        <AdSlotBanner
+          placement="careers_top_banner"
+          showPreviewPlaceholder
+          mediaKind="photo"
+          placeholderTitle="Featured photo ad / partner placement"
+          placeholderHint="Optional top-of-feed sponsor photo, recruitment banner, or Google AdSense slot."
+        />
+      </div>
       <JobsDirectoryClient initialResult={initialResult} initialQuery={normalized} />
+      <div className="mt-10">
+        <AdSlotBanner
+          placement="jobs_in_feed"
+          showPreviewPlaceholder
+          mediaKind="video"
+          placeholderTitle="In-feed video ad & trending heritage news space"
+          placeholderHint="Dedicated 16:9 slot below the job list for partner videos, reels, or AdSense."
+        />
+      </div>
     </main>
   );
 }

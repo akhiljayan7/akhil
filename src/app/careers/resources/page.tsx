@@ -63,6 +63,17 @@ export default function ResourcesPage() {
         </div>
       </section>
 
+      {/* Inline Sponsored Video / Photo Space Between Articles */}
+      <section className="mt-10">
+        <AdSlotBanner
+          placement="resources_inline"
+          showPreviewPlaceholder
+          mediaKind="video"
+          placeholderTitle="Trending heritage news & sponsored video spot"
+          placeholderHint="Watch trending cultural sector updates, training videos, or sponsored partner ads right between guides."
+        />
+      </section>
+
       {/* Tooling CTA */}
       <section className="mt-12 rounded-xl border border-[var(--border-stone)] bg-[var(--bg-stone)] p-6 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-6">

@@ -137,6 +137,8 @@ export const advertisementAdminSchema = z.object({
   id: z.string().uuid().optional(),
   title: z.string().trim().min(2).max(140),
   placement: z.enum([
+    "home_inline",
+    "trending_video",
     "careers_top_banner",
     "jobs_sidebar",
     "jobs_in_feed",
@@ -145,6 +147,8 @@ export const advertisementAdminSchema = z.object({
   ]),
   network: z.enum(["adsense", "direct", "institutional_partner"]),
   sponsor_name: z.string().trim().max(140).nullable().optional(),
+  image_url: safeHttpUrlSchema.nullable().optional().or(z.literal("")),
+  video_url: safeHttpUrlSchema.nullable().optional().or(z.literal("")),
   target_url: safeHttpUrlSchema.nullable().optional().or(z.literal("")),
   adsense_slot_id: z.string().trim().max(64).nullable().optional(),
   disclosure_label: z.string().trim().min(3).max(80).default("Sponsored Advertisement"),
