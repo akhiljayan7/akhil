@@ -327,12 +327,12 @@ function AtmosphericParticleCanvas({
 
     let width = window.innerWidth;
     let height = window.innerHeight;
-    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let dpr = width < 640 ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
 
     const resize = () => {
       width = window.innerWidth;
       height = window.innerHeight;
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      dpr = width < 640 ? 1 : Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       canvas.style.width = `${width}px`;
@@ -342,11 +342,11 @@ function AtmosphericParticleCanvas({
     resize();
 
     const scaleCount = (desktopCount: number) =>
-      width < 640 ? Math.max(24, Math.round(desktopCount * 0.55)) : desktopCount;
+      width < 640 ? Math.max(18, Math.round(desktopCount * 0.45)) : Math.round(desktopCount * 0.72);
 
     const drops: DropParticle[] =
       effect === "rain"
-        ? Array.from({ length: scaleCount(105) }, () => ({
+        ? Array.from({ length: scaleCount(96) }, () => ({
             x: Math.random() * (width + 120) - 60,
             y: Math.random() * height,
             len: 14 + Math.random() * 20,
@@ -360,7 +360,7 @@ function AtmosphericParticleCanvas({
 
     const flakes: FlakeParticle[] =
       effect === "snow"
-        ? Array.from({ length: scaleCount(88) }, () => ({
+        ? Array.from({ length: scaleCount(84) }, () => ({
             x: Math.random() * width,
             y: Math.random() * height,
             radius: 1.8 + Math.random() * 3.8,
@@ -374,7 +374,7 @@ function AtmosphericParticleCanvas({
     const petalColors = ["#f59e0b", "#ea580c", "#e11d48", "#10b981", "#fb7185"] as const;
     const petals: PetalParticle[] =
       effect === "petals"
-        ? Array.from({ length: scaleCount(42) }, (_, i) => ({
+        ? Array.from({ length: scaleCount(38) }, (_, i) => ({
             x: Math.random() * width,
             y: Math.random() * height,
             size: 5 + Math.random() * 6,
@@ -388,9 +388,28 @@ function AtmosphericParticleCanvas({
         : [];
 
     const fireflyColors = ["#fbbf24", "#34d399", "#38bdf8", "#f472b6"] as const;
+    const fireflySprites =
+      effect === "fireflies"
+        ? fireflyColors.map((color) => {
+            const off = document.createElement("canvas");
+            off.width = 48;
+            off.height = 48;
+            const octx = off.getContext("2d");
+            if (octx) {
+              const g = octx.createRadialGradient(24, 24, 0, 24, 24, 24);
+              g.addColorStop(0, color);
+              g.addColorStop(1, "rgba(255, 255, 255, 0)");
+              octx.fillStyle = g;
+              octx.beginPath();
+              octx.arc(24, 24, 24, 0, Math.PI * 2);
+              octx.fill();
+            }
+            return off;
+          })
+        : [];
     const fireflies: FireflyParticle[] =
       effect === "fireflies"
-        ? Array.from({ length: scaleCount(44) }, (_, i) => ({
+        ? Array.from({ length: scaleCount(38) }, (_, i) => ({
             x: Math.random() * width,
             y: Math.random() * height,
             radius: 2.2 + Math.random() * 3.4,
@@ -419,20 +438,19 @@ function AtmosphericParticleCanvas({
         const isDarkTheme = palette === "festival";
         const baseColor = isDarkTheme ? "165, 243, 252" : "15, 118, 110";
         ctx.lineCap = "round";
+        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = `rgba(${baseColor}, 0.28)`;
+        ctx.beginPath();
 
         for (const drop of drops) {
           drop.x += drop.wind * dt;
           drop.y += drop.speed * dt;
 
           const angleScale = drop.len / drop.speed;
-          ctx.strokeStyle = `rgba(${baseColor}, ${drop.alpha})`;
-          ctx.lineWidth = drop.width;
-          ctx.beginPath();
           ctx.moveTo(drop.x, drop.y);
           ctx.lineTo(drop.x + drop.wind * angleScale, drop.y + drop.len);
-          ctx.stroke();
 
-          if (drop.y > height - 18 && Math.random() < 0.09 && ripples.length < 24) {
+          if (drop.y > height - 18 && Math.random() < 0.07 && ripples.length < 18) {
             ripples.push({
               x: drop.x,
               y: height - 8 - Math.random() * 24,
@@ -447,6 +465,7 @@ function AtmosphericParticleCanvas({
             drop.x = Math.random() * (width + 140) - 20;
           }
         }
+        ctx.stroke();
 
         for (let i = ripples.length - 1; i >= 0; i--) {
           const r = ripples[i];
@@ -465,6 +484,12 @@ function AtmosphericParticleCanvas({
         }
       } else if (effect === "snow") {
         const isDarkTheme = palette === "festival";
+        ctx.fillStyle = isDarkTheme ? "rgba(255, 255, 255, 0.78)" : "rgba(255, 255, 255, 0.88)";
+        ctx.strokeStyle = isDarkTheme
+          ? "rgba(147, 197, 253, 0.28)"
+          : "rgba(59, 130, 246, 0.3)";
+        ctx.lineWidth = 0.9;
+        ctx.beginPath();
         for (const f of flakes) {
           f.y += f.speedY * dt;
           const sway = Math.cos(totalTime * 1.15 + f.driftPhase) * f.driftAmp * dt;
@@ -477,19 +502,13 @@ function AtmosphericParticleCanvas({
           if (f.x > width + 10) f.x = -10;
           if (f.x < -10) f.x = width + 10;
 
-          ctx.fillStyle = isDarkTheme
-            ? `rgba(255, 255, 255, ${f.alpha})`
-            : `rgba(255, 255, 255, ${Math.min(1, f.alpha + 0.12)})`;
-          ctx.strokeStyle = isDarkTheme
-            ? `rgba(147, 197, 253, ${f.alpha * 0.35})`
-            : `rgba(59, 130, 246, ${f.alpha * 0.4})`;
-          ctx.lineWidth = 1;
-          ctx.beginPath();
+          ctx.moveTo(f.x + f.radius, f.y);
           ctx.arc(f.x, f.y, f.radius, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.stroke();
         }
+        ctx.fill();
+        ctx.stroke();
       } else if (effect === "petals") {
+        ctx.globalAlpha = 0.72;
         for (const p of petals) {
           p.y += p.speedY * dt;
           p.x += (p.speedX + Math.sin(totalTime * 1.4 + p.phase) * 22) * dt;
@@ -506,14 +525,16 @@ function AtmosphericParticleCanvas({
           ctx.translate(p.x, p.y);
           ctx.rotate(p.angle);
           ctx.fillStyle = p.color;
-          ctx.globalAlpha = 0.72;
           ctx.beginPath();
           ctx.ellipse(0, 0, p.size, p.size * 0.56, 0, 0, Math.PI * 2);
           ctx.fill();
           ctx.restore();
         }
+        ctx.globalAlpha = 1;
       } else if (effect === "fireflies") {
-        for (const fly of fireflies) {
+        for (let i = 0; i < fireflies.length; i++) {
+          const fly = fireflies[i];
+          if (!fly) continue;
           fly.x += (fly.vx + Math.sin(totalTime * 0.9 + fly.pulsePhase) * 14) * dt;
           fly.y += fly.vy * dt;
 
@@ -525,24 +546,14 @@ function AtmosphericParticleCanvas({
           if (fly.x < -20) fly.x = width + 16;
 
           const glow = 0.28 + 0.65 * (0.5 + 0.5 * Math.sin(totalTime * fly.pulseSpeed + fly.pulsePhase));
-          ctx.save();
-          ctx.globalAlpha = glow;
-          const gradient = ctx.createRadialGradient(
-            fly.x,
-            fly.y,
-            0,
-            fly.x,
-            fly.y,
-            fly.radius * 4.2
-          );
-          gradient.addColorStop(0, fly.color);
-          gradient.addColorStop(1, "rgba(255, 255, 255, 0)");
-          ctx.fillStyle = gradient;
-          ctx.beginPath();
-          ctx.arc(fly.x, fly.y, fly.radius * 4.2, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
+          const sprite = fireflySprites[i % fireflySprites.length];
+          if (sprite) {
+            const drawRadius = fly.radius * 4.2;
+            ctx.globalAlpha = glow;
+            ctx.drawImage(sprite, fly.x - drawRadius, fly.y - drawRadius, drawRadius * 2, drawRadius * 2);
+          }
         }
+        ctx.globalAlpha = 1;
       }
 
       animId = window.requestAnimationFrame(tick);

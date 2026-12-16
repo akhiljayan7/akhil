@@ -27,7 +27,7 @@
   --scene-orb-1: rgba(13, 148, 136, 0.28);
   --scene-orb-2: rgba(245, 158, 11, 0.22);
   --scene-orb-3: rgba(14, 165, 233, 0.24);
-  --card-glass-bg: rgba(255, 255, 255, 0.86);
+  --card-glass-bg: rgba(255, 255, 255, 0.94);
   --card-glass-border: rgba(15, 118, 110, 0.16);
   --accent-pill-bg: #0f766e;
   --accent-pill-fg: #ffffff;
@@ -55,7 +55,7 @@
   --scene-orb-1: rgba(234, 88, 12, 0.26);
   --scene-orb-2: rgba(219, 39, 119, 0.22);
   --scene-orb-3: rgba(234, 179, 8, 0.24);
-  --card-glass-bg: rgba(255, 252, 247, 0.88);
+  --card-glass-bg: rgba(255, 252, 247, 0.94);
   --card-glass-border: rgba(194, 65, 12, 0.18);
   --accent-pill-bg: #c2410c;
   --accent-pill-fg: #ffffff;
@@ -72,7 +72,7 @@
   --scene-orb-1: rgba(37, 99, 235, 0.25);
   --scene-orb-2: rgba(124, 58, 237, 0.2);
   --scene-orb-3: rgba(6, 182, 212, 0.24);
-  --card-glass-bg: rgba(255, 255, 255, 0.88);
+  --card-glass-bg: rgba(255, 255, 255, 0.94);
   --card-glass-border: rgba(29, 78, 216, 0.16);
   --accent-pill-bg: #1d4ed8;
   --accent-pill-fg: #ffffff;
@@ -113,20 +113,29 @@
   }
 
   body {
+    position: relative;
     margin: 0;
     min-block-size: 100dvh;
     background-color: var(--bg-ivory);
+    color: var(--text-ink);
+    overflow-x: clip;
+    -webkit-font-smoothing: antialiased;
+    transition: background-color 0.35s ease;
+  }
+
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -2;
+    pointer-events: none;
     background-image: linear-gradient(
       135deg var(--in-oklab),
       var(--scene-grad-a) 0%,
       var(--scene-grad-b) 50%,
       var(--scene-grad-c) 100%
     );
-    background-attachment: fixed;
-    color: var(--text-ink);
-    overflow-x: clip;
-    -webkit-font-smoothing: antialiased;
-    transition: background-color 0.45s ease;
+    transform: translateZ(0);
   }
 
   :focus-visible {
@@ -177,8 +186,7 @@
   position: fixed;
   border-radius: 9999px;
   pointer-events: none;
-  filter: blur(68px);
-  will-change: transform;
+  transform: translate3d(0, 0, 0);
 }
 
 .scene-backdrop-orb-a {
@@ -186,7 +194,7 @@
   inset-inline-start: -8vw;
   inline-size: min(56vw, 620px);
   block-size: min(56vw, 620px);
-  background: radial-gradient(circle, var(--scene-orb-1) 0%, transparent 72%);
+  background: radial-gradient(circle, var(--scene-orb-1) 0%, transparent 66%);
 }
 
 .scene-backdrop-orb-b {
@@ -194,7 +202,7 @@
   inset-inline-end: -10vw;
   inline-size: min(52vw, 560px);
   block-size: min(52vw, 560px);
-  background: radial-gradient(circle, var(--scene-orb-2) 0%, transparent 72%);
+  background: radial-gradient(circle, var(--scene-orb-2) 0%, transparent 66%);
 }
 
 .scene-backdrop-orb-c {
@@ -202,27 +210,11 @@
   inset-inline-start: 28vw;
   inline-size: min(50vw, 540px);
   block-size: min(50vw, 540px);
-  background: radial-gradient(circle, var(--scene-orb-3) 0%, transparent 72%);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .scene-backdrop-animated .scene-backdrop-orb-a {
-    animation: aurora-drift-a 18s ease-in-out infinite;
-  }
-
-  .scene-backdrop-animated .scene-backdrop-orb-b {
-    animation: aurora-drift-b 22s ease-in-out infinite;
-  }
-
-  .scene-backdrop-animated .scene-backdrop-orb-c {
-    animation: aurora-drift-a 26s ease-in-out infinite reverse;
-  }
+  background: radial-gradient(circle, var(--scene-orb-3) 0%, transparent 66%);
 }
 
 .colourful-card {
   background-color: var(--card-glass-bg);
-  -webkit-backdrop-filter: blur(18px) saturate(145%);
-  backdrop-filter: blur(18px) saturate(145%);
   border: 1px solid var(--card-glass-border);
   box-shadow:
     0 12px 32px -12px rgba(15, 23, 42, 0.1),
@@ -293,9 +285,9 @@
 }
 
 .frosted-pill {
-  background-color: rgba(255, 255, 255, 0.84);
-  -webkit-backdrop-filter: blur(20px) saturate(155%);
-  backdrop-filter: blur(20px) saturate(155%);
+  background-color: rgba(255, 255, 255, 0.9);
+  -webkit-backdrop-filter: blur(10px);
+  backdrop-filter: blur(10px);
   border: 1px solid var(--card-glass-border);
   color: #0f172a;
 }
