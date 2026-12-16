@@ -19,6 +19,7 @@ const FOOTER_LINKS = [
   { href: ROUTES.privacy, label: "Privacy" },
   { href: ROUTES.terms, label: "Terms" },
   { href: ROUTES.disclosures, label: "Disclosures" },
+  { href: ROUTES.acknowledgements, label: "Acknowledgements" },
   { href: ROUTES.adminLogin, label: "Admin" },
 ];
 

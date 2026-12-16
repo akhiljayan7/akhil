@@ -15,6 +15,7 @@ export const ROUTES = {
   disclosures: "/disclosures",
   privacy: "/privacy",
   terms: "/terms",
+  acknowledgements: "/acknowledgements",
 } as const;
 
 export type AppRouteKey = keyof typeof ROUTES;

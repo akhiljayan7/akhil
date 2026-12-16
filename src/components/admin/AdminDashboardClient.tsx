@@ -951,9 +951,9 @@ export function AdminDashboardClient({
                   <option value="institutional_partner">Institutional Partner Media</option>
                   <option value="adsense">Google AdSense</option>
                 </select>
-                <input name="image_url" type="url" placeholder="Photo / Poster Image URL (https://...)" className="field-control" />
-                <input name="video_url" type="url" placeholder="Video MP4 / WebM URL (https://...)" className="field-control" />
-                <input name="target_url" type="url" placeholder="Click Destination URL (https://...)" className="field-control" />
+                <input name="image_url" type="url" placeholder="Photo / Poster Image URL (.jpg, .png, .webp — optional)" className="field-control" />
+                <input name="video_url" type="url" placeholder="YouTube Link or MP4/WebM Video URL (https://...)" className="field-control" />
+                <input name="target_url" type="url" placeholder="External Website / Feature Link URL (https://...)" className="field-control" />
                 <div className="flex gap-2">
                   <input name="adsense_slot_id" placeholder="AdSense Slot ID (if AdSense)" className="field-control" />
                   <button type="submit" className="shrink-0 rounded-md bg-[var(--accent-forest)] px-4 text-xs font-semibold text-white">
