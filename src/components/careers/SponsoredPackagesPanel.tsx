@@ -1,8 +1,13 @@
 import Link from "next/link";
 import { Award, Building2, Megaphone } from "lucide-react";
+import { PUBLIC_FEATURE_FLAGS } from "@/lib/feature-flags";
 import { ROUTES } from "@/lib/routes";
 
 export function SponsoredPackagesPanel() {
+  if (!PUBLIC_FEATURE_FLAGS.showAdsAndSponsors) {
+    return null;
+  }
+
   return (
     <section className="mt-12 rounded-xl border border-[var(--border-stone)] bg-[var(--bg-stone)]/60 p-6 sm:p-8">
       <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-stone)] pb-4">

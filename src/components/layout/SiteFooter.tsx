@@ -4,11 +4,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { PenLine } from "lucide-react";
 import { VERIFIED_PORTFOLIO } from "@/data/verified-profile";
+import { PUBLIC_FEATURE_FLAGS } from "@/lib/feature-flags";
 import { ROUTES } from "@/lib/routes";
 import { BrandMark } from "./BrandLogo";
 import { HeritageAudioPlayer } from "./HeritageAudioPlayer";
 
-const FOOTER_LINKS = [
+const BASE_FOOTER_LINKS = [
   { href: ROUTES.portfolio, label: "Portfolio" },
   { href: ROUTES.jobs, label: "Jobs" },
   { href: ROUTES.cvBuilder, label: "CV Builder" },
@@ -19,8 +20,11 @@ const FOOTER_LINKS = [
   { href: ROUTES.privacy, label: "Privacy" },
   { href: ROUTES.terms, label: "Terms" },
   { href: ROUTES.disclosures, label: "Disclosures" },
-  { href: ROUTES.adminLogin, label: "Admin" },
 ];
+
+const FOOTER_LINKS = PUBLIC_FEATURE_FLAGS.showAdminFooterLink
+  ? [...BASE_FOOTER_LINKS, { href: ROUTES.adminLogin, label: "Admin" }]
+  : BASE_FOOTER_LINKS;
 
 export function SiteFooter() {
   const pathname = usePathname() || "/";

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { KERALA_HERITAGE_TRACKS } from "@/lib/audio/kerala-heritage-tracks";
+import { PUBLIC_FEATURE_FLAGS } from "@/lib/feature-flags";
 import { ROUTES } from "@/lib/routes";
 
 export const metadata: Metadata = {
@@ -99,30 +100,32 @@ export default function DisclosuresPage() {
           </p>
         </section>
 
-        <section className="colourful-card rounded-[16px] p-6">
-          <h2 className="text-xl font-semibold tracking-[-0.02em]">
-            6. Kerala &amp; Indian Traditional Audio Licensing
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-[#555]">
-            The site&apos;s background music disk cycles through open-licensed &amp; public-domain
-            recordings from Wikimedia Commons:
-          </p>
-          <ul className="mt-3 space-y-2 text-xs text-[#444]">
-            {KERALA_HERITAGE_TRACKS.map((track) => (
-              <li key={track.id} className="border-b border-black/[0.06] pb-1.5">
-                <a
-                  href={track.pageUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-semibold text-black underline"
-                >
-                  {track.title}
-                </a>{" "}
-                — {track.attribution} ({track.license})
-              </li>
-            ))}
-          </ul>
-        </section>
+        {PUBLIC_FEATURE_FLAGS.showRawAudioCreditsOnDisclosures ? (
+          <section className="colourful-card rounded-[16px] p-6">
+            <h2 className="text-xl font-semibold tracking-[-0.02em]">
+              6. Kerala and Indian traditional audio licensing
+            </h2>
+            <p className="mt-2 text-sm leading-relaxed text-[#555]">
+              The background music disk cycles through open-licensed and public-domain recordings from
+              Wikimedia Commons:
+            </p>
+            <ul className="mt-3 space-y-2 text-xs text-[#444]">
+              {KERALA_HERITAGE_TRACKS.map((track) => (
+                <li key={track.id} className="border-b border-black/[0.06] pb-1.5">
+                  <a
+                    href={track.pageUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="font-semibold text-black underline"
+                  >
+                    {track.title}
+                  </a>{" "}
+                  — {track.attribution} ({track.license})
+                </li>
+              ))}
+            </ul>
+          </section>
+        ) : null}
       </div>
     </main>
   );

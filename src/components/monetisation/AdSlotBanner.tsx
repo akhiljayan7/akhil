@@ -2,6 +2,7 @@ import Link from "next/link";
 import { ExternalLink, Image as ImageIcon, PlayCircle } from "lucide-react";
 import { isSafeHttpUrl } from "@/lib/careers/validation";
 import { getPublicEnv } from "@/lib/env";
+import { PUBLIC_FEATURE_FLAGS } from "@/lib/feature-flags";
 import {
   type AdPlacement,
   getActiveAdsForPlacement,
@@ -25,6 +26,10 @@ export async function AdSlotBanner({
   placeholderTitle = "Sponsored photo or video space",
   placeholderHint = "Reserved inline placement for partner photos, Google AdSense, or trending video features. Configured under Admin → Advertisements.",
 }: AdSlotBannerProps) {
+  if (!PUBLIC_FEATURE_FLAGS.showAdsAndSponsors) {
+    return null;
+  }
+
   const [controls, ads] = await Promise.all([
     getMonetisationControls(),
     getActiveAdsForPlacement(placement),

@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { CheckCircle2, FileCheck2, Sparkles } from "lucide-react";
+import { PUBLIC_FEATURE_FLAGS } from "@/lib/feature-flags";
 import { ROUTES } from "@/lib/routes";
 
 interface CvReviewAndPremiumPanelProps {
@@ -61,6 +62,10 @@ export function CvReviewAndPremiumPanel({
       setSubmitting(false);
     }
   };
+
+  if (!PUBLIC_FEATURE_FLAGS.showAdsAndSponsors) {
+    return null;
+  }
 
   return (
     <section className="no-print mt-12 rounded-xl border border-[var(--border-stone)] bg-[var(--bg-stone)]/60 p-6 sm:p-8">

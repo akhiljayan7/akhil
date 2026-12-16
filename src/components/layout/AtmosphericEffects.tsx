@@ -39,11 +39,11 @@ export const WEATHER_OPTIONS: ReadonlyArray<{
   label: string;
   shortLabel: string;
 }> = [
-  { id: "rain", label: "Monsoon Rain", shortLabel: "Rain" },
-  { id: "snow", label: "Winter Snow", shortLabel: "Snow" },
-  { id: "petals", label: "Blossoms & Leaves", shortLabel: "Leaves" },
-  { id: "fireflies", label: "Festival Fireflies", shortLabel: "Fireflies" },
-  { id: "off", label: "Off (Calm)", shortLabel: "Off" },
+  { id: "rain", label: "Background effect: rain", shortLabel: "Background effect: rain" },
+  { id: "snow", label: "Background effect: snow", shortLabel: "Background effect: snow" },
+  { id: "petals", label: "Background effect: leaves", shortLabel: "Background effect: leaves" },
+  { id: "fireflies", label: "Background effect: fireflies", shortLabel: "Background effect: fireflies" },
+  { id: "off", label: "Background effect: off", shortLabel: "Background effect: off" },
 ];
 
 export const PALETTE_OPTIONS: ReadonlyArray<{

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BookMarked, ExternalLink } from "lucide-react";
+import { PUBLIC_FEATURE_FLAGS } from "@/lib/feature-flags";
 import {
   getActiveAffiliateLinks,
   getMonetisationControls,
@@ -7,6 +8,10 @@ import {
 import { ROUTES } from "@/lib/routes";
 
 export async function AffiliateResourcesPanel() {
+  if (!PUBLIC_FEATURE_FLAGS.showAdsAndSponsors) {
+    return null;
+  }
+
   const [controls, links] = await Promise.all([
     getMonetisationControls(),
     getActiveAffiliateLinks(),
