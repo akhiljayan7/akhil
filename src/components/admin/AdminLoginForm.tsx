@@ -24,7 +24,40 @@ export function AdminLoginForm({
   const [mfaStep, setMfaStep] = useState(initialMfaChallenge);
   const [totpCode, setTotpCode] = useState("");
   const [submitting, setSubmitting] = useState(false);
+  const [sendingReset, setSendingReset] = useState(false);
+  const [resetMsg, setResetMsg] = useState<string | null>(null);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
+
+  const handleSendPasswordSetup = async () => {
+    if (sendingReset || !supabaseConfigured) return;
+    setErrorMsg(null);
+    setResetMsg(null);
+    const trimmedEmail = email.trim();
+    if (!trimmedEmail || !trimmedEmail.includes("@")) {
+      setErrorMsg("Enter your Administrator Email above first, then click the password link button.");
+      return;
+    }
+
+    const supabase = createSupabaseBrowserClient();
+    if (!supabase) {
+      setErrorMsg("Supabase client is unavailable.");
+      return;
+    }
+
+    setSendingReset(true);
+    try {
+      await supabase.auth.resetPasswordForEmail(trimmedEmail, {
+        redirectTo: `${window.location.origin}/auth/callback?next=/auth/set-password`,
+      });
+      setResetMsg(
+        "Password setup/reset link requested. Check your email inbox (or spam) and open the link to set your password."
+      );
+    } catch {
+      setErrorMsg("Unable to request password setup email right now. Please try again.");
+    } finally {
+      setSendingReset(false);
+    }
+  };
 
   const handlePasswordSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
@@ -153,6 +186,15 @@ export function AdminLoginForm({
         </div>
       ) : null}
 
+      {resetMsg ? (
+        <div
+          role="status"
+          className="mt-5 rounded-lg border border-emerald-300 bg-emerald-50 p-3 text-xs leading-relaxed text-emerald-900"
+        >
+          {resetMsg}
+        </div>
+      ) : null}
+
       {!mfaStep ? (
         <form onSubmit={handlePasswordSubmit} className="mt-6 space-y-4">
           <div>
@@ -212,6 +254,17 @@ export function AdminLoginForm({
             className="min-h-[48px] w-full rounded-md bg-[var(--accent-forest)] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--accent-forest-hover)] disabled:opacity-50"
           >
             {submitting ? "Verifying Session..." : "Sign In"}
+          </button>
+
+          <button
+            type="button"
+            disabled={sendingReset || !supabaseConfigured}
+            onClick={() => void handleSendPasswordSetup()}
+            className="w-full text-center text-xs font-medium text-[var(--accent-forest)] underline underline-offset-4 hover:opacity-80 disabled:opacity-50"
+          >
+            {sendingReset
+              ? "Sending password setup email..."
+              : "First-time setup or forgot password? Email me a password link"}
           </button>
         </form>
       ) : (
