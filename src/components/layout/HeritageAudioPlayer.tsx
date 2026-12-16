@@ -17,7 +17,9 @@ export function HeritageAudioPlayer() {
   const [isCrackingAnim, setIsCrackingAnim] = useState(false);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const buttonRef = useRef<HTMLButtonElement | null>(null);
   const userTurnedOffRef = useRef(false);
+  const consecutiveErrorsRef = useRef(0);
 
   const currentTrack = KERALA_HERITAGE_TRACKS[trackIndex] ?? KERALA_HERITAGE_TRACKS[0]!;
 
@@ -48,19 +50,25 @@ export function HeritageAudioPlayer() {
     }
   }, []);
 
-  // Automatically sync/begin playback once allowed (respects browser autoplay policy without console errors)
+  // Auto-sync playback on first non-disk page interaction unless user turned disk off
   useEffect(() => {
     let active = true;
+    let onFirstGesture: ((e: Event) => void) | null = null;
 
     const tryAuto = async () => {
       if (!active || userTurnedOffRef.current) return;
       const ok = await attemptStartPlayback();
       if (ok) return;
 
-      const onFirstGesture = () => {
+      onFirstGesture = (e: Event) => {
         if (!active || userTurnedOffRef.current) return;
+        // Let clicking the disk button itself be handled cleanly by onClick without double-toggling
+        if (e.target instanceof Node && buttonRef.current?.contains(e.target)) {
+          return;
+        }
         void attemptStartPlayback();
       };
+
       window.addEventListener("pointerdown", onFirstGesture, { once: true, passive: true });
       window.addEventListener("keydown", onFirstGesture, { once: true, passive: true });
     };
@@ -68,25 +76,28 @@ export function HeritageAudioPlayer() {
     void tryAuto();
     return () => {
       active = false;
+      if (onFirstGesture) {
+        window.removeEventListener("pointerdown", onFirstGesture);
+        window.removeEventListener("keydown", onFirstGesture);
+      }
     };
   }, [attemptStartPlayback]);
 
-  // Keep `<audio>` source synchronized with current track when playing
+  // Reload and sync `<audio>` when advancing tracks while active
   useEffect(() => {
     const audio = audioRef.current;
-    if (!audio) return;
-    if (isPlaying && !isCracked) {
-      audio.volume = 0.28;
-      void audio.play().catch(() => {
-        // Ignore browser block if triggered unexpectedly
-      });
-    }
+    if (!audio || !isPlaying || isCracked) return;
+    audio.volume = 0.28;
+    audio.load();
+    void audio.play().catch(() => {
+      // Handled smoothly by onError / user toggle
+    });
   }, [isCracked, isPlaying, trackIndex]);
 
   const handleToggleDisk = async () => {
     const audio = audioRef.current;
 
-    // Turning OFF: play vinyl crack sound, stop music, show cracked stopped disk
+    // Turning OFF: play vinyl crack sound, stop audio, freeze spin & show crack
     if (isPlaying) {
       userTurnedOffRef.current = true;
       playVinylCrackSound();
@@ -105,8 +116,9 @@ export function HeritageAudioPlayer() {
       return;
     }
 
-    // Turning ON: subtle needle drop sound, heal crack, start spinning & playing
+    // Turning ON: subtle needle drop sound, heal crack, spin & play
     userTurnedOffRef.current = false;
+    consecutiveErrorsRef.current = 0;
     playVinylDropSound();
     setIsCracked(false);
     try {
@@ -121,8 +133,6 @@ export function HeritageAudioPlayer() {
         await audio.play();
         setIsPlaying(true);
       } catch {
-        // Skip forward cleanly if current codec unsupported
-        setTrackIndex((idx) => getNextHeritageTrackIndex(idx));
         setIsPlaying(true);
       }
     }
@@ -134,22 +144,31 @@ export function HeritageAudioPlayer() {
         ref={audioRef}
         src={currentTrack.audioUrl}
         preload="none"
+        onPlaying={() => {
+          consecutiveErrorsRef.current = 0;
+        }}
         onEnded={() => setTrackIndex((idx) => getNextHeritageTrackIndex(idx))}
         onError={() => {
-          if (isPlaying) {
-            setTrackIndex((idx) => getNextHeritageTrackIndex(idx));
+          if (!isPlaying) return;
+          consecutiveErrorsRef.current += 1;
+          if (consecutiveErrorsRef.current >= KERALA_HERITAGE_TRACKS.length) {
+            // Stop cleanly if external audio stream is blocked/offline
+            setIsPlaying(false);
+            return;
           }
+          setTrackIndex((idx) => getNextHeritageTrackIndex(idx));
         }}
       />
 
       <button
+        ref={buttonRef}
         type="button"
         onClick={() => void handleToggleDisk()}
         aria-pressed={isPlaying}
         aria-label={
           isPlaying
             ? `Music playing (${currentTrack.title}). Click disk to crack and stop music.`
-            : "Music off. Click disk to play Kerala & Indian heritage music."
+            : "Music off. Click disk to play Kerala heritage music."
         }
         title={
           isPlaying
@@ -160,7 +179,6 @@ export function HeritageAudioPlayer() {
           isCrackingAnim ? "vinyl-crack-shake" : "hover:scale-105 active:scale-95"
         }`}
       >
-        {/* Circular Vinyl Disk SVG (Spins while playing, cracks cleanly when turned off) */}
         <svg
           viewBox="0 0 64 64"
           className={`h-12 w-12 ${isPlaying ? "vinyl-spinning" : ""} ${
@@ -168,13 +186,10 @@ export function HeritageAudioPlayer() {
           }`}
           aria-hidden="true"
         >
-          {/* Outer vinyl disc */}
           <circle cx="32" cy="32" r="30" fill="#121212" stroke="#2c2c2c" strokeWidth="1.5" />
-          {/* Grooves */}
           <circle cx="32" cy="32" r="24" fill="none" stroke="#262626" strokeWidth="1" />
           <circle cx="32" cy="32" r="19" fill="none" stroke="#2e2e2e" strokeWidth="1" />
           <circle cx="32" cy="32" r="14" fill="none" stroke="#262626" strokeWidth="0.9" />
-          {/* Light metallic sheen arc to make rotation unmistakable */}
           <path
             d="M 16 14 A 24 24 0 0 1 48 14"
             fill="none"
@@ -189,12 +204,10 @@ export function HeritageAudioPlayer() {
             strokeWidth="1.5"
             strokeLinecap="round"
           />
-          {/* Center record label & spindle hole */}
           <circle cx="32" cy="32" r="9.5" fill="#f5f5f5" />
           <circle cx="32" cy="32" r="2.6" fill="#121212" />
         </svg>
 
-        {/* Crisp Jagged Crack Line Overlay When Stopped/Cracked */}
         {isCracked ? (
           <svg
             viewBox="0 0 64 64"
