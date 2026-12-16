@@ -47,56 +47,52 @@ export default function PortfolioPage() {
 
         {/* Main Unboxed Editorial Monograph */}
         <div className="space-y-16 lg:col-span-9">
-          {/* 01. Biography & Portrait */}
+          {/* 01. Biography & Compact Name Tag Header */}
           <section id="biography" tabIndex={-1}>
-            <div className="grid gap-8 md:grid-cols-12 md:items-start">
-              <div className="md:col-span-4">
-                <figure>
-                  <div className="overflow-hidden rounded-[10px] border border-black/[0.05] bg-[#f5f5f5]">
-                    <img
-                      src={VERIFIED_PORTFOLIO.portraitImage}
-                      alt={VERIFIED_PORTFOLIO.fullName}
-                      width={520}
-                      height={600}
-                      fetchPriority="high"
-                      className="aspect-[4/5] w-full object-cover"
-                    />
+            <div className="max-w-3xl">
+              <div className="mb-6 flex flex-wrap items-center gap-4 rounded-[12px] border border-black/[0.08] bg-[#fafafa] p-4">
+                <img
+                  src={VERIFIED_PORTFOLIO.portraitImage}
+                  alt={VERIFIED_PORTFOLIO.fullName}
+                  width={84}
+                  height={84}
+                  fetchPriority="high"
+                  className="h-20 w-20 shrink-0 rounded-[8px] border border-black/[0.08] object-cover"
+                />
+                <div className="min-w-0 flex-1">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <VerificationBadge status="verified" />
+                    <span className="text-xs text-[#6e6e6e]">
+                      27th ICOM General Conference, Dubai · Nov 2025
+                    </span>
                   </div>
-                  <figcaption className="mt-2.5 pb-1 text-xs text-[#6e6e6e]">
-                    27th ICOM General Conference, Dubai · Nov 2025
-                  </figcaption>
-                </figure>
+                  <p className="mt-1.5 text-xs font-medium text-black">
+                    Heritage Professional · {VERIFIED_PORTFOLIO.location}
+                  </p>
+                </div>
               </div>
 
-              <div className="md:col-span-8">
-                <div className="flex flex-wrap items-center gap-3">
-                  <VerificationBadge status="verified" />
-                  <span className="text-xs text-[var(--accent-bronze)]">
-                    {VERIFIED_PORTFOLIO.location}
-                  </span>
-                </div>
-                <h1 className="gallery-display mt-3 text-[var(--text-ink)]">
-                  {VERIFIED_PORTFOLIO.fullName}
-                </h1>
-                <p className="mt-3 text-base font-medium text-[var(--accent-forest)]">
-                  {VERIFIED_PORTFOLIO.headline}
-                </p>
+              <h1 className="gallery-display text-[var(--text-ink)]">
+                {VERIFIED_PORTFOLIO.fullName}
+              </h1>
+              <p className="mt-3 text-base font-medium text-[var(--accent-forest)]">
+                {VERIFIED_PORTFOLIO.headline}
+              </p>
 
-                <div className="mt-5 space-y-3.5 text-sm leading-relaxed text-[var(--text-muted)]">
-                  {VERIFIED_PORTFOLIO.biography.map((paragraph) => (
-                    <p key={paragraph}>{paragraph}</p>
-                  ))}
-                </div>
+              <div className="mt-5 space-y-3.5 text-sm leading-relaxed text-[var(--text-muted)]">
+                {VERIFIED_PORTFOLIO.biography.map((paragraph) => (
+                  <p key={paragraph}>{paragraph}</p>
+                ))}
+              </div>
 
-                <div className="no-print mt-7 flex flex-wrap items-center gap-3">
-                  <CvDossierModal triggerLabel="Inspect & Print CV Dossier" />
-                  <a
-                    href="#contact"
-                    className="rounded-[10px] border border-black/15 bg-white px-5 py-2.5 text-sm font-medium text-black transition hover:border-black"
-                  >
-                    Professional Contact
-                  </a>
-                </div>
+              <div className="no-print mt-7 flex flex-wrap items-center gap-3">
+                <CvDossierModal triggerLabel="Inspect & Print CV Dossier" />
+                <a
+                  href="#contact"
+                  className="rounded-[10px] border border-black/15 bg-white px-5 py-2.5 text-sm font-medium text-black transition hover:border-black"
+                >
+                  Professional Contact
+                </a>
               </div>
             </div>
           </section>

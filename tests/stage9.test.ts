@@ -5,6 +5,10 @@ import { describe, expect, it, vi } from "vitest";
 vi.mock("server-only", () => ({}));
 
 import { GET as getHealth } from "@/app/api/health/route";
+import {
+  getNextHeritageTrackIndex,
+  KERALA_HERITAGE_TRACKS,
+} from "@/lib/audio/kerala-heritage-tracks";
 import robots from "@/app/robots";
 import sitemap from "@/app/sitemap";
 
@@ -76,5 +80,17 @@ describe("Stage 9 Platform QA, SEO & Security Regression Audit", () => {
     expect(configSrc).toContain("X-Frame-Options");
     expect(configSrc).toContain("Content-Security-Policy");
     expect(configSrc).toContain("noindex, nofollow, noarchive");
+  });
+
+  it("provides 6 synced Kerala heritage music tracks and excludes Heritage Advisor phrasing", () => {
+    expect(KERALA_HERITAGE_TRACKS).toHaveLength(6);
+    expect(getNextHeritageTrackIndex(0)).toBe(1);
+    expect(getNextHeritageTrackIndex(5)).toBe(0);
+
+    const srcFiles = collectTsFiles(path.resolve(process.cwd(), "src"));
+    for (const file of srcFiles) {
+      const content = readFileSync(file, "utf8");
+      expect(content.toLowerCase()).not.toContain("heritage advisor");
+    }
   });
 });

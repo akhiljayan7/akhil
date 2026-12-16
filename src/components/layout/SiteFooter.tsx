@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { PenLine } from "lucide-react";
 import { VERIFIED_PORTFOLIO } from "@/data/verified-profile";
 import { ROUTES } from "@/lib/routes";
+import { HeritageAudioPlayer } from "./HeritageAudioPlayer";
 
 const FOOTER_LINKS = [
   { href: ROUTES.portfolio, label: "Portfolio" },
@@ -56,15 +57,18 @@ export function SiteFooter() {
         </div>
       </footer>
 
-      {/* Signature Floating Bottom-Right Frosted CTA ("Get in touch") */}
+      {/* Ambient 6-Track Kerala Heritage Music Player + Floating CTA */}
       {!isAdminRoute ? (
-        <Link
-          href={`${ROUTES.portfolio}#contact`}
-          className="frosted-pill no-print fixed right-5 bottom-5 z-40 inline-flex items-center gap-2 rounded-[14px] px-4 py-2.5 text-[13px] font-semibold tracking-[-0.02em] text-black no-underline transition hover:bg-white"
-        >
-          <PenLine size={14} strokeWidth={2} aria-hidden="true" />
-          <span>Get in touch</span>
-        </Link>
+        <>
+          <HeritageAudioPlayer />
+          <Link
+            href={`${ROUTES.portfolio}#contact`}
+            className="frosted-pill no-print fixed right-5 bottom-5 z-40 inline-flex items-center gap-2 rounded-[14px] px-4 py-2.5 text-[13px] font-semibold tracking-[-0.02em] text-black no-underline transition hover:bg-white"
+          >
+            <PenLine size={14} strokeWidth={2} aria-hidden="true" />
+            <span>Get in touch</span>
+          </Link>
+        </>
       ) : null}
     </>
   );
