@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
@@ -43,10 +43,14 @@ const DRAWER_PRIMARY_LINKS = [
     : []),
 ];
 
+const DRAWER_TRANSITION_MS = 280;
+
 export function SiteHeader() {
   const pathname = usePathname() || "/";
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [drawerVisible, setDrawerVisible] = useState(false);
   const dialogRef = useRef<HTMLDialogElement | null>(null);
+  const closeTimerRef = useRef<number | null>(null);
 
   const isLinkActive = (href: string) => {
     if (href === "/#contact") return false;
@@ -57,27 +61,58 @@ export function SiteHeader() {
     return pathname.startsWith(href);
   };
 
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-
-    if (mobileOpen) {
-      if (!dialog.open) {
-        dialog.showModal();
-      }
-    } else if (dialog.open) {
-      dialog.close();
+  const openDrawer = useCallback(() => {
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+      closeTimerRef.current = null;
     }
-  }, [mobileOpen]);
+    setMobileOpen(true);
+    const dialog = dialogRef.current;
+    if (dialog && !dialog.open) {
+      dialog.showModal();
+    }
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => setDrawerVisible(true));
+    });
+  }, []);
+
+  const closeDrawer = useCallback(() => {
+    setMobileOpen(false);
+    setDrawerVisible(false);
+    if (closeTimerRef.current !== null) {
+      window.clearTimeout(closeTimerRef.current);
+    }
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    closeTimerRef.current = window.setTimeout(
+      () => {
+        const dialog = dialogRef.current;
+        if (dialog?.open) {
+          dialog.close();
+        }
+        closeTimerRef.current = null;
+      },
+      reduced ? 0 : DRAWER_TRANSITION_MS
+    );
+  }, []);
+
+  useEffect(() => {
+    return () => {
+      if (closeTimerRef.current !== null) {
+        window.clearTimeout(closeTimerRef.current);
+      }
+    };
+  }, []);
 
   return (
     <header className="site-header no-print sticky top-0 z-40 shadow-xs">
-      {/* Row 1: Vibrant Gradient Utility Bar (DHL Top Bar Pattern — Brand + Portal Utilities) */}
+      {/* Row 1: Solid Brand Theme Utility Bar */}
       <div className="dhl-utility-bar text-white">
         <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-3 px-4 py-2 sm:px-5 sm:py-2.5">
           <Link
             href={ROUTES.home}
-            onClick={() => setMobileOpen(false)}
+            onClick={() => closeDrawer()}
             className="flex min-w-0 items-center gap-2.5 text-white no-underline"
           >
             <BrandMark size={38} />
@@ -85,13 +120,13 @@ export function SiteHeader() {
               <span className="block truncate text-[15px] leading-tight font-bold tracking-[-0.02em] text-white sm:text-[18px]">
                 Akhil T J
               </span>
-              <span className="block truncate text-[11px] leading-tight font-medium tracking-[-0.01em] text-white/85 sm:text-[12px]">
+              <span className="block truncate text-[11px] leading-tight font-medium tracking-[-0.01em] text-white/90 sm:text-[12px]">
                 Museologist and heritage professional
               </span>
             </span>
           </Link>
 
-          {/* Desktop Right Utility Links */}
+          {/* Desktop Right Solid Utility Links */}
           <div className="hidden items-center gap-5 text-xs font-semibold md:flex">
             {DESKTOP_UTILITY_LINKS.map((item) => (
               <Link
@@ -104,21 +139,21 @@ export function SiteHeader() {
             ))}
             <Link
               href={ROUTES.adminLogin}
-              className="inline-flex items-center gap-1.5 rounded-full bg-white/15 px-3 py-1.5 text-white no-underline ring-1 ring-white/30 transition hover:bg-white/25"
+              className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-1.5 text-slate-900 no-underline transition hover:bg-amber-100"
             >
               <Shield size={13} aria-hidden="true" />
               <span>Admin sign in</span>
             </Link>
           </div>
 
-          {/* Mobile Single Crisp Menu Trigger (DHL Mobile Header) */}
+          {/* Mobile Single Crisp Menu Trigger */}
           <button
             type="button"
-            onClick={() => setMobileOpen(true)}
+            onClick={() => openDrawer()}
             aria-expanded={mobileOpen}
             aria-controls="mobile-nav-drawer"
             aria-label="Open navigation menu"
-            className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-[10px] bg-white px-3 py-1.5 text-[13px] font-bold text-black shadow-xs md:hidden"
+            className="inline-flex min-h-[38px] shrink-0 items-center gap-1.5 rounded-[10px] bg-white px-3 py-1.5 text-[13px] font-bold text-black shadow-xs transition active:scale-95 md:hidden"
           >
             <Menu size={16} aria-hidden="true" />
             <span>Menu</span>
@@ -126,8 +161,8 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {/* Row 2 (Desktop): Clean Bright White Primary Navigation Bar (DHL Nav Row) */}
-      <div className="hidden border-b border-black/10 bg-white/95 md:block">
+      {/* Row 2 (Desktop): Solid Pure White Primary Navigation Bar */}
+      <div className="hidden border-b border-slate-200 bg-white md:block">
         <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-5">
           <nav aria-label="Primary" className="flex items-center gap-6">
             {DESKTOP_PRIMARY_LINKS.map((item) => {
@@ -137,10 +172,8 @@ export function SiteHeader() {
                   key={item.href}
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  className={`relative inline-flex items-center border-b-2 py-3 text-[14px] font-semibold tracking-[-0.015em] no-underline transition ${
-                    active
-                      ? "border-[var(--accent-bronze)] text-[var(--accent-forest)]"
-                      : "border-transparent text-slate-700 hover:border-black/20 hover:text-black"
+                  className={`desktop-nav-link inline-flex items-center py-3 text-[14px] font-semibold tracking-[-0.015em] no-underline transition-colors ${
+                    active ? "text-[var(--accent-forest)]" : "text-slate-700 hover:text-black"
                   }`}
                 >
                   {item.label}
@@ -151,7 +184,7 @@ export function SiteHeader() {
 
           <Link
             href={ROUTES.careersAccount}
-            className="inline-flex items-center gap-1.5 rounded-[8px] border border-[var(--accent-forest)]/25 bg-[var(--bg-ivory)] px-3 py-1.5 text-xs font-semibold text-[var(--accent-forest)] no-underline transition hover:border-[var(--accent-forest)]"
+            className="inline-flex items-center gap-1.5 rounded-[8px] border border-[var(--accent-forest)] bg-[var(--accent-forest)] px-3 py-1.5 text-xs font-semibold text-white no-underline transition hover:bg-[var(--accent-forest-hover)]"
           >
             <Bookmark size={13} aria-hidden="true" />
             <span>Saved jobs</span>
@@ -159,18 +192,19 @@ export function SiteHeader() {
         </div>
       </div>
 
-      {/* Mobile Full-Height Modal Drawer (DHL Mobile Menu) */}
+      {/* Mobile Full-Height Modal Drawer with Smooth Open & Close Transitions */}
       <dialog
         ref={dialogRef}
         id="mobile-nav-drawer"
+        data-state={drawerVisible ? "open" : "closed"}
         aria-label="Full website navigation"
         onCancel={(event) => {
           event.preventDefault();
-          setMobileOpen(false);
+          closeDrawer();
         }}
         onClick={(event) => {
           if (event.target === dialogRef.current) {
-            setMobileOpen(false);
+            closeDrawer();
           }
         }}
         className="mobile-nav-dialog pointer-events-auto md:hidden"
@@ -184,7 +218,7 @@ export function SiteHeader() {
                   <p className="truncate text-sm font-bold tracking-[-0.02em] text-white">
                     Akhil T J
                   </p>
-                  <p className="truncate text-xs text-white/85">
+                  <p className="truncate text-xs text-white/90">
                     Museologist and heritage professional
                   </p>
                 </div>
@@ -193,28 +227,28 @@ export function SiteHeader() {
               <button
                 type="button"
                 autoFocus
-                onClick={() => setMobileOpen(false)}
+                onClick={() => closeDrawer()}
                 aria-label="Close navigation menu"
-                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-white/20 text-white hover:bg-white/30"
+                className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-[10px] bg-white text-black transition active:scale-95"
               >
                 <X size={18} aria-hidden="true" />
               </button>
             </div>
 
             <nav aria-label="Mobile navigation" className="flex-1 overflow-y-auto px-4 py-2">
-              <ul className="divide-y divide-black/[0.08]">
+              <ul className="divide-y divide-slate-200">
                 {DRAWER_PRIMARY_LINKS.map((item) => {
                   const active = isLinkActive(item.href);
                   return (
                     <li key={item.href}>
                       <Link
                         href={item.href}
-                        onClick={() => setMobileOpen(false)}
+                        onClick={() => closeDrawer()}
                         aria-current={active ? "page" : undefined}
-                        className={`flex min-h-[48px] items-center justify-between px-2 py-2.5 text-[15px] font-medium tracking-[-0.015em] no-underline transition ${
+                        className={`flex min-h-[48px] items-center justify-between px-2 py-2.5 text-[15px] font-medium tracking-[-0.015em] no-underline transition-all duration-150 hover:translate-x-1 ${
                           active
                             ? "font-bold text-[var(--accent-forest)]"
-                            : "text-black/85 hover:text-black"
+                            : "text-slate-800 hover:text-black"
                         }`}
                       >
                         <span>{item.label}</span>
@@ -225,11 +259,11 @@ export function SiteHeader() {
                 })}
               </ul>
 
-              <div className="mt-4 border-t border-black/15 pt-4">
+              <div className="mt-4 border-t border-slate-200 pt-4">
                 <Link
                   href={ROUTES.adminLogin}
-                  onClick={() => setMobileOpen(false)}
-                  className="dhl-utility-bar flex min-h-[48px] items-center justify-between rounded-[12px] px-4 py-2.5 text-[14px] font-bold text-white no-underline shadow-xs"
+                  onClick={() => closeDrawer()}
+                  className="dhl-utility-bar flex min-h-[48px] items-center justify-between rounded-[12px] px-4 py-2.5 text-[14px] font-bold text-white no-underline shadow-xs transition active:scale-[0.99]"
                 >
                   <span className="inline-flex items-center gap-2">
                     <Shield size={16} aria-hidden="true" />

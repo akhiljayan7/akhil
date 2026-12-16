@@ -11,7 +11,6 @@ import { HeritageAudioPlayer } from "./HeritageAudioPlayer";
 const FOOTER_COLUMNS = [
   {
     title: "Portfolio",
-    accentClass: "text-[var(--accent-forest)]",
     links: [
       { href: ROUTES.portfolio, label: "Portfolio" },
       { href: `${ROUTES.portfolio}#vazhachal`, label: "Vazhachal Forest Museum" },
@@ -21,7 +20,6 @@ const FOOTER_COLUMNS = [
   },
   {
     title: "Careers",
-    accentClass: "text-[var(--accent-bronze)]",
     links: [
       { href: ROUTES.jobs, label: "Jobs" },
       { href: ROUTES.resources, label: "Career resources" },
@@ -31,7 +29,6 @@ const FOOTER_COLUMNS = [
   },
   {
     title: "CV and letter tools",
-    accentClass: "text-indigo-700",
     links: [
       { href: ROUTES.cvBuilder, label: "CV and letter tools" },
       { href: ROUTES.letterBuilder, label: "Cover and motivation letters" },
@@ -42,7 +39,6 @@ const FOOTER_COLUMNS = [
   },
   {
     title: "Information and portals",
-    accentClass: "text-slate-900",
     links: [
       { href: ROUTES.privacy, label: "Privacy" },
       { href: ROUTES.terms, label: "Terms" },
@@ -61,65 +57,58 @@ export function SiteFooter({ lastUpdatedLabel = "16 December 2026" }: { lastUpda
 
   return (
     <>
-      <footer className="site-footer no-print relative z-10 mx-auto w-full max-w-[1440px] px-4 pt-8 pb-24 sm:px-5">
-        <div className="colourful-card overflow-hidden rounded-[18px]">
-          <div
-            aria-hidden="true"
-            className="h-1.5 w-full bg-gradient-to-r from-[var(--accent-forest)] via-[var(--accent-bronze)] to-indigo-600"
-          />
-
-          <div className="px-6 py-7">
-            {/* DHL-Style 4-Column Categorized Footer Grid */}
-            <nav
-              aria-label="Footer"
-              className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4"
-            >
-              {FOOTER_COLUMNS.map((column) => (
-                <div key={column.title}>
-                  <h2 className={`text-sm font-bold tracking-[-0.01em] ${column.accentClass}`}>
-                    {column.title}
-                  </h2>
-                  <ul className="mt-3 space-y-2">
-                    {column.links.map((item) => (
-                      <li key={item.href}>
-                        <Link
-                          href={item.href}
-                          className="text-[13px] font-medium text-[#334155] no-underline transition hover:text-black hover:underline"
-                        >
-                          {item.label}
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </nav>
-
-            <div className="mt-7 flex flex-col gap-3 border-t border-black/[0.08] pt-5 text-xs text-[#475569] sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-              <p className="font-medium text-slate-900">
-                &copy; 2026 {VERIFIED_PORTFOLIO.fullName}. All rights reserved.
-              </p>
-              <p>
-                Email:{" "}
-                <a
-                  href={`mailto:${VERIFIED_PORTFOLIO.contact.email}`}
-                  className="inline-flex items-center gap-1 font-semibold text-black underline"
-                >
-                  <Mail size={12} aria-hidden="true" />
-                  <span>{VERIFIED_PORTFOLIO.contact.email}</span>
-                </a>
-              </p>
-              <div className="flex items-center gap-4">
-                <span>Last updated: {lastUpdatedLabel}</span>
-                <a
-                  href="#main-content"
-                  aria-label="Back to top"
-                  className="inline-flex items-center gap-1 rounded-[8px] border border-black/15 bg-white px-2.5 py-1 font-semibold text-black no-underline hover:border-black"
-                >
-                  <ArrowUp size={12} aria-hidden="true" />
-                  <span>Top</span>
-                </a>
+      <footer className="site-footer site-footer-solid no-print relative z-10 mt-10 w-full">
+        <div className="mx-auto max-w-[1440px] px-5 pt-10 pb-24">
+          {/* Solid 4-Column Categorized Footer Grid */}
+          <nav
+            aria-label="Footer"
+            className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4"
+          >
+            {FOOTER_COLUMNS.map((column) => (
+              <div key={column.title}>
+                <h2 className="text-sm font-bold tracking-[-0.01em] text-amber-200">
+                  {column.title}
+                </h2>
+                <ul className="mt-3 space-y-2">
+                  {column.links.map((item) => (
+                    <li key={item.href}>
+                      <Link
+                        href={item.href}
+                        className="text-[13px] font-medium text-white/90 no-underline transition hover:text-white hover:underline"
+                      >
+                        {item.label}
+                      </Link>
+                    </li>
+                  ))}
+                </ul>
               </div>
+            ))}
+          </nav>
+
+          <div className="mt-8 flex flex-col gap-3 border-t border-white/20 pt-5 text-xs text-white/85 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
+            <p className="font-semibold text-white">
+              &copy; 2026 {VERIFIED_PORTFOLIO.fullName}. All rights reserved.
+            </p>
+            <p>
+              Email:{" "}
+              <a
+                href={`mailto:${VERIFIED_PORTFOLIO.contact.email}`}
+                className="inline-flex items-center gap-1 font-semibold text-amber-200 underline hover:text-white"
+              >
+                <Mail size={12} aria-hidden="true" />
+                <span>{VERIFIED_PORTFOLIO.contact.email}</span>
+              </a>
+            </p>
+            <div className="flex items-center gap-4">
+              <span>Last updated: {lastUpdatedLabel}</span>
+              <a
+                href="#main-content"
+                aria-label="Back to top"
+                className="inline-flex items-center gap-1 rounded-[8px] bg-white px-2.5 py-1 font-bold text-black no-underline transition hover:bg-amber-100"
+              >
+                <ArrowUp size={12} aria-hidden="true" />
+                <span>Top</span>
+              </a>
             </div>
           </div>
         </div>
