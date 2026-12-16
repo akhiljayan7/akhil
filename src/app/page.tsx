@@ -96,7 +96,7 @@ export default function HomePage() {
               />
               <div className="p-4">
                 <div className="flex items-center justify-between border-b border-black/[0.08] pb-2 text-[11px] font-semibold text-[#475569]">
-                  <span>akhiltj.in · Name tag</span>
+                  <span>akhiltj.in · Name Tag</span>
                   <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-900">
                     ICOM Member
                   </span>
