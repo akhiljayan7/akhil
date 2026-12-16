@@ -1,0 +1,46 @@
+import type { Metadata } from "next";
+import { SiteFooter } from "@/components/layout/SiteFooter";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { AdSenseScript } from "@/components/monetisation/AdSenseScript";
+import { SITE_URL } from "@/lib/routes";
+import "./globals.css";
+
+export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Akhil TJ — Museologist & International Heritage Careers | akhiltj.in",
+    template: "%s | akhiltj.in",
+  },
+  description:
+    "Official digital platform of Akhil Thattaruparambil Jayan — personal museology, conservation, and exhibition portfolio alongside an international heritage and museum careers directory.",
+  openGraph: {
+    type: "website",
+    url: SITE_URL,
+    siteName: "Akhil TJ Digital Platform",
+    title: "Akhil TJ — Museologist & International Heritage Careers",
+    description:
+      "Personal museology portfolio and international recruitment platform for museums, archaeology, conservation, archives, and cultural heritage.",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <body className="flex min-h-dvh flex-col antialiased">
+        <AdSenseScript />
+        <a className="skip-link" href="#main-content">
+          Skip to main content
+        </a>
+        <SiteHeader />
+        <div id="main-content" className="flex-1">
+          {children}
+        </div>
+        <SiteFooter />
+      </body>
+    </html>
+  );
+}
