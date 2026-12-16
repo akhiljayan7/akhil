@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { ShieldCheck } from "lucide-react";
 import { ROUTES } from "@/lib/routes";
 
 export const metadata: Metadata = {
@@ -11,13 +10,9 @@ export const metadata: Metadata = {
 
 export default function DisclosuresPage() {
   return (
-    <main className="brochure-sheet px-4 py-6 sm:px-7 sm:py-8">
+    <main className="mx-auto max-w-4xl px-5 py-10 sm:px-10 sm:py-14">
       <header className="border-b border-[var(--border-stone)] pb-6">
-        <div className="inline-flex items-center gap-2 text-xs font-semibold tracking-widest text-[var(--accent-bronze)] uppercase">
-          <ShieldCheck size={15} aria-hidden="true" />
-          <span>akhiltj.in/disclosures</span>
-        </div>
-        <h1 className="editorial-h1 mt-2 font-bold text-[var(--text-ink)]">
+        <h1 className="gallery-display text-[var(--text-ink)]">
           Editorial &amp; Monetisation Disclosures
         </h1>
         <p className="mt-3 text-base leading-relaxed text-[var(--text-muted)]">

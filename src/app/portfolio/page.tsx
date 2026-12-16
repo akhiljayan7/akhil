@@ -1,18 +1,4 @@
 import type { Metadata } from "next";
-import {
-  Award,
-  BookOpen,
-  Briefcase,
-  Camera,
-  FileText,
-  Globe,
-  GraduationCap,
-  Mail,
-  MapPin,
-  Phone,
-  ShieldAlert,
-  Sparkles,
-} from "lucide-react";
 import { ContactCopyAction } from "@/components/portfolio/ContactCopyAction";
 import { CvDossierModal } from "@/components/portfolio/CvDossierModal";
 import {
@@ -52,63 +38,61 @@ export default function PortfolioPage() {
   );
 
   return (
-    <main className="brochure-sheet px-4 py-6 sm:px-7 sm:py-10">
-      <div className="grid gap-10 lg:grid-cols-12">
-        {/* Left Sticky Scrollspy Index */}
+    <main className="mx-auto max-w-7xl px-5 py-10 sm:px-10 sm:py-16">
+      <div className="grid gap-12 lg:grid-cols-12">
+        {/* Left Sticky Catalogue Index */}
         <aside className="lg:col-span-3">
           <PortfolioScrollSpyNav sections={PORTFOLIO_SECTIONS} />
         </aside>
 
-        {/* Main Curatorial Monograph */}
-        <div className="space-y-12 lg:col-span-9">
-          {/* 1. Biography & Portrait */}
-          <section
-            id="biography"
-            tabIndex={-1}
-            className="rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] p-6 sm:p-8"
-          >
+        {/* Main Unboxed Editorial Monograph */}
+        <div className="space-y-16 lg:col-span-9">
+          {/* 01. Biography & Portrait */}
+          <section id="biography" tabIndex={-1}>
             <div className="grid gap-8 md:grid-cols-12 md:items-start">
               <div className="md:col-span-4">
-                <figure className="overflow-hidden rounded-lg border border-[var(--border-stone)] bg-[var(--bg-stone)]">
-                  <img
-                    src={VERIFIED_PORTFOLIO.portraitImage}
-                    alt={VERIFIED_PORTFOLIO.fullName}
-                    width={520}
-                    height={520}
-                    fetchPriority="high"
-                    className="aspect-square w-full object-cover"
-                  />
-                  <figcaption className="border-t border-[var(--border-stone)] bg-[var(--bg-ivory)] px-3 py-2 text-xs text-[var(--text-muted)]">
+                <figure>
+                  <div className="overflow-hidden bg-[var(--bg-stone)]">
+                    <img
+                      src={VERIFIED_PORTFOLIO.portraitImage}
+                      alt={VERIFIED_PORTFOLIO.fullName}
+                      width={520}
+                      height={600}
+                      fetchPriority="high"
+                      className="aspect-[4/5] w-full object-cover"
+                    />
+                  </div>
+                  <figcaption className="mt-2.5 border-b border-[var(--border-stone)] pb-2 text-xs text-[var(--text-muted)]">
                     27th ICOM General Conference, Dubai · Nov 2025
                   </figcaption>
                 </figure>
               </div>
 
               <div className="md:col-span-8">
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-wrap items-center gap-3">
                   <VerificationBadge status="verified" />
-                  <span className="font-mono-meta text-xs text-[var(--accent-bronze)]">
+                  <span className="text-xs text-[var(--accent-bronze)]">
                     {VERIFIED_PORTFOLIO.location}
                   </span>
                 </div>
-                <h1 className="editorial-h1 mt-3 font-bold text-[var(--text-ink)]">
+                <h1 className="gallery-display mt-3 text-[var(--text-ink)]">
                   {VERIFIED_PORTFOLIO.fullName}
                 </h1>
-                <p className="mt-2 text-sm font-semibold text-[var(--accent-forest)]">
+                <p className="mt-3 text-base font-medium text-[var(--accent-forest)]">
                   {VERIFIED_PORTFOLIO.headline}
                 </p>
 
-                <div className="mt-4 space-y-3 text-sm leading-relaxed text-[var(--text-muted)]">
+                <div className="mt-5 space-y-3.5 text-sm leading-relaxed text-[var(--text-muted)]">
                   {VERIFIED_PORTFOLIO.biography.map((paragraph) => (
                     <p key={paragraph}>{paragraph}</p>
                   ))}
                 </div>
 
-                <div className="no-print mt-6 flex flex-wrap items-center gap-3">
+                <div className="no-print mt-7 flex flex-wrap items-center gap-4">
                   <CvDossierModal triggerLabel="Inspect & Print CV Dossier" />
                   <a
                     href="#contact"
-                    className="rounded-md border border-[var(--border-strong)] px-4 py-2.5 text-sm font-semibold text-[var(--text-ink)] hover:border-[var(--accent-forest)]"
+                    className="border border-[var(--border-strong)] px-5 py-2.5 text-sm font-medium text-[var(--text-ink)] transition hover:border-[var(--text-ink)]"
                   >
                     Professional Contact
                   </a>
@@ -117,80 +101,73 @@ export default function PortfolioPage() {
             </div>
           </section>
 
-          {/* 2. Education & MA Museology */}
+          {/* 02. Education & MA Museology */}
           <section
             id="education"
             tabIndex={-1}
-            className="rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] p-6 sm:p-8"
+            className="border-t border-[var(--border-stone)] pt-10"
           >
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-stone)] pb-4">
-              <div className="flex items-center gap-2.5">
-                <GraduationCap size={20} className="text-[var(--accent-forest)]" aria-hidden="true" />
-                <h2 className="editorial-h2 font-bold">Education &amp; Academic Training</h2>
-              </div>
+            <div className="flex flex-wrap items-baseline justify-between gap-3">
+              <h2 className="gallery-h2 text-[var(--text-ink)]">
+                Education &amp; Academic Training
+              </h2>
               <VerificationBadge status="verified" />
             </div>
 
-            <div className="mt-6 space-y-6">
+            <div className="mt-7 divide-y divide-[var(--border-stone)] border-y border-[var(--border-stone)]">
               {VERIFIED_PORTFOLIO.education.map((edu) => (
-                <article
-                  key={edu.id}
-                  className="rounded-lg border border-[var(--border-stone)] bg-[var(--bg-ivory)]/60 p-5"
-                >
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="font-editorial text-xl font-bold text-[var(--text-ink)]">
-                      {edu.degree}
-                    </h3>
-                    <span className="font-mono-meta text-xs font-semibold text-[var(--accent-bronze)]">
+                <article key={edu.id} className="grid gap-4 py-6 sm:grid-cols-12">
+                  <div className="sm:col-span-3">
+                    <p className="text-xs font-medium text-[var(--accent-bronze)] tabular-nums">
                       {edu.period}
-                    </span>
+                    </p>
+                    <p className="mt-1 text-xs font-semibold text-[var(--accent-forest)]">
+                      {edu.gradeOrRank}
+                    </p>
                   </div>
-                  <p className="mt-1 text-sm font-medium text-[var(--text-ink)]">
-                    {edu.institution} · {edu.location}
-                  </p>
-                  <p className="mt-1 text-xs font-semibold text-[var(--accent-forest)]">
-                    {edu.gradeOrRank}
-                  </p>
-                  <p className="mt-3 text-sm text-[var(--text-muted)]">
-                    <strong className="text-[var(--text-ink)]">Research / Dissertation:</strong>{" "}
-                    {edu.thesisTitle}
-                  </p>
-                  <ul className="mt-2 list-disc space-y-1 pl-5 text-sm text-[var(--text-muted)]">
-                    {edu.highlights.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
+                  <div className="sm:col-span-9">
+                    <h3 className="font-editorial text-xl text-[var(--text-ink)]">{edu.degree}</h3>
+                    <p className="mt-1 text-sm font-medium text-[var(--text-ink)]">
+                      {edu.institution} · {edu.location}
+                    </p>
+                    <p className="mt-2.5 text-sm text-[var(--text-muted)]">
+                      <strong className="text-[var(--text-ink)]">Dissertation:</strong>{" "}
+                      {edu.thesisTitle}
+                    </p>
+                    <ul className="mt-2.5 list-disc space-y-1 pl-5 text-sm text-[var(--text-muted)]">
+                      {edu.highlights.map((item) => (
+                        <li key={item}>{item}</li>
+                      ))}
+                    </ul>
+                  </div>
                 </article>
               ))}
             </div>
           </section>
 
-          {/* 3. ICOM Membership */}
+          {/* 03. ICOM Membership */}
           <section
             id="icom"
             tabIndex={-1}
-            className="rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] p-6 sm:p-8"
+            className="border-t border-[var(--border-stone)] pt-10"
           >
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-stone)] pb-4">
-              <div className="flex items-center gap-2.5">
-                <Globe size={20} className="text-[var(--accent-forest)]" aria-hidden="true" />
-                <h2 className="editorial-h2 font-bold">
-                  ICOM Membership &amp; International Representation
-                </h2>
-              </div>
+            <div className="flex flex-wrap items-baseline justify-between gap-3">
+              <h2 className="gallery-h2 text-[var(--text-ink)]">
+                ICOM Membership &amp; International Representation
+              </h2>
               <VerificationBadge status="verified" />
             </div>
 
-            <div className="mt-6 grid gap-4 md:grid-cols-3">
-              {VERIFIED_PORTFOLIO.memberships.map((m) => (
+            <div className="mt-7 grid gap-8 md:grid-cols-3 md:gap-0 md:divide-x md:divide-[var(--border-stone)]">
+              {VERIFIED_PORTFOLIO.memberships.map((m, idx) => (
                 <article
                   key={m.id}
-                  className="rounded-lg border border-[var(--border-stone)] bg-[var(--bg-ivory)]/50 p-5"
+                  className={idx === 0 ? "md:pr-6" : idx === 1 ? "md:px-6" : "md:pl-6"}
                 >
-                  <p className="font-mono-meta text-xs text-[var(--accent-bronze)]">{m.period}</p>
-                  <h3 className="font-editorial mt-2 text-lg font-bold text-[var(--text-ink)]">
-                    {m.title}
-                  </h3>
+                  <p className="text-xs font-medium text-[var(--accent-bronze)] tabular-nums">
+                    {m.period}
+                  </p>
+                  <h3 className="mt-2 font-editorial text-xl text-[var(--text-ink)]">{m.title}</h3>
                   <p className="mt-1 text-xs font-semibold text-[var(--accent-forest)]">
                     {m.organisation}
                     {m.location ? ` · ${m.location}` : ""}
@@ -203,65 +180,60 @@ export default function PortfolioPage() {
             </div>
           </section>
 
-          {/* 4. Museum, Archaeological & Conservation Experience (incl. Deccan College) */}
+          {/* 04. Museum, Archaeological & Conservation Experience */}
           <section
             id="experience"
             tabIndex={-1}
-            className="rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] p-6 sm:p-8"
+            className="border-t border-[var(--border-stone)] pt-10"
           >
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-stone)] pb-4">
-              <div className="flex items-center gap-2.5">
-                <Briefcase size={20} className="text-[var(--accent-forest)]" aria-hidden="true" />
-                <h2 className="editorial-h2 font-bold">
-                  Museum, Conservation &amp; Research Experience
-                </h2>
-              </div>
+            <div className="flex flex-wrap items-baseline justify-between gap-3">
+              <h2 className="gallery-h2 text-[var(--text-ink)]">
+                Museum, Conservation &amp; Research Experience
+              </h2>
               <VerificationBadge status="verified" />
             </div>
 
-            <div className="mt-6 space-y-5">
+            <div className="mt-7 divide-y divide-[var(--border-stone)] border-y border-[var(--border-stone)]">
               {heritageRoles.map((exp) => (
-                <article
-                  key={exp.id}
-                  className="rounded-lg border border-[var(--border-stone)] p-5"
-                >
-                  <div className="flex flex-wrap items-baseline justify-between gap-2">
-                    <h3 className="font-editorial text-xl font-bold text-[var(--text-ink)]">
-                      {exp.role}
-                    </h3>
-                    <span className="font-mono-meta text-xs font-semibold text-[var(--accent-bronze)]">
+                <article key={exp.id} className="grid gap-4 py-6 sm:grid-cols-12">
+                  <div className="sm:col-span-3">
+                    <p className="text-xs font-medium text-[var(--accent-bronze)] tabular-nums">
                       {exp.period}
-                    </span>
+                    </p>
+                    <p className="mt-1 text-xs text-[var(--text-muted)]">{exp.location}</p>
                   </div>
-                  <p className="mt-1 text-sm font-medium text-[var(--accent-forest)]">
-                    {exp.organisation} · {exp.location}
-                  </p>
-                  <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[var(--text-muted)]">
-                    {exp.highlights.map((line) => (
-                      <li key={line}>{line}</li>
-                    ))}
-                  </ul>
+                  <div className="sm:col-span-9">
+                    <h3 className="font-editorial text-xl text-[var(--text-ink)]">{exp.role}</h3>
+                    <p className="mt-1 text-sm font-medium text-[var(--accent-forest)]">
+                      {exp.organisation}
+                    </p>
+                    <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[var(--text-muted)]">
+                      {exp.highlights.map((line) => (
+                        <li key={line}>{line}</li>
+                      ))}
+                    </ul>
+                  </div>
                 </article>
               ))}
             </div>
 
-            <div className="mt-8 border-t border-[var(--border-stone)] pt-6">
+            <div className="mt-8">
               <h3 className="text-xs font-semibold tracking-widest text-[var(--accent-bronze)] uppercase">
-                Additional Verified Professional &amp; Technical Experience
+                Additional Verified Technical &amp; Professional Roles
               </h3>
-              <div className="mt-4 grid gap-4 sm:grid-cols-2">
+              <div className="mt-4 grid gap-6 sm:grid-cols-2">
                 {additionalRoles.map((exp) => (
                   <article
                     key={exp.id}
-                    className="rounded-lg border border-[var(--border-stone)] bg-[var(--bg-ivory)]/40 p-4"
+                    className="border-b border-[var(--border-stone)] pb-4"
                   >
                     <div className="flex flex-wrap justify-between gap-1 text-sm font-semibold">
-                      <span>{exp.role}</span>
-                      <span className="font-mono-meta text-xs text-[var(--text-muted)]">
+                      <span className="text-[var(--text-ink)]">{exp.role}</span>
+                      <span className="text-xs font-normal text-[var(--text-muted)] tabular-nums">
                         {exp.period}
                       </span>
                     </div>
-                    <p className="text-xs font-medium text-[var(--accent-forest)]">
+                    <p className="mt-0.5 text-xs font-medium text-[var(--accent-forest)]">
                       {exp.organisation} · {exp.location}
                     </p>
                     <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">
@@ -273,17 +245,16 @@ export default function PortfolioPage() {
             </div>
           </section>
 
-          {/* 5. ASSF Manuscript Conservation */}
+          {/* 05. ASSF Manuscript Conservation */}
           <section
             id="assf-manuscripts"
             tabIndex={-1}
-            className="rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] p-6 sm:p-8"
+            className="border-t border-[var(--border-stone)] pt-10"
           >
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-stone)] pb-4">
-              <div className="flex items-center gap-2.5">
-                <ShieldAlert size={20} className="text-[var(--accent-bronze)]" aria-hidden="true" />
-                <h2 className="editorial-h2 font-bold">ASSF Manuscript &amp; Art Conservation</h2>
-              </div>
+            <div className="flex flex-wrap items-baseline justify-between gap-3">
+              <h2 className="gallery-h2 text-[var(--text-ink)]">
+                ASSF Manuscript &amp; Art Conservation
+              </h2>
               <VerificationBadge
                 status={VERIFIED_PORTFOLIO.assfManuscriptPlaceholder.verificationStatus}
               />
@@ -293,23 +264,23 @@ export default function PortfolioPage() {
               <strong>Verified Role:</strong>{" "}
               {VERIFIED_PORTFOLIO.assfManuscriptPlaceholder.verifiedRoleSummary}
             </p>
-            <div className="mt-4 rounded-lg border border-[var(--accent-amber-border)] bg-[var(--accent-amber-bg)] p-4 text-sm text-[var(--text-ink)]">
+            <div className="mt-4 border-l-2 border-[var(--accent-bronze)] bg-[var(--accent-amber-bg)] px-5 py-4 text-sm text-[var(--text-ink)]">
               {VERIFIED_PORTFOLIO.assfManuscriptPlaceholder.confirmationNote}
             </div>
           </section>
 
-          {/* 6. Vazhachal Forest Museum Project */}
+          {/* 06. Vazhachal Forest Museum Project */}
           <section
             id="vazhachal"
             tabIndex={-1}
-            className="rounded-xl border border-[var(--accent-forest)]/30 bg-[var(--bg-stone)]/70 p-6 sm:p-8"
+            className="bg-[var(--bg-stone)] px-6 py-8 sm:px-10 sm:py-10"
           >
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-stone)] pb-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-[var(--border-strong)] pb-4">
               <div>
-                <p className="font-mono-meta text-xs font-semibold tracking-widest text-[var(--accent-bronze)] uppercase">
+                <p className="text-xs font-medium tracking-wider text-[var(--accent-bronze)] uppercase">
                   Flagship Institutional Planning Project
                 </p>
-                <h2 className="editorial-h2 mt-1 font-bold">
+                <h2 className="gallery-h2 mt-1 text-[var(--text-ink)]">
                   Vazhachal Forest Museum &amp; Interpretation Centre
                 </h2>
               </div>
@@ -320,7 +291,7 @@ export default function PortfolioPage() {
               .filter((p) => p.id === "vazhachal-forest-museum")
               .map((project) => (
                 <div key={project.id} className="mt-5 space-y-3">
-                  <p className="text-sm font-semibold text-[var(--accent-forest)]">
+                  <p className="text-sm font-medium text-[var(--accent-forest)]">
                     {project.organisation} · {project.location} · {project.period}
                   </p>
                   <p className="text-sm leading-relaxed text-[var(--text-ink)]">
@@ -335,34 +306,31 @@ export default function PortfolioPage() {
               ))}
           </section>
 
-          {/* 7. Exhibition Projects & Digital Outreach */}
+          {/* 07. Exhibition Projects & Outreach */}
           <section
             id="exhibitions"
             tabIndex={-1}
-            className="rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] p-6 sm:p-8"
+            className="border-t border-[var(--border-stone)] pt-10"
           >
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-stone)] pb-4">
-              <div className="flex items-center gap-2.5">
-                <Sparkles size={20} className="text-[var(--accent-forest)]" aria-hidden="true" />
-                <h2 className="editorial-h2 font-bold">
-                  Exhibition Projects, Workshops &amp; Outreach
-                </h2>
-              </div>
+            <div className="flex flex-wrap items-baseline justify-between gap-3">
+              <h2 className="gallery-h2 text-[var(--text-ink)]">
+                Exhibition Projects, Workshops &amp; Outreach
+              </h2>
               <VerificationBadge status="verified" />
             </div>
 
-            <div className="mt-6 grid gap-5 md:grid-cols-2">
+            <div className="mt-7 grid gap-8 md:grid-cols-2">
               {VERIFIED_PORTFOLIO.projects
                 .filter((p) => p.id !== "vazhachal-forest-museum")
                 .map((project) => (
                   <article
                     key={project.id}
-                    className="rounded-lg border border-[var(--border-stone)] p-5"
+                    className="border-b border-[var(--border-stone)] pb-6"
                   >
-                    <p className="font-mono-meta text-xs text-[var(--accent-bronze)]">
+                    <p className="text-xs font-medium text-[var(--accent-bronze)] tabular-nums">
                       {project.period}
                     </p>
-                    <h3 className="font-editorial mt-1.5 text-lg font-bold text-[var(--text-ink)]">
+                    <h3 className="mt-1.5 font-editorial text-xl text-[var(--text-ink)]">
                       {project.title}
                     </h3>
                     <p className="mt-1 text-xs font-medium text-[var(--accent-forest)]">
@@ -381,36 +349,26 @@ export default function PortfolioPage() {
             </div>
           </section>
 
-          {/* 8. Publications & Reports */}
+          {/* 08. Publications & Reports */}
           <section
             id="publications"
             tabIndex={-1}
-            className="rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] p-6 sm:p-8"
+            className="border-t border-[var(--border-stone)] pt-10"
           >
-            <div className="flex items-center gap-2.5 border-b border-[var(--border-stone)] pb-4">
-              <BookOpen size={20} className="text-[var(--accent-forest)]" aria-hidden="true" />
-              <h2 className="editorial-h2 font-bold">
-                Publications, Dissertations &amp; Institutional Reports
-              </h2>
-            </div>
+            <h2 className="gallery-h2 text-[var(--text-ink)]">
+              Publications, Dissertations &amp; Institutional Reports
+            </h2>
 
-            <div className="mt-6 space-y-4">
+            <div className="mt-7 divide-y divide-[var(--border-stone)] border-y border-[var(--border-stone)]">
               {VERIFIED_PORTFOLIO.publications.map((pub) => (
-                <article
-                  key={pub.id}
-                  className={
-                    pub.verificationStatus === "verified"
-                      ? "rounded-lg border border-[var(--border-stone)] p-5"
-                      : "rounded-lg border border-[var(--accent-amber-border)] bg-[var(--accent-amber-bg)] p-5"
-                  }
-                >
+                <article key={pub.id} className="py-5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="font-mono-meta text-xs text-[var(--accent-bronze)]">
+                    <span className="text-xs font-medium text-[var(--accent-bronze)] tabular-nums">
                       {pub.yearOrStatus}
                     </span>
                     <VerificationBadge status={pub.verificationStatus} />
                   </div>
-                  <h3 className="font-editorial mt-2 text-lg font-bold text-[var(--text-ink)]">
+                  <h3 className="mt-2 font-editorial text-xl text-[var(--text-ink)]">
                     {pub.title}
                   </h3>
                   <p className="mt-1 text-xs font-medium text-[var(--accent-forest)]">
@@ -422,23 +380,19 @@ export default function PortfolioPage() {
             </div>
           </section>
 
-          {/* 9. Photography */}
+          {/* 09. Photography */}
           <section
             id="photography"
             tabIndex={-1}
-            className="rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] p-6 sm:p-8"
+            className="border-t border-[var(--border-stone)] pt-10"
           >
-            <div className="flex items-center gap-2.5 border-b border-[var(--border-stone)] pb-4">
-              <Camera size={20} className="text-[var(--accent-forest)]" aria-hidden="true" />
-              <h2 className="editorial-h2 font-bold">Photography &amp; Visual Documentation</h2>
-            </div>
+            <h2 className="gallery-h2 text-[var(--text-ink)]">
+              Photography &amp; Visual Documentation
+            </h2>
 
-            <div className="mt-6 grid gap-6 sm:grid-cols-2">
+            <div className="mt-7 grid gap-8 sm:grid-cols-2">
               {VERIFIED_PORTFOLIO.photography.map((item) => (
-                <article
-                  key={item.id}
-                  className="overflow-hidden rounded-lg border border-[var(--border-stone)] bg-[var(--bg-ivory)]/50"
-                >
+                <article key={item.id}>
                   {item.imageSrc ? (
                     <img
                       src={item.imageSrc}
@@ -449,15 +403,15 @@ export default function PortfolioPage() {
                       className="aspect-[4/3] w-full object-cover"
                     />
                   ) : (
-                    <div className="flex aspect-[4/3] items-center justify-center border-b border-[var(--accent-amber-border)] bg-[var(--accent-amber-bg)] p-6 text-center">
+                    <div className="flex aspect-[4/3] items-center justify-center border border-[var(--accent-amber-border)] bg-[var(--accent-amber-bg)] p-6 text-center">
                       <p className="text-xs leading-relaxed text-[var(--text-ink)]">
                         {item.subject}
                       </p>
                     </div>
                   )}
-                  <div className="p-4">
+                  <div className="mt-3 border-b border-[var(--border-stone)] pb-3">
                     <div className="flex items-center justify-between gap-2">
-                      <h3 className="font-editorial text-base font-bold">{item.title}</h3>
+                      <h3 className="font-editorial text-lg text-[var(--text-ink)]">{item.title}</h3>
                       <VerificationBadge status={item.verificationStatus} />
                     </div>
                     <p className="mt-1 text-xs text-[var(--text-muted)]">{item.location}</p>
@@ -471,38 +425,30 @@ export default function PortfolioPage() {
           <section
             id="skills"
             tabIndex={-1}
-            className="rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] p-6 sm:p-8"
+            className="border-t border-[var(--border-stone)] pt-10"
           >
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-stone)] pb-4">
-              <div className="flex items-center gap-2.5">
-                <Award size={20} className="text-[var(--accent-forest)]" aria-hidden="true" />
-                <h2 className="editorial-h2 font-bold">
-                  Skills, Achievements &amp; Languages
-                </h2>
-              </div>
+            <div className="flex flex-wrap items-baseline justify-between gap-3">
+              <h2 className="gallery-h2 text-[var(--text-ink)]">
+                Skills, Achievements &amp; Languages
+              </h2>
               <VerificationBadge status="verified" />
             </div>
 
-            <div className="mt-6 rounded-lg border border-[var(--border-stone)] bg-[var(--bg-stone)]/50 p-5">
+            <div className="mt-6 border-l-2 border-[var(--accent-forest)] bg-[var(--bg-stone)] px-5 py-4">
               <h3 className="text-xs font-semibold tracking-widest text-[var(--accent-bronze)] uppercase">
                 Verified Achievements
               </h3>
-              <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm text-[var(--text-ink)]">
+              <ul className="mt-2.5 list-disc space-y-1.5 pl-5 text-sm text-[var(--text-ink)]">
                 {VERIFIED_PORTFOLIO.achievements.map((ach) => (
                   <li key={ach}>{ach}</li>
                 ))}
               </ul>
             </div>
 
-            <div className="mt-6 grid gap-4 md:grid-cols-2">
+            <div className="mt-8 grid gap-8 md:grid-cols-2">
               {VERIFIED_PORTFOLIO.skills.map((group) => (
-                <div
-                  key={group.id}
-                  className="rounded-lg border border-[var(--border-stone)] p-4"
-                >
-                  <h3 className="font-editorial text-base font-bold text-[var(--accent-forest)]">
-                    {group.label}
-                  </h3>
+                <div key={group.id} className="border-b border-[var(--border-stone)] pb-4">
+                  <h3 className="font-editorial text-lg text-[var(--text-ink)]">{group.label}</h3>
                   <ul className="mt-2 list-disc space-y-1 pl-4 text-xs leading-relaxed text-[var(--text-muted)]">
                     {group.items.map((skill) => (
                       <li key={skill}>{skill}</li>
@@ -512,15 +458,15 @@ export default function PortfolioPage() {
               ))}
             </div>
 
-            <div className="mt-6">
+            <div className="mt-7">
               <h3 className="text-xs font-semibold tracking-widest text-[var(--accent-bronze)] uppercase">
                 Languages (CEFR Proficiency)
               </h3>
-              <div className="mt-3 flex flex-wrap gap-2.5">
+              <div className="mt-3 flex flex-wrap gap-3">
                 {VERIFIED_PORTFOLIO.languages.map((lang) => (
                   <div
                     key={lang.language}
-                    className="rounded-md border border-[var(--border-stone)] bg-[var(--bg-ivory)] px-3.5 py-2 text-xs"
+                    className="border border-[var(--border-stone)] bg-[var(--bg-surface)] px-4 py-2 text-xs"
                   >
                     <strong className="text-[var(--text-ink)]">{lang.language}:</strong>{" "}
                     <span className="text-[var(--text-muted)]">{lang.level}</span>
@@ -534,21 +480,20 @@ export default function PortfolioPage() {
           <section
             id="cv-download"
             tabIndex={-1}
-            className="rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] p-6 sm:p-8"
+            className="border-t border-[var(--border-stone)] pt-10"
           >
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-stone)] pb-4">
-              <div className="flex items-center gap-2.5">
-                <FileText size={20} className="text-[var(--accent-forest)]" aria-hidden="true" />
-                <h2 className="editorial-h2 font-bold">Downloadable CV &amp; Printable Dossier</h2>
-              </div>
+            <div className="flex flex-wrap items-baseline justify-between gap-3">
+              <h2 className="gallery-h2 text-[var(--text-ink)]">
+                Downloadable CV &amp; Printable Dossier
+              </h2>
               <VerificationBadge status={VERIFIED_PORTFOLIO.downloadableCv.verificationStatus} />
             </div>
 
             <p className="mt-4 text-sm leading-relaxed text-[var(--text-muted)]">
-              Preview the complete verified dossier or print/save a clean archival PDF directly from
-              your browser.
+              Preview the complete verified dossier or print and save a clean archival PDF directly
+              from your browser.
             </p>
-            <div className="mt-4 rounded-lg border border-[var(--accent-amber-border)] bg-[var(--accent-amber-bg)] p-4 text-xs text-[var(--text-ink)]">
+            <div className="mt-4 border-l-2 border-[var(--accent-bronze)] bg-[var(--accent-amber-bg)] px-5 py-3 text-xs text-[var(--text-ink)]">
               {VERIFIED_PORTFOLIO.downloadableCv.placeholderNote}
             </div>
             <div className="no-print mt-5">
@@ -560,26 +505,25 @@ export default function PortfolioPage() {
           <section
             id="contact"
             tabIndex={-1}
-            className="rounded-xl border border-[var(--border-stone)] bg-[var(--bg-stone)]/70 p-6 sm:p-8"
+            className="border-t border-[var(--border-strong)] bg-[var(--bg-stone)] px-6 py-8 sm:px-10 sm:py-10"
           >
-            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-stone)] pb-4">
-              <h2 className="editorial-h2 font-bold">Professional Contact</h2>
+            <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-[var(--border-stone)] pb-4">
+              <h2 className="gallery-h2 text-[var(--text-ink)]">Professional Contact</h2>
               <VerificationBadge status="verified" />
             </div>
 
-            <div className="mt-6 grid gap-5 sm:grid-cols-2">
-              <div className="rounded-lg border border-[var(--border-stone)] bg-[var(--bg-surface)] p-5">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[var(--accent-bronze)] uppercase">
-                  <Mail size={15} aria-hidden="true" />
-                  <span>Direct Email</span>
-                </div>
-                <p className="mt-2 font-mono-meta text-sm font-semibold text-[var(--text-ink)]">
+            <div className="mt-6 grid gap-8 sm:grid-cols-2">
+              <div>
+                <p className="text-xs font-semibold tracking-wider text-[var(--accent-bronze)] uppercase">
+                  Direct Email
+                </p>
+                <p className="mt-2 text-base font-medium text-[var(--text-ink)]">
                   {VERIFIED_PORTFOLIO.contact.email}
                 </p>
-                <div className="no-print mt-3 flex flex-wrap gap-2">
+                <div className="no-print mt-4 flex flex-wrap gap-3">
                   <a
                     href={`mailto:${VERIFIED_PORTFOLIO.contact.email}`}
-                    className="rounded-md bg-[var(--accent-forest)] px-3 py-1.5 text-xs font-semibold text-white hover:bg-[var(--accent-forest-hover)]"
+                    className="bg-[var(--text-ink)] px-4 py-2 text-xs font-medium text-white transition hover:bg-[var(--accent-forest)]"
                   >
                     Send Email
                   </a>
@@ -590,29 +534,27 @@ export default function PortfolioPage() {
                 </div>
               </div>
 
-              <div className="rounded-lg border border-[var(--border-stone)] bg-[var(--bg-surface)] p-5">
-                <div className="flex items-center gap-2 text-xs font-semibold text-[var(--accent-bronze)] uppercase">
-                  <Phone size={15} aria-hidden="true" />
-                  <span>Telephone &amp; Location</span>
-                </div>
-                <p className="mt-2 font-mono-meta text-sm font-semibold text-[var(--text-ink)]">
+              <div>
+                <p className="text-xs font-semibold tracking-wider text-[var(--accent-bronze)] uppercase">
+                  Telephone &amp; Location
+                </p>
+                <p className="mt-2 text-base font-medium text-[var(--text-ink)] tabular-nums">
                   <a href={`tel:${VERIFIED_PORTFOLIO.contact.phone.replace(/\s+/g, "")}`}>
                     {VERIFIED_PORTFOLIO.contact.phone}
                   </a>
                 </p>
-                <p className="mt-1 flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
-                  <MapPin size={13} aria-hidden="true" />
-                  <span>{VERIFIED_PORTFOLIO.location}</span>
+                <p className="mt-1.5 text-sm text-[var(--text-muted)]">
+                  {VERIFIED_PORTFOLIO.location}
                 </p>
               </div>
             </div>
 
-            <div className="mt-5 flex flex-wrap gap-4 text-sm font-semibold">
+            <div className="mt-6 flex flex-wrap gap-6 border-t border-[var(--border-stone)] pt-5 text-sm font-medium">
               <a
                 href={VERIFIED_PORTFOLIO.contact.linkedinUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[var(--accent-forest)] underline decoration-[var(--accent-bronze)] underline-offset-4"
+                className="text-[var(--text-ink)] underline decoration-[var(--accent-bronze)] underline-offset-4 hover:text-[var(--accent-bronze)]"
               >
                 LinkedIn · akhiltjmuseologist
               </a>
@@ -620,7 +562,7 @@ export default function PortfolioPage() {
                 href={VERIFIED_PORTFOLIO.contact.instagramUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-[var(--accent-forest)] underline decoration-[var(--accent-bronze)] underline-offset-4"
+                className="text-[var(--text-ink)] underline decoration-[var(--accent-bronze)] underline-offset-4 hover:text-[var(--accent-bronze)]"
               >
                 Instagram · {VERIFIED_PORTFOLIO.contact.instagramHandle}
               </a>

@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Bookmark, Building2, ChevronLeft, ChevronRight, Filter, LayoutList, Rows3, Search, ShieldCheck, X } from "lucide-react";
+import { Bookmark, ChevronLeft, ChevronRight, LayoutList, Rows3, Search, X } from "lucide-react";
 import { HERITAGE_CAREER_CATEGORIES } from "@/data/career-categories";
 import { OPPORTUNITY_TYPES, WORKPLACE_OPTIONS } from "@/lib/careers/validation";
 import { useSavedJobs } from "@/lib/careers/use-saved-jobs";
@@ -178,7 +178,7 @@ export function JobsDirectoryClient({
         <form
           action={ROUTES.jobs}
           method="GET"
-          className="rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] p-6 shadow-xs"
+          className="border border-[var(--border-stone)] bg-[var(--bg-surface)] p-5"
           onSubmit={(e) => {
             e.preventDefault();
             void executeSearch({ page: 1 });
@@ -403,16 +403,15 @@ export function JobsDirectoryClient({
               <button
                 type="button"
                 onClick={handleResetFilters}
-                className="rounded-md border border-[var(--border-strong)] px-3.5 py-2 text-xs font-semibold text-[var(--text-ink)] hover:border-[var(--accent-forest)]"
+                className="border border-[var(--border-stone)] px-4 py-2 text-xs font-medium text-[var(--text-ink)] hover:border-[var(--text-ink)]"
               >
                 Reset
               </button>
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex items-center gap-1.5 rounded-md bg-[var(--accent-forest)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-forest-hover)] disabled:opacity-60"
+                className="inline-flex items-center bg-[var(--text-ink)] px-5 py-2 text-xs font-medium text-[#fcfbf8] transition hover:bg-[var(--accent-forest)] disabled:opacity-60"
               >
-                <Filter size={14} aria-hidden="true" />
                 <span>{loading ? "Searching..." : "Apply Filters"}</span>
               </button>
             </div>
@@ -444,7 +443,7 @@ export function JobsDirectoryClient({
       ) : null}
 
       {/* Results Header & Layout Toggle */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
+      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-stone)] pb-3">
         <p className="text-sm text-[var(--text-muted)]" role="status" aria-live="polite">
           Showing <strong className="text-[var(--text-ink)]">{result.vacancies.length}</strong> of{" "}
           <strong className="text-[var(--text-ink)]">{result.total}</strong> verified{" "}
@@ -452,15 +451,15 @@ export function JobsDirectoryClient({
           {result.source === "unconfigured" ? " · Ready after connecting Supabase" : ""}
         </p>
 
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="inline-flex overflow-hidden rounded border border-[var(--border-strong)] bg-[var(--bg-surface)] text-xs font-semibold">
+        <div className="flex flex-wrap items-center gap-4">
+          <div className="inline-flex border border-[var(--border-stone)] bg-[var(--bg-surface)] text-xs font-medium">
             <button
               type="button"
               onClick={() => setViewMode("notice")}
               aria-pressed={viewMode === "notice"}
-              className={`inline-flex items-center gap-1 px-2.5 py-1.5 ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 ${
                 viewMode === "notice"
-                  ? "bg-[var(--accent-forest)] text-white"
+                  ? "bg-[var(--text-ink)] text-[#fcfbf8]"
                   : "text-[var(--text-ink)] hover:bg-[var(--bg-stone)]"
               }`}
             >
@@ -471,9 +470,9 @@ export function JobsDirectoryClient({
               type="button"
               onClick={() => setViewMode("card")}
               aria-pressed={viewMode === "card"}
-              className={`inline-flex items-center gap-1 border-l border-[var(--border-strong)] px-2.5 py-1.5 ${
+              className={`inline-flex items-center gap-1.5 border-l border-[var(--border-stone)] px-3 py-1.5 ${
                 viewMode === "card"
-                  ? "bg-[var(--accent-forest)] text-white"
+                  ? "bg-[var(--text-ink)] text-[#fcfbf8]"
                   : "text-[var(--text-ink)] hover:bg-[var(--bg-stone)]"
               }`}
             >
@@ -481,11 +480,6 @@ export function JobsDirectoryClient({
               <span>Detailed Cards</span>
             </button>
           </div>
-
-          <p className="inline-flex items-center gap-1.5 text-xs font-medium text-[var(--accent-forest)]">
-            <ShieldCheck size={14} aria-hidden="true" />
-            <span>Verified links only</span>
-          </p>
         </div>
       </div>
 
@@ -493,7 +487,7 @@ export function JobsDirectoryClient({
       {result.vacancies.length > 0 ? (
         <>
           {viewMode === "notice" ? (
-            <div className="overflow-hidden rounded border border-[var(--border-stone)] bg-[var(--bg-surface)]">
+            <div className="border-t border-[var(--border-stone)]">
               {result.vacancies.map((vacancy) => {
                 const pubMs = vacancy.published_at ? Date.parse(vacancy.published_at) : NaN;
                 const isNew =
@@ -525,19 +519,19 @@ export function JobsDirectoryClient({
                 type="button"
                 disabled={result.page <= 1 || loading}
                 onClick={() => void executeSearch({ page: result.page - 1 })}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--text-ink)] disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 border border-[var(--border-stone)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-medium text-[var(--text-ink)] disabled:opacity-40"
               >
                 <ChevronLeft size={14} aria-hidden="true" />
                 <span>Previous</span>
               </button>
-              <span className="font-mono-meta text-xs text-[var(--text-muted)]">
+              <span className="text-xs text-[var(--text-muted)] tabular-nums">
                 Page {result.page} of {result.totalPages}
               </span>
               <button
                 type="button"
                 disabled={result.page >= result.totalPages || loading}
                 onClick={() => void executeSearch({ page: result.page + 1 })}
-                className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3.5 py-2 text-xs font-semibold text-[var(--text-ink)] disabled:opacity-40"
+                className="inline-flex items-center gap-1.5 border border-[var(--border-stone)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-medium text-[var(--text-ink)] disabled:opacity-40"
               >
                 <span>Next</span>
                 <ChevronRight size={14} aria-hidden="true" />
@@ -546,36 +540,44 @@ export function JobsDirectoryClient({
           ) : null}
         </>
       ) : (
-        <div className="rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] p-8 text-center sm:p-12">
-          <Building2 size={28} className="mx-auto text-[var(--accent-bronze)]" aria-hidden="true" />
-          <h2 className="font-editorial mt-4 text-2xl font-bold text-[var(--text-ink)]">
-            No Published Vacancies Match Right Now
-          </h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-[var(--text-muted)]">
-            By editorial policy, <strong>akhiltj.in</strong> never scrapes third-party job boards
-            without permission or invents placeholder vacancies. Listings appear here once
-            verified by our administrators or submitted by accredited institutions and approved in
-            moderation.
-          </p>
-          <div className="mt-6 flex flex-wrap justify-center gap-3">
-            <Link
-              href={ROUTES.employers}
-              className="rounded-md bg-[var(--accent-forest)] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[var(--accent-forest-hover)]"
-            >
-              Submit an Institutional Listing
-            </Link>
-            <Link
-              href={ROUTES.careersAccount}
-              className="rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-5 py-2.5 text-sm font-semibold text-[var(--text-ink)] hover:border-[var(--accent-forest)]"
-            >
-              Create Email Job Alert
-            </Link>
-            <Link
-              href={ROUTES.resources}
-              className="rounded-md border border-transparent px-4 py-2.5 text-sm font-semibold text-[var(--accent-forest)] hover:underline"
-            >
-              Read Career Guides
-            </Link>
+        <div className="border-y border-[var(--border-stone)] bg-[var(--bg-surface)] px-6 py-12 sm:px-10 sm:py-14">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+            <div className="lg:col-span-7">
+              <p className="text-xs font-semibold tracking-widest text-[var(--accent-bronze)] uppercase">
+                Editorial Verification Standard
+              </p>
+              <h2 className="mt-2 font-editorial text-2xl text-[var(--text-ink)] sm:text-3xl">
+                No active vacancies published right now
+              </h2>
+              <p className="mt-3 max-w-xl text-sm leading-relaxed text-[var(--text-muted)]">
+                By policy, <strong>akhiltj.in</strong> never scrapes third-party job boards without
+                permission or invents sample listings. Verified museum calls, fellowships, and
+                institutional opportunities appear in this ledger as soon as they are published from
+                the Admin dashboard or approved from institutional submissions.
+              </p>
+            </div>
+            <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:flex-col lg:items-end">
+              <Link
+                href={ROUTES.employers}
+                className="inline-flex min-h-[44px] items-center justify-center bg-[var(--text-ink)] px-6 py-2.5 text-xs font-medium text-[#fcfbf8] transition hover:bg-[var(--accent-forest)]"
+              >
+                Submit an Institutional Listing
+              </Link>
+              <div className="flex flex-wrap gap-5 text-xs">
+                <Link
+                  href={ROUTES.careersAccount}
+                  className="font-medium text-[var(--text-ink)] underline decoration-[var(--accent-bronze)] underline-offset-4 hover:text-[var(--accent-bronze)]"
+                >
+                  Create Email Job Alert
+                </Link>
+                <Link
+                  href={ROUTES.resources}
+                  className="text-[var(--text-muted)] underline underline-offset-4 hover:text-[var(--text-ink)]"
+                >
+                  Read Career Guides
+                </Link>
+              </div>
+            </div>
           </div>
         </div>
       )}

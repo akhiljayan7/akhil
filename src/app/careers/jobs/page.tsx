@@ -24,31 +24,28 @@ export default async function JobsDirectoryPage({ searchParams }: JobsPageProps)
   const initialResult = await searchVacancies(normalized);
 
   return (
-    <main className="brochure-sheet px-4 py-6 sm:px-7 sm:py-8">
-      <div className="mb-6 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-stone)] pb-5">
-        <div>
-          <p className="font-mono-meta text-xs font-semibold tracking-wider text-[var(--accent-bronze)] uppercase">
-            akhiltj.in/careers/jobs · Notice Board
-          </p>
-          <h1 className="font-editorial mt-1.5 text-2xl font-bold text-[var(--text-ink)] sm:text-3xl">
-            Job &amp; Heritage Notifications
+    <main className="mx-auto max-w-7xl px-5 py-10 sm:px-10 sm:py-14">
+      <div className="mb-8 flex flex-wrap items-end justify-between gap-6 border-b border-[var(--border-stone)] pb-6">
+        <div className="max-w-2xl">
+          <h1 className="gallery-display text-[var(--text-ink)]">
+            Job &amp; Heritage <em className="text-[var(--accent-bronze)]">Notifications</em>
           </h1>
-          <p className="mt-1.5 max-w-2xl text-xs leading-relaxed text-[var(--text-muted)] sm:text-sm">
-            Scannable official vacancies, fellowships, internships, and institutional announcements.
-            Switch between classic Notice List and Detailed Cards anytime.
+          <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)] sm:text-base">
+            Curated official vacancies, conservation fellowships, internships, and institutional
+            calls across the cultural sector.
           </p>
         </div>
 
-        <div className="flex flex-wrap gap-2.5">
+        <div className="flex flex-wrap gap-3">
           <Link
             href={ROUTES.careersAccount}
-            className="rounded border border-[var(--border-strong)] bg-[var(--bg-stone)] px-3.5 py-2 text-xs font-semibold text-[var(--text-ink)] hover:border-[var(--accent-forest)]"
+            className="border border-[var(--border-strong)] bg-transparent px-4 py-2.5 text-xs font-medium text-[var(--text-ink)] transition hover:border-[var(--text-ink)]"
           >
             Saved Jobs &amp; Alerts
           </Link>
           <Link
             href={ROUTES.employers}
-            className="rounded bg-[var(--accent-forest)] px-3.5 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-forest-hover)]"
+            className="bg-[var(--text-ink)] px-5 py-2.5 text-xs font-medium text-[#fcfbf8] transition hover:bg-[var(--accent-forest)]"
           >
             Submit Notice
           </Link>

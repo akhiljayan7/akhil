@@ -1,25 +1,25 @@
 @import "tailwindcss";
 
 :root {
-  --bg-ivory: #e9e6df;
-  --bg-stone: #f3f1ec;
-  --bg-surface: #ffffff;
-  --text-ink: #1a1d1b;
-  --text-muted: #505652;
-  --accent-forest: #3b4440;
-  --accent-forest-hover: #262d2a;
-  --accent-bronze: #58685d;
-  --accent-amber-bg: #f6f4ee;
-  --accent-amber-border: #cbc6b8;
-  --border-stone: #d8d4ca;
-  --border-strong: #b8b3a6;
+  --bg-ivory: #f6f2ea;
+  --bg-stone: #ece6da;
+  --bg-surface: #fcfbf8;
+  --text-ink: #171715;
+  --text-muted: #5a5750;
+  --accent-forest: #192b23;
+  --accent-forest-hover: #0f1c16;
+  --accent-bronze: #9b3b2b;
+  --accent-amber-bg: #f5ece7;
+  --accent-amber-border: #d9b4ab;
+  --border-stone: #d6cfc1;
+  --border-strong: #8d867a;
 
-  --museum-banner-bg: #2f3331;
-  --museum-banner-ink: #ffffff;
-  --museum-banner-sub: #d2d6d3;
+  --museum-banner-bg: #151715;
+  --museum-banner-ink: #f6f2ea;
+  --museum-banner-sub: #b3aea4;
 
-  --font-display: Georgia, "Times New Roman", "Palatino Linotype", serif;
-  --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, Helvetica, sans-serif;
+  --font-display: "Iowan Old Style", "Constantia", "Palatino Linotype", Georgia, serif;
+  --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
@@ -82,111 +82,77 @@
 }
 
 /* ============================================================================
-   Classic Museum Brochure Header & Flat Navigation
+   Editorial Gallery Header & Typographic Rules
    ============================================================================ */
-.brochure-container {
-  inline-size: 100%;
-  max-inline-size: 65rem; /* 1040px centered brochure width */
-  margin-inline: auto;
-}
-
-.brochure-sheet {
-  inline-size: 100%;
-  max-inline-size: 65rem;
-  margin-inline: auto;
-  background-color: var(--bg-surface);
-  border-inline: 1px solid var(--border-stone);
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 40;
+  background-color: rgba(246, 242, 234, 0.94);
+  backdrop-filter: blur(8px);
   border-block-end: 1px solid var(--border-stone);
 }
 
-.museum-banner {
-  background: linear-gradient(180deg, #3a3f3d 0%, var(--museum-banner-bg) 100%);
-  color: var(--museum-banner-ink);
+.gallery-nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding-block: 0.35rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-ink);
+  text-decoration: none;
+  white-space: nowrap;
+  border-block-end: 1.5px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.gallery-nav-link:hover {
+  color: var(--accent-bronze);
+  border-block-end-color: var(--border-strong);
+}
+
+.gallery-nav-link[aria-current="page"] {
+  color: var(--text-ink);
+  font-weight: 600;
   border-block-end: 2px solid var(--accent-bronze);
 }
 
-.museum-nav-strip {
-  background-color: #f6f4ef;
-  border-block-end: 1px solid var(--border-stone);
+.catalogue-num {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  line-height: 1;
+  font-weight: 400;
+  color: var(--accent-bronze);
+  font-variant-numeric: tabular-nums;
 }
 
-.museum-nav-link {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.625rem 0.9rem;
-  font-size: 0.84rem;
-  font-weight: 600;
-  color: var(--text-ink);
-  border-inline-end: 1px solid var(--border-stone);
-  background-color: transparent;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: background-color 0.15s ease, color 0.15s ease;
+.gallery-display {
+  font-family: var(--font-display);
+  font-size: clamp(2.15rem, 1.35rem + 2.6vw, 3.85rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
+  font-weight: 400;
 }
 
-.museum-nav-link:hover {
-  background-color: #e9e6df;
-  color: var(--accent-forest);
+.gallery-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 1.2rem + 1.25vw, 2.2rem);
+  line-height: 1.18;
+  letter-spacing: -0.02em;
+  font-weight: 400;
 }
 
-.museum-nav-link[aria-current="page"] {
-  background-color: var(--accent-forest);
-  color: #ffffff;
-}
-
-.museum-notices-btn {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  width: 100%;
-  padding: 0.95rem 1.1rem;
-  background: linear-gradient(180deg, #4b504d 0%, #373b39 100%);
-  color: #ffffff;
-  border-radius: 0.25rem;
-  border: 1px solid #2b2e2d;
-  text-decoration: none;
-  transition: background 0.15s ease;
-}
-
-.museum-notices-btn:hover {
-  background: linear-gradient(180deg, #3c413e 0%, #272a29 100%);
-}
-
-.latest-notice-bar {
-  background-color: #fbfaf7;
-  border-block-end: 1px solid var(--border-stone);
-}
-
-@keyframes gentle-pulse {
-  0%, 100% {
-    opacity: 1;
-  }
-  50% {
-    opacity: 0.68;
-  }
-}
-
-.notice-new-badge {
-  display: inline-block;
-  padding: 0.1rem 0.4rem;
-  border-radius: 0.2rem;
-  background-color: #9e2a2b;
-  color: #ffffff;
-  font-size: 0.65rem;
+.notice-tag-new {
+  font-size: 0.6875rem;
   font-weight: 700;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  animation: gentle-pulse 2.4s ease-in-out infinite;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .notice-new-badge {
-    animation: none;
-  }
+  color: var(--accent-bronze);
 }
 
 @media (forced-colors: active) {
-  .museum-nav-link[aria-current="page"] {
+  .gallery-nav-link[aria-current="page"] {
     outline: 2px solid Highlight;
   }
 }
@@ -265,13 +231,18 @@ dialog.editorial-dialog::backdrop {
     font: inherit;
     font-size: max(1rem, 1em);
     min-block-size: 46px;
-    border: 1px solid var(--border-strong);
-    border-radius: 0.375rem;
+    border: 1px solid var(--border-stone);
+    border-radius: 2px;
     background-color: var(--bg-surface);
     color: var(--text-ink);
-    padding-inline: 0.75rem;
+    padding-inline: 0.85rem;
     padding-block: 0.55rem;
     inline-size: 100%;
+    transition: border-color 0.15s ease;
+  }
+
+  .field-control:hover {
+    border-color: var(--border-strong);
   }
 
   .field-control--search {

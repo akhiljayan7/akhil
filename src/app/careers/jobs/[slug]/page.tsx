@@ -45,7 +45,7 @@ export default async function VacancyDetailPage({ params }: VacancyDetailProps) 
   const safeApplyUrl = isSafeHttpUrl(vacancy.official_apply_url);
 
   return (
-    <main className="brochure-sheet px-4 py-6 sm:px-7 sm:py-8">
+    <main className="mx-auto max-w-5xl px-5 py-10 sm:px-10 sm:py-14">
       <nav aria-label="Breadcrumbs" className="breadcrumb mb-6">
         <ol>
           <li>

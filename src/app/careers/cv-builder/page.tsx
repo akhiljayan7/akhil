@@ -16,13 +16,10 @@ export default async function CvBuilderPage() {
   const controls = await getMonetisationControls();
 
   return (
-    <main className="brochure-sheet px-4 py-6 sm:px-7 sm:py-8">
+    <main className="mx-auto max-w-7xl px-5 py-10 sm:px-10 sm:py-14">
       <div className="no-print mb-8 flex flex-wrap items-end justify-between gap-4 border-b border-[var(--border-stone)] pb-6">
         <div>
-          <p className="font-mono-meta text-xs font-semibold tracking-widest text-[var(--accent-bronze)] uppercase">
-            akhiltj.in/careers/cv-builder
-          </p>
-          <h1 className="editorial-h1 mt-2 font-bold text-[var(--text-ink)]">
+          <h1 className="gallery-display text-[var(--text-ink)]">
             Museum &amp; Heritage CV Builder
           </h1>
           <p className="mt-2 max-w-2xl text-sm text-[var(--text-muted)]">
@@ -32,7 +29,7 @@ export default async function CvBuilderPage() {
         </div>
         <Link
           href={ROUTES.letterBuilder}
-          className="rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-semibold text-[var(--text-ink)] hover:border-[var(--accent-forest)]"
+          className="border border-[var(--border-strong)] bg-transparent px-4 py-2 text-xs font-medium text-[var(--text-ink)] hover:border-[var(--text-ink)]"
         >
           Switch to Letter Builder →
         </Link>

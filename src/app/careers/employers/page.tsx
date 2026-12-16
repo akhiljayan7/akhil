@@ -13,14 +13,11 @@ export const metadata: Metadata = {
 
 export default function EmployersPage() {
   return (
-    <main className="brochure-sheet px-4 py-6 sm:px-7 sm:py-8">
+    <main className="mx-auto max-w-7xl px-5 py-10 sm:px-10 sm:py-14">
       <div className="grid gap-10 lg:grid-cols-12">
         <aside className="space-y-6 lg:col-span-4">
-          <div className="rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] p-6">
-            <p className="font-mono-meta text-xs font-semibold tracking-widest text-[var(--accent-bronze)] uppercase">
-              akhiltj.in/careers/employers
-            </p>
-            <h1 className="editorial-h2 mt-2 font-bold text-[var(--text-ink)]">
+          <div className="border border-[var(--border-stone)] bg-[var(--bg-surface)] p-6">
+            <h1 className="gallery-h2 text-[var(--text-ink)]">
               Employer &amp; Institutional Portal
             </h1>
             <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
