@@ -2,7 +2,7 @@ import { z } from "zod";
 
 const publicEnvSchema = z.object({
   NEXT_PUBLIC_SITE_URL: z.string().url().default("https://akhiltj.in"),
-  NEXT_PUBLIC_SITE_NAME: z.string().min(1).default("Akhil TJ — Heritage & Museum Careers"),
+  NEXT_PUBLIC_SITE_NAME: z.string().min(1).default("Akhil T J — Heritage & Museum Careers"),
   NEXT_PUBLIC_SUPABASE_URL: z.string().url().optional().or(z.literal("")),
   NEXT_PUBLIC_SUPABASE_ANON_KEY: z.string().optional().or(z.literal("")),
   NEXT_PUBLIC_ADSENSE_CLIENT_ID: z.string().optional().or(z.literal("")),

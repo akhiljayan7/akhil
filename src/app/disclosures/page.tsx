@@ -76,7 +76,7 @@ export default function DisclosuresPage() {
           <p className="mt-2 text-sm leading-relaxed text-[#555]">
             Display advertisements, partner photos, and trending news video placements (managed via
             Google AdSense or direct cultural sponsors) sit clearly labelled within the homepage
-            and designated Careers pages. Akhil TJ&apos;s formal{" "}
+            and designated Careers pages. Akhil T J&apos;s formal{" "}
             <Link href={ROUTES.portfolio} className="underline">
               Portfolio Monograph (/portfolio)
             </Link>{" "}

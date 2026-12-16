@@ -19,7 +19,7 @@ export default function PrivacyPolicyPage() {
         <h1 className="gallery-display mt-2 text-[var(--text-ink)]">Privacy Policy</h1>
         <p className="mt-3 text-base leading-relaxed text-[var(--text-muted)]">
           This Privacy Policy explains how <strong>akhiltj.in</strong>, operated by{" "}
-          <strong>{VERIFIED_PORTFOLIO.fullName}</strong> (Akhil TJ), collects, uses, and protects
+          <strong>{VERIFIED_PORTFOLIO.fullName}</strong> (Akhil T J), collects, uses, and protects
           information when you browse the portfolio, search heritage opportunities, use the CV and
           application letter builders, or submit institutional opportunities.
         </p>

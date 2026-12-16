@@ -1113,7 +1113,7 @@ export function AdminDashboardClient({
                           defaultValue={
                             typeof homeRow?.title === "string" && !homeRow.title.includes("—")
                               ? homeRow.title
-                              : "I am Akhil TJ, a museologist and heritage professional."
+                              : "I am Akhil T J, a museologist and heritage professional."
                           }
                           className="field-control mt-1"
                         />

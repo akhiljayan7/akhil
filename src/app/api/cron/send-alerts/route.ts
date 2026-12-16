@@ -92,7 +92,7 @@ export async function POST(request: Request) {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          from: serverEnv.ALERT_FROM_EMAIL || "Akhil TJ Careers <alerts@akhiltj.in>",
+          from: serverEnv.ALERT_FROM_EMAIL || "Akhil T J Careers <alerts@akhiltj.in>",
           to: [profile.email],
           subject: `${matches.length} New Heritage Opportunity Match${matches.length === 1 ? "" : "es"} — ${alert.name}`,
           text: `Matching verified opportunities on akhiltj.in:\n\n${lines}\n\nManage alerts at ${publicEnv.NEXT_PUBLIC_SITE_URL}/careers/account`,

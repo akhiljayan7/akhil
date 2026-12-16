@@ -7,7 +7,7 @@ import type { VerifiedPortfolioProfile } from "@/types/portfolio";
  */
 export const VERIFIED_PORTFOLIO: VerifiedPortfolioProfile = {
   fullName: "Akhil Thattaruparambil Jayan",
-  shortName: "Akhil TJ",
+  shortName: "Akhil T J",
   headline:
     "Museologist | Archaeological & Heritage Research | Exhibitions & Collections | Conservation",
   location: "Thrissur, Kerala, India",
@@ -27,7 +27,7 @@ export const VERIFIED_PORTFOLIO: VerifiedPortfolioProfile = {
   downloadableCv: {
     pdfPublicPath: null,
     placeholderNote:
-      "Verified against Akhil TJ's official 2-page PDF CV (updated 2026). Use 'Inspect & Print CV Dossier' above to save or print a clean PDF copy.",
+      "Verified against Akhil T J's official 2-page PDF CV (updated 2026). Use 'Inspect & Print CV Dossier' above to save or print a clean PDF copy.",
     verificationStatus: "verified",
   },
   education: [

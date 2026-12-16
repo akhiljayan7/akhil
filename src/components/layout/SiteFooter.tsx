@@ -38,7 +38,7 @@ export function SiteFooter() {
               <BrandMark size={38} />
               <span>
                 <span className="block text-[14px] leading-tight font-bold tracking-[-0.02em] text-black">
-                  Akhil TJ
+                  Akhil T J
                 </span>
                 <span className="block text-[11px] leading-tight font-medium text-[#64748b]">
                   akhiltj.in
@@ -70,7 +70,7 @@ export function SiteFooter() {
 
           <div className="mt-4 flex flex-col gap-2 border-t border-black/[0.08] pt-4 text-xs text-[#64748b] sm:flex-row sm:items-center sm:justify-between">
             <p>
-              &copy; 2026 {VERIFIED_PORTFOLIO.fullName} (Akhil TJ). All rights reserved.
+              &copy; 2026 {VERIFIED_PORTFOLIO.fullName} (Akhil T J). All rights reserved.
             </p>
             <p>
               Verified Heritage &amp; Museum Careers · Personal Museology Platform (akhiltj.in)

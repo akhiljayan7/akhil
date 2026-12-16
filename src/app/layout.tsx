@@ -11,7 +11,7 @@ import "./globals.css";
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Akhil TJ — Museologist & International Heritage Careers | akhiltj.in",
+    default: "Akhil T J — Museologist & International Heritage Careers | akhiltj.in",
     template: "%s | akhiltj.in",
   },
   description:
@@ -26,8 +26,8 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: SITE_URL,
-    siteName: "Akhil TJ Digital Platform",
-    title: "Akhil TJ — Museologist & International Heritage Careers",
+    siteName: "Akhil T J Digital Platform",
+    title: "Akhil T J — Museologist & International Heritage Careers",
     description:
       "Personal museology portfolio and international recruitment platform for museums, archaeology, conservation, archives, and cultural heritage.",
     images: [
@@ -41,7 +41,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary",
-    title: "Akhil TJ — Museologist & International Heritage Careers",
+    title: "Akhil T J — Museologist & International Heritage Careers",
     description:
       "Official museology portfolio and international museum & heritage careers platform on akhiltj.in.",
     images: ["/images/akhiltj-mark.png"],

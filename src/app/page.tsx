@@ -76,7 +76,7 @@ export default async function HomePage() {
   const heroHeadline =
     homeCopy.title && !homeCopy.title.includes("—")
       ? homeCopy.title
-      : "I am Akhil TJ, a museologist and heritage professional.";
+      : "I am Akhil T J, a museologist and heritage professional.";
   const heroSubtitle =
     homeCopy.subtitle ??
     "Inside this website: my verified portfolio, international heritage job notifications, and free CV and application letter builders.";

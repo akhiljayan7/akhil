@@ -6,7 +6,7 @@ import { ROUTES } from "@/lib/routes";
 export const metadata: Metadata = {
   title: "Terms of Use & Disclaimer",
   description:
-    "Terms of use, official vacancy verification disclaimer, non-endorsement notice, and copyright terms for Akhil TJ Digital Platform (akhiltj.in).",
+    "Terms of use, official vacancy verification disclaimer, non-endorsement notice, and copyright terms for Akhil T J Digital Platform (akhiltj.in).",
 };
 
 export default function TermsAndDisclaimerPage() {
@@ -84,7 +84,7 @@ export default function TermsAndDisclaimerPage() {
             4. Intellectual Property &amp; Copyright Notice
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-            &copy; 2026 <strong>{VERIFIED_PORTFOLIO.fullName} (Akhil TJ)</strong>. All rights
+            &copy; 2026 <strong>{VERIFIED_PORTFOLIO.fullName} (Akhil T J)</strong>. All rights
             reserved. Original editorial writing, portfolio case studies, bespoke platform visual
             assets, and directory curation on <strong>akhiltj.in</strong> may not be republished or
             bulk-scraped commercially without written permission. Third-party museum, university, and

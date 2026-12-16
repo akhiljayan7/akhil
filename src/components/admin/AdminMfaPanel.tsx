@@ -38,7 +38,7 @@ export function AdminMfaPanel() {
 
     const { data, error } = await supabase.auth.mfa.enroll({
       factorType: "totp",
-      friendlyName: "Akhil TJ Admin Authenticator",
+      friendlyName: "Akhil T J Admin Authenticator",
     });
 
     if (error || !data) {
