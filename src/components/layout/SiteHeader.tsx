@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { VERIFIED_PORTFOLIO } from "@/data/verified-profile";
 import { ROUTES } from "@/lib/routes";
+import { BrandMark } from "./BrandLogo";
 
 const DESKTOP_LINKS = [
   { href: ROUTES.portfolio, label: "Portfolio" },
@@ -41,24 +42,27 @@ export function SiteHeader() {
   return (
     <header className="site-header pointer-events-none no-print px-5 pt-5">
       <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4">
-        {/* Top-Left: Circular 41px Avatar + Stacked Name & Title */}
+        {/* Top-Left: Domain Emblem + Circular Avatar + Stacked Name & Title */}
         <Link
           href={ROUTES.home}
           onClick={() => setMobileOpen(false)}
-          className="frosted-pill pointer-events-auto flex shrink-0 items-center gap-2.5 rounded-[12px] p-1 text-black no-underline md:pr-3"
+          className="frosted-pill pointer-events-auto flex shrink-0 items-center gap-2.5 rounded-[12px] p-1 text-black no-underline md:pr-3.5"
         >
-          <img
-            src={VERIFIED_PORTFOLIO.portraitImage}
-            alt="Akhil Thattaruparambil Jayan"
-            width={41}
-            height={41}
-            className="h-[41px] w-[41px] shrink-0 rounded-full border border-black/[0.06] object-cover"
-          />
+          <span className="flex shrink-0 items-center">
+            <BrandMark size={38} />
+            <img
+              src={VERIFIED_PORTFOLIO.portraitImage}
+              alt="Akhil Thattaruparambil Jayan"
+              width={38}
+              height={38}
+              className="-ml-2 h-[38px] w-[38px] shrink-0 rounded-full border-2 border-white object-cover shadow-xs"
+            />
+          </span>
           <span className="hidden md:block">
             <span className="block text-[14px] leading-tight font-bold tracking-[-0.02em] text-black">
-              Akhil TJ
+              Akhil TJ <span className="font-medium text-black/45">· akhiltj.in</span>
             </span>
-            <span className="block text-[14px] leading-tight font-medium tracking-[-0.02em] text-black/50">
+            <span className="block text-[13px] leading-tight font-medium tracking-[-0.02em] text-black/55">
               Museologist &amp; Heritage Professional
             </span>
           </span>

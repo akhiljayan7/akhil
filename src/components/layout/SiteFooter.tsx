@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { PenLine } from "lucide-react";
 import { VERIFIED_PORTFOLIO } from "@/data/verified-profile";
 import { ROUTES } from "@/lib/routes";
+import { BrandMark } from "./BrandLogo";
 import { HeritageAudioPlayer } from "./HeritageAudioPlayer";
 
 const FOOTER_LINKS = [
@@ -32,9 +33,17 @@ export function SiteFooter() {
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
             <Link
               href={ROUTES.home}
-              className="text-[14px] font-bold tracking-[-0.02em] text-black no-underline"
+              className="flex shrink-0 items-center gap-2.5 text-black no-underline"
             >
-              Akhil TJ
+              <BrandMark size={38} />
+              <span>
+                <span className="block text-[14px] leading-tight font-bold tracking-[-0.02em] text-black">
+                  Akhil TJ
+                </span>
+                <span className="block text-[11px] leading-tight font-medium text-[#64748b]">
+                  akhiltj.in
+                </span>
+              </span>
             </Link>
 
             <nav

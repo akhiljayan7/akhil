@@ -16,6 +16,13 @@ export const metadata: Metadata = {
   },
   description:
     "Official digital platform of Akhil Thattaruparambil Jayan — personal museology, conservation, and exhibition portfolio alongside an international heritage and museum careers directory.",
+  icons: {
+    icon: [
+      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/images/akhiltj-logo.png", sizes: "512x512", type: "image/png" },
+    ],
+    apple: "/apple-icon.png",
+  },
   openGraph: {
     type: "website",
     url: SITE_URL,
@@ -23,6 +30,21 @@ export const metadata: Metadata = {
     title: "Akhil TJ — Museologist & International Heritage Careers",
     description:
       "Personal museology portfolio and international recruitment platform for museums, archaeology, conservation, archives, and cultural heritage.",
+    images: [
+      {
+        url: "/images/akhiltj-logo.png",
+        width: 512,
+        height: 512,
+        alt: "akhiltj.in — Akhil TJ Museum & Heritage Careers Emblem",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary",
+    title: "Akhil TJ — Museologist & International Heritage Careers",
+    description:
+      "Official museology portfolio and international museum & heritage careers platform on akhiltj.in.",
+    images: ["/images/akhiltj-logo.png"],
   },
 };
 
