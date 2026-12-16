@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import {
   CheckCircle2,
+  ChevronDown,
   LogOut,
   Plus,
   RefreshCw,
@@ -12,16 +13,6 @@ import {
 } from "lucide-react";
 import { OPPORTUNITY_TYPES, WORKPLACE_OPTIONS } from "@/lib/careers/validation";
 import { doneTopLoading, notifyFeedback, startTopLoading } from "@/lib/feedback";
-
-function toVacancySlug(title: string): string {
-  const base = title
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 52);
-  const stamp = Math.random().toString(36).slice(2, 6);
-  return `${base || "heritage-notice"}-${stamp}`;
-}
 import { ROUTES } from "@/lib/routes";
 import {
   ADMIN_MODULES,
@@ -39,6 +30,92 @@ import type {
 } from "@/types/database";
 import { AdminMfaPanel } from "./AdminMfaPanel";
 import { AdminTable } from "./AdminTable";
+
+const COMMON_COUNTRIES = [
+  "India",
+  "Germany",
+  "United Kingdom",
+  "United Arab Emirates",
+  "France",
+  "Italy",
+  "Netherlands",
+  "Switzerland",
+  "United States",
+  "Australia",
+  "Japan",
+  "Singapore",
+] as const;
+
+const CURRENCY_OPTIONS = ["INR", "USD", "EUR", "GBP", "AED"] as const;
+
+const AFFILIATE_CATEGORIES = [
+  "Museum Books",
+  "Conservation Supplies",
+  "Archival Storage",
+  "Fieldwork Equipment",
+  "Courses & Training",
+  "CV & Career Guides",
+] as const;
+
+function toCleanSlug(title: string, withStamp = false): string {
+  const base = title
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 52);
+  if (!withStamp) {
+    return base || "heritage-item";
+  }
+  const stamp = Math.random().toString(36).slice(2, 6);
+  return `${base || "heritage-notice"}-${stamp}`;
+}
+
+function CountryDropdownField({
+  label = "Country",
+  defaultValue = "India",
+  required = true,
+}: {
+  label?: string;
+  defaultValue?: string;
+  required?: boolean;
+}) {
+  const isPreset = COMMON_COUNTRIES.includes(defaultValue as (typeof COMMON_COUNTRIES)[number]);
+  const [selected, setSelected] = useState<string>(isPreset || !defaultValue ? defaultValue || "India" : "__other__");
+  const [customCountry, setCustomCountry] = useState<string>(!isPreset && defaultValue ? defaultValue : "");
+
+  return (
+    <div className="space-y-1.5">
+      <label className="block text-xs font-semibold text-slate-700">{label}</label>
+      <select
+        value={selected}
+        onChange={(e) => setSelected(e.target.value)}
+        aria-label={label}
+        className="field-control"
+      >
+        {COMMON_COUNTRIES.map((country) => (
+          <option key={country} value={country}>
+            {country}
+          </option>
+        ))}
+        <option value="__other__">Other country...</option>
+      </select>
+      {selected === "__other__" ? (
+        <input
+          value={customCountry}
+          onChange={(e) => setCustomCountry(e.target.value)}
+          placeholder="Type country name"
+          required={required}
+          className="field-control"
+        />
+      ) : null}
+      <input
+        type="hidden"
+        name="country"
+        value={selected === "__other__" ? customCountry.trim() : selected}
+      />
+    </div>
+  );
+}
 
 interface AdminOverviewData {
   counts: {
@@ -107,6 +184,7 @@ export function AdminDashboardClient({
   const [editingVacancy, setEditingVacancy] = useState<VacancyRow | null>(null);
   const [quickPostOpen, setQuickPostOpen] = useState(true);
   const [quickPostKey, setQuickPostKey] = useState(0);
+  const [selectedPageSlug, setSelectedPageSlug] = useState("home");
 
   const loadModule = useCallback(async (slug: AdminModuleSlug) => {
     setLoading(true);
@@ -115,7 +193,9 @@ export function AdminDashboardClient({
       const res = await fetch(`/api/admin/resources/${slug}`);
       const json = await res.json();
       if (!res.ok) {
-        setFeedback(json.error || "Unable to load module data.");
+        const err = json.error || "Unable to load module data.";
+        setFeedback(err);
+        notifyFeedback(err, "error");
         return;
       }
       switch (slug) {
@@ -164,6 +244,7 @@ export function AdminDashboardClient({
       }
     } catch {
       setFeedback("Network error loading admin data.");
+      notifyFeedback("Network error loading admin data.", "error");
     } finally {
       setLoading(false);
     }
@@ -223,13 +304,13 @@ export function AdminDashboardClient({
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-8">
       {/* Top Admin Status Bar */}
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] px-6 py-4">
+      <div className="page-title-box mb-8 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-[var(--border-stone)] px-6 py-4 shadow-xs">
         <div>
-          <p className="font-mono-meta text-xs font-semibold tracking-widest text-[var(--accent-bronze)] uppercase">
-            Private Administration Console · akhiltj.in
+          <p className="text-xs font-semibold text-[var(--accent-bronze)]">
+            Private administration console
           </p>
           <h1 className="editorial-h2 mt-1 font-bold text-[var(--text-ink)]">
-            Admin Dashboard
+            Admin dashboard
           </h1>
         </div>
 
@@ -237,27 +318,51 @@ export function AdminDashboardClient({
           <span className="inline-flex items-center gap-1.5 rounded-full border border-[#b6cabd] bg-[#edf4ef] px-3 py-1 font-semibold text-[var(--accent-forest)]">
             <Shield size={13} aria-hidden="true" />
             <span>
-              {currentUser.email} · {currentUser.role}
+              {currentUser.email} ({currentUser.role})
             </span>
           </span>
-          <span className="rounded-full border border-[var(--border-stone)] px-2.5 py-1 text-[var(--text-muted)]">
+          <span className="rounded-full border border-[var(--border-stone)] bg-white px-2.5 py-1 text-[var(--text-muted)]">
             2FA: {currentUser.hasTotpMfa ? "Active" : "Optional"}
           </span>
           <button
             type="button"
             onClick={() => void handleLogout()}
-            className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-strong)] px-3 py-1.5 font-semibold text-[var(--text-ink)] hover:border-[#b42318] hover:text-[#912018]"
+            className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border-strong)] bg-white px-3 py-1.5 font-semibold text-[var(--text-ink)] hover:border-[#b42318] hover:text-[#912018]"
           >
             <LogOut size={14} aria-hidden="true" />
-            <span>Sign Out</span>
+            <span>Sign out</span>
           </button>
         </div>
       </div>
 
       <div className="grid gap-8 lg:grid-cols-12">
-        {/* Module Sidebar */}
+        {/* Mobile Quick Module Dropdown + Desktop Sidebar */}
         <aside className="lg:col-span-3">
-          <nav aria-label="Admin Modules" className="space-y-1 rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] p-3">
+          <div className="mb-3 lg:hidden">
+            <label htmlFor="admin-mobile-module" className="block text-xs font-semibold text-slate-700">
+              Select admin section
+            </label>
+            <select
+              id="admin-mobile-module"
+              value={activeModule}
+              onChange={(e) => {
+                setActiveModule(e.target.value as AdminModuleSlug);
+                setSearchText("");
+              }}
+              className="field-control mt-1"
+            >
+              {visibleModules.map((mod) => (
+                <option key={mod.slug} value={mod.slug}>
+                  {mod.label}
+                </option>
+              ))}
+            </select>
+          </div>
+
+          <nav
+            aria-label="Admin Modules"
+            className="hidden space-y-1 rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] p-3 lg:block"
+          >
             {visibleModules.map((mod) => {
               const active = activeModule === mod.slug;
               return (
@@ -300,7 +405,7 @@ export function AdminDashboardClient({
                   aria-label="Filter current module rows"
                   value={searchText}
                   onChange={(e) => setSearchText(e.target.value)}
-                  placeholder="Filter table..."
+                  placeholder="Filter list..."
                   className="rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-3 py-1.5 text-xs"
                 />
               ) : null}
@@ -325,27 +430,33 @@ export function AdminDashboardClient({
             </div>
           ) : null}
 
-          {/* 1. OVERVIEW */}
+          {/* 1. OVERVIEW + SIMPLE QUICK JOB PUBLISHER */}
           {activeModule === "overview" ? (
             <div className="space-y-6">
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                <div className="rounded-lg border border-[var(--border-stone)] bg-[var(--bg-surface)] p-4">
-                  <p className="font-mono-meta text-xs text-[var(--text-muted)]">Published Vacancies</p>
-                  <p className="font-editorial mt-1 text-3xl font-bold">{overview.counts.publishedVacancies}</p>
+                <div className="rounded-lg border border-emerald-200 bg-emerald-50/70 p-4">
+                  <p className="text-xs font-semibold text-emerald-900">Published vacancies</p>
+                  <p className="font-editorial mt-1 text-3xl font-bold text-black">
+                    {overview.counts.publishedVacancies}
+                  </p>
                 </div>
-                <div className="rounded-lg border border-[var(--border-stone)] bg-[var(--bg-surface)] p-4">
-                  <p className="font-mono-meta text-xs text-[var(--text-muted)]">Pending Submissions</p>
+                <div className="rounded-lg border border-amber-200 bg-amber-50/70 p-4">
+                  <p className="text-xs font-semibold text-amber-900">Pending submissions</p>
                   <p className="font-editorial mt-1 text-3xl font-bold text-[var(--accent-bronze)]">
                     {overview.counts.pendingSubmissions}
                   </p>
                 </div>
-                <div className="rounded-lg border border-[var(--border-stone)] bg-[var(--bg-surface)] p-4">
-                  <p className="font-mono-meta text-xs text-[var(--text-muted)]">Institutions</p>
-                  <p className="font-editorial mt-1 text-3xl font-bold">{overview.counts.institutions}</p>
+                <div className="rounded-lg border border-sky-200 bg-sky-50/70 p-4">
+                  <p className="text-xs font-semibold text-sky-900">Institutions</p>
+                  <p className="font-editorial mt-1 text-3xl font-bold text-black">
+                    {overview.counts.institutions}
+                  </p>
                 </div>
-                <div className="rounded-lg border border-[var(--border-stone)] bg-[var(--bg-surface)] p-4">
-                  <p className="font-mono-meta text-xs text-[var(--text-muted)]">Registered Users</p>
-                  <p className="font-editorial mt-1 text-3xl font-bold">{overview.counts.users}</p>
+                <div className="rounded-lg border border-violet-200 bg-violet-50/70 p-4">
+                  <p className="text-xs font-semibold text-violet-900">Registered users</p>
+                  <p className="font-editorial mt-1 text-3xl font-bold text-black">
+                    {overview.counts.users}
+                  </p>
                 </div>
               </div>
 
@@ -354,11 +465,11 @@ export function AdminDashboardClient({
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div>
                     <h3 className="font-editorial text-lg font-bold text-[var(--text-ink)]">
-                      Quick Post Job Notification
+                      Quick post a job
                     </h3>
                     <p className="text-xs text-[var(--text-muted)]">
-                      Publish a job, fellowship, internship, or museum circular directly to{" "}
-                      <code>/careers/jobs</code> in seconds.
+                      Select dropdowns and add essential details to publish straight to{" "}
+                      <code>/careers/jobs</code>.
                     </p>
                   </div>
                   <button
@@ -367,27 +478,27 @@ export function AdminDashboardClient({
                     className="inline-flex items-center gap-1 rounded-md border border-[var(--border-strong)] bg-[var(--bg-stone)] px-3 py-1.5 text-xs font-semibold text-[var(--text-ink)]"
                   >
                     <Plus size={13} aria-hidden="true" />
-                    <span>{quickPostOpen ? "Hide Quick Form" : "Post New Notification"}</span>
+                    <span>{quickPostOpen ? "Hide form" : "Post new job"}</span>
                   </button>
                 </div>
 
                 {quickPostOpen ? (
                   <form
                     key={quickPostKey}
-                    className="mt-4 grid gap-3 border-t border-[var(--border-stone)] pt-4 sm:grid-cols-2"
+                    className="mt-4 grid gap-4 border-t border-[var(--border-stone)] pt-4 sm:grid-cols-2"
                     onSubmit={async (e) => {
                       e.preventDefault();
                       const fd = new FormData(e.currentTarget);
                       const title = String(fd.get("title") || "").trim();
                       const details = String(fd.get("details") || "").trim();
-                      const saveAsDraft = fd.get("save_draft") === "on";
+                      const status = String(fd.get("status") || "published");
                       const summary = details.length > 260 ? `${details.slice(0, 257)}...` : details;
 
                       const ok = await mutateResource(
                         "vacancies",
                         "POST",
                         {
-                          slug: toVacancySlug(title),
+                          slug: toCleanSlug(title, true),
                           title,
                           institution_name_override:
                             String(fd.get("institution_name_override") || "").trim() || null,
@@ -395,103 +506,173 @@ export function AdminDashboardClient({
                           opportunity_type: String(fd.get("opportunity_type")),
                           workplace_type: String(fd.get("workplace_type")),
                           country: String(fd.get("country") || "").trim(),
+                          city: String(fd.get("city") || "").trim() || null,
+                          salary_text: String(fd.get("salary_text") || "").trim() || null,
                           deadline_at: String(fd.get("deadline_at") || "").trim() || null,
                           is_rolling_deadline: fd.get("is_rolling_deadline") === "on",
                           official_apply_url: String(fd.get("official_apply_url") || "").trim(),
                           summary,
                           description: details,
                           is_sponsored: false,
-                          status: saveAsDraft ? "draft" : "published",
+                          status,
                         },
-                        saveAsDraft
-                          ? "Notification saved as draft."
-                          : "Job notification published live to /careers/jobs!"
+                        status === "draft"
+                          ? "Job saved as draft."
+                          : "Job published live to /careers/jobs."
                       );
                       if (ok) {
                         setQuickPostKey((k) => k + 1);
                       }
                     }}
                   >
-                    <input
-                      name="title"
-                      required
-                      minLength={4}
-                      placeholder="Notification Title (e.g. Manuscript Conservation Fellow)"
-                      className="field-control sm:col-span-2"
-                    />
-                    <input
-                      name="institution_name_override"
-                      placeholder="Organization / Museum / University Name"
-                      className="field-control"
-                    />
-                    <input
-                      name="country"
-                      required
-                      minLength={2}
-                      placeholder="Country (e.g. India, Germany, UK)"
-                      className="field-control"
-                    />
-                    <select
-                      name="category_id"
-                      defaultValue={categories[0]?.id ?? ""}
-                      required
-                      className="field-control"
-                    >
-                      {categories.map((c) => (
-                        <option key={c.id} value={c.id}>
-                          {c.name}
-                        </option>
-                      ))}
-                    </select>
-                    <div className="grid grid-cols-2 gap-2">
-                      <select name="opportunity_type" defaultValue="job" className="field-control">
-                        {OPPORTUNITY_TYPES.map((o) => (
-                          <option key={o.value} value={o.value}>
-                            {o.shortLabel}
-                          </option>
-                        ))}
-                      </select>
-                      <select name="workplace_type" defaultValue="onsite" className="field-control">
-                        {WORKPLACE_OPTIONS.map((w) => (
-                          <option key={w.value} value={w.value}>
-                            {w.label}
+                    <div className="sm:col-span-2">
+                      <label className="block text-xs font-semibold text-slate-700">
+                        Job / opportunity title
+                      </label>
+                      <input
+                        name="title"
+                        required
+                        minLength={4}
+                        placeholder="Example: Assistant Curator or Conservation Fellow"
+                        className="field-control mt-1"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700">
+                        Institution / museum name
+                      </label>
+                      <input
+                        name="institution_name_override"
+                        placeholder="Example: National Museum, New Delhi"
+                        className="field-control mt-1"
+                      />
+                    </div>
+
+                    <CountryDropdownField label="Country" defaultValue="India" />
+
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700">
+                        Sector / category
+                      </label>
+                      <select
+                        name="category_id"
+                        defaultValue={categories[0]?.id ?? ""}
+                        required
+                        className="field-control mt-1"
+                      >
+                        {categories.map((c) => (
+                          <option key={c.id} value={c.id}>
+                            {c.name}
                           </option>
                         ))}
                       </select>
                     </div>
-                    <input
-                      name="official_apply_url"
-                      type="url"
-                      required
-                      placeholder="https://official-circular-or-apply-link.org"
-                      className="field-control"
-                    />
-                    <input name="deadline_at" type="date" aria-label="Deadline date" className="field-control" />
-                    <textarea
-                      name="details"
-                      rows={3}
-                      required
-                      minLength={30}
-                      placeholder="Brief notification summary & eligibility details (30+ chars)..."
-                      className="field-control sm:col-span-2"
-                    />
-                    <div className="flex flex-wrap items-center justify-between gap-3 sm:col-span-2">
-                      <div className="flex flex-wrap gap-4 text-xs text-[var(--text-ink)]">
-                        <label className="inline-flex items-center gap-1.5">
-                          <input type="checkbox" name="is_rolling_deadline" />
-                          <span>Rolling / no fixed deadline</span>
+
+                    <div className="grid grid-cols-2 gap-2">
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-700">
+                          Type
                         </label>
-                        <label className="inline-flex items-center gap-1.5">
-                          <input type="checkbox" name="save_draft" />
-                          <span>Save as draft only</span>
-                        </label>
+                        <select name="opportunity_type" defaultValue="job" className="field-control mt-1">
+                          {OPPORTUNITY_TYPES.map((o) => (
+                            <option key={o.value} value={o.value}>
+                              {o.shortLabel}
+                            </option>
+                          ))}
+                        </select>
                       </div>
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-700">
+                          Work mode
+                        </label>
+                        <select name="workplace_type" defaultValue="onsite" className="field-control mt-1">
+                          {WORKPLACE_OPTIONS.map((w) => (
+                            <option key={w.value} value={w.value}>
+                              {w.label}
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700">
+                        Official apply URL
+                      </label>
+                      <input
+                        name="official_apply_url"
+                        type="url"
+                        required
+                        placeholder="https://official-institution-page.org/jobs"
+                        className="field-control mt-1"
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-2">
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-700">
+                          Deadline date
+                        </label>
+                        <input name="deadline_at" type="date" className="field-control mt-1" />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-700">
+                          Action
+                        </label>
+                        <select name="status" defaultValue="published" className="field-control mt-1">
+                          <option value="published">Publish live now</option>
+                          <option value="draft">Save as draft</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <div className="sm:col-span-2">
+                      <label className="block text-xs font-semibold text-slate-700">
+                        Role details and eligibility (30+ characters)
+                      </label>
+                      <textarea
+                        name="details"
+                        rows={3}
+                        required
+                        minLength={30}
+                        placeholder="Key responsibilities, qualifications, and application steps..."
+                        className="field-control mt-1"
+                      />
+                    </div>
+
+                    <details className="rounded-lg border border-black/[0.08] bg-slate-50 px-3.5 py-2.5 sm:col-span-2">
+                      <summary className="flex cursor-pointer items-center justify-between text-xs font-semibold text-slate-700">
+                        <span>Optional details (city, salary, rolling deadline)</span>
+                        <ChevronDown size={14} aria-hidden="true" />
+                      </summary>
+                      <div className="mt-3 grid gap-3 sm:grid-cols-3">
+                        <div>
+                          <label className="block text-xs font-semibold text-slate-700">City</label>
+                          <input name="city" placeholder="Optional" className="field-control mt-1" />
+                        </div>
+                        <div>
+                          <label className="block text-xs font-semibold text-slate-700">
+                            Salary / stipend
+                          </label>
+                          <input name="salary_text" placeholder="Optional" className="field-control mt-1" />
+                        </div>
+                        <div className="flex items-end pb-2">
+                          <label className="inline-flex items-center gap-2 text-xs font-medium text-slate-800">
+                            <input type="checkbox" name="is_rolling_deadline" className="h-4 w-4" />
+                            <span>Rolling deadline (no closing date)</span>
+                          </label>
+                        </div>
+                      </div>
+                    </details>
+
+                    <div className="flex justify-end sm:col-span-2">
                       <button
                         type="submit"
-                        className="inline-flex items-center gap-1.5 rounded-md bg-[var(--accent-forest)] px-4 py-2 text-xs font-semibold text-white hover:bg-[var(--accent-forest-hover)]"
+                        className="inline-flex items-center gap-1.5 rounded-md bg-[var(--accent-forest)] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[var(--accent-forest-hover)]"
                       >
                         <Plus size={14} aria-hidden="true" />
-                        <span>Publish Job Notification</span>
+                        <span>Save job notification</span>
                       </button>
                     </div>
                   </form>
@@ -525,7 +706,7 @@ export function AdminDashboardClient({
             </div>
           ) : null}
 
-          {/* 2. VACANCIES */}
+          {/* 2. VACANCIES (SIMPLIFIED WITH DROPDOWNS + COLLAPSIBLE EXTRAS) */}
           {activeModule === "vacancies" ? (
             <div className="space-y-4">
               <button
@@ -537,40 +718,53 @@ export function AdminDashboardClient({
                 className="inline-flex items-center gap-1.5 rounded-md bg-[var(--accent-forest)] px-4 py-2 text-xs font-semibold text-white"
               >
                 <Plus size={14} aria-hidden="true" />
-                <span>{showVacancyForm ? "Close Vacancy Form" : "Add Verified Vacancy"}</span>
+                <span>{showVacancyForm ? "Close form" : "Add new job listing"}</span>
               </button>
 
               {showVacancyForm ? (
                 <form
                   key={editingVacancy?.id ?? "new"}
-                  className="grid gap-3 rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] p-5 sm:grid-cols-2"
+                  className="grid gap-4 rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] p-5 sm:grid-cols-2"
                   onSubmit={async (e) => {
                     e.preventDefault();
                     const fd = new FormData(e.currentTarget);
+                    const title = String(fd.get("title") || "").trim();
+                    const description = String(fd.get("description") || "").trim();
+                    const rawSummary = String(fd.get("summary") || "").trim();
+                    const summary =
+                      rawSummary.length >= 15
+                        ? rawSummary
+                        : description.length > 260
+                          ? `${description.slice(0, 257)}...`
+                          : description;
+                    const rawSlug = String(fd.get("slug") || "").trim();
+                    const slug = rawSlug || editingVacancy?.slug || toCleanSlug(title, true);
+
                     const ok = await mutateResource(
                       "vacancies",
                       "POST",
                       {
                         id: editingVacancy?.id,
-                        slug: String(fd.get("slug")),
-                        title: String(fd.get("title")),
-                        institution_name_override: String(fd.get("institution_name_override")) || null,
+                        slug,
+                        title,
+                        institution_name_override:
+                          String(fd.get("institution_name_override") || "").trim() || null,
                         category_id: String(fd.get("category_id")),
                         opportunity_type: String(fd.get("opportunity_type")),
                         workplace_type: String(fd.get("workplace_type")),
-                        country: String(fd.get("country")),
-                        city: String(fd.get("city")) || null,
-                        salary_text: String(fd.get("salary_text")) || null,
-                        deadline_at: String(fd.get("deadline_at")) || null,
+                        country: String(fd.get("country") || "").trim(),
+                        city: String(fd.get("city") || "").trim() || null,
+                        salary_text: String(fd.get("salary_text") || "").trim() || null,
+                        deadline_at: String(fd.get("deadline_at") || "").trim() || null,
                         is_rolling_deadline: fd.get("is_rolling_deadline") === "on",
-                        official_apply_url: String(fd.get("official_apply_url")),
-                        summary: String(fd.get("summary")),
-                        description: String(fd.get("description")),
+                        official_apply_url: String(fd.get("official_apply_url") || "").trim(),
+                        summary,
+                        description,
                         is_sponsored: fd.get("is_sponsored") === "on",
                         sponsor_label: fd.get("is_sponsored") === "on" ? "Sponsored Opportunity" : null,
                         status: String(fd.get("status")),
                       },
-                      editingVacancy ? "Vacancy updated." : "Vacancy created."
+                      editingVacancy ? "Job listing updated." : "Job listing saved."
                     );
                     if (ok) {
                       setShowVacancyForm(false);
@@ -578,54 +772,213 @@ export function AdminDashboardClient({
                     }
                   }}
                 >
-                  <input name="title" defaultValue={editingVacancy?.title ?? ""} placeholder="Title" required className="field-control" />
-                  <input name="slug" defaultValue={editingVacancy?.slug ?? ""} placeholder="url-slug" required className="field-control" />
-                  <input name="institution_name_override" defaultValue={editingVacancy?.institution_name_override ?? ""} placeholder="Institution name" className="field-control" />
-                  <select name="category_id" defaultValue={editingVacancy?.category_id ?? categories[0]?.id ?? ""} required className="field-control">
-                    {categories.map((c) => (
-                      <option key={c.id} value={c.id}>
-                        {c.name}
-                      </option>
-                    ))}
-                  </select>
-                  <select name="opportunity_type" defaultValue={editingVacancy?.opportunity_type ?? "job"} className="field-control">
-                    {OPPORTUNITY_TYPES.map((o) => (
-                      <option key={o.value} value={o.value}>
-                        {o.label}
-                      </option>
-                    ))}
-                  </select>
-                  <select name="workplace_type" defaultValue={editingVacancy?.workplace_type ?? "onsite"} className="field-control">
-                    {WORKPLACE_OPTIONS.map((w) => (
-                      <option key={w.value} value={w.value}>
-                        {w.label}
-                      </option>
-                    ))}
-                  </select>
-                  <input name="country" defaultValue={editingVacancy?.country ?? ""} placeholder="Country" required className="field-control" />
-                  <input name="city" defaultValue={editingVacancy?.city ?? ""} placeholder="City" className="field-control" />
-                  <input name="salary_text" defaultValue={editingVacancy?.salary_text ?? ""} placeholder="Salary / stipend (optional)" className="field-control" />
-                  <input name="deadline_at" type="date" defaultValue={editingVacancy?.deadline_at ?? ""} className="field-control" />
-                  <input name="official_apply_url" type="url" defaultValue={editingVacancy?.official_apply_url ?? ""} placeholder="https://official-apply-url" required className="field-control sm:col-span-2" />
-                  <textarea name="summary" rows={2} defaultValue={editingVacancy?.summary ?? ""} placeholder="Short summary (15+ chars)" required className="field-control sm:col-span-2" />
-                  <textarea name="description" rows={4} defaultValue={editingVacancy?.description ?? ""} placeholder="Full description (30+ chars)" required className="field-control sm:col-span-2" />
-                  <select name="status" defaultValue={editingVacancy?.status ?? "draft"} className="field-control">
-                    <option value="draft">Draft</option>
-                    <option value="published">Published</option>
-                    <option value="archived">Archived</option>
-                  </select>
-                  <div className="flex flex-wrap items-center gap-4 text-xs">
-                    <label className="inline-flex items-center gap-1.5">
-                      <input type="checkbox" name="is_rolling_deadline" defaultChecked={editingVacancy?.is_rolling_deadline} />
-                      <span>Rolling deadline</span>
-                    </label>
-                    <label className="inline-flex items-center gap-1.5">
-                      <input type="checkbox" name="is_sponsored" defaultChecked={editingVacancy?.is_sponsored} />
-                      <span>Sponsored label</span>
-                    </label>
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700">Title</label>
+                    <input
+                      name="title"
+                      defaultValue={editingVacancy?.title ?? ""}
+                      placeholder="Role or fellowship title"
+                      required
+                      minLength={4}
+                      className="field-control mt-1"
+                    />
                   </div>
-                  <button type="submit" className="rounded-md bg-[var(--accent-forest)] px-4 py-2 text-xs font-semibold text-white sm:col-span-2">
-                    Save Vacancy
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Institution / museum
+                    </label>
+                    <input
+                      name="institution_name_override"
+                      defaultValue={editingVacancy?.institution_name_override ?? ""}
+                      placeholder="Organization name"
+                      className="field-control mt-1"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700">Category</label>
+                    <select
+                      name="category_id"
+                      defaultValue={editingVacancy?.category_id ?? categories[0]?.id ?? ""}
+                      required
+                      className="field-control mt-1"
+                    >
+                      {categories.map((c) => (
+                        <option key={c.id} value={c.id}>
+                          {c.name}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <CountryDropdownField
+                    label="Country"
+                    defaultValue={editingVacancy?.country ?? "India"}
+                  />
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Opportunity type
+                    </label>
+                    <select
+                      name="opportunity_type"
+                      defaultValue={editingVacancy?.opportunity_type ?? "job"}
+                      className="field-control mt-1"
+                    >
+                      {OPPORTUNITY_TYPES.map((o) => (
+                        <option key={o.value} value={o.value}>
+                          {o.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700">Work mode</label>
+                    <select
+                      name="workplace_type"
+                      defaultValue={editingVacancy?.workplace_type ?? "onsite"}
+                      className="field-control mt-1"
+                    >
+                      {WORKPLACE_OPTIONS.map((w) => (
+                        <option key={w.value} value={w.value}>
+                          {w.label}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Official apply link
+                    </label>
+                    <input
+                      name="official_apply_url"
+                      type="url"
+                      defaultValue={editingVacancy?.official_apply_url ?? ""}
+                      placeholder="https://official-institution-url"
+                      required
+                      className="field-control mt-1"
+                    />
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-2">
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700">
+                        Deadline date
+                      </label>
+                      <input
+                        name="deadline_at"
+                        type="date"
+                        defaultValue={editingVacancy?.deadline_at ?? ""}
+                        className="field-control mt-1"
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-xs font-semibold text-slate-700">Status</label>
+                      <select
+                        name="status"
+                        defaultValue={editingVacancy?.status ?? "published"}
+                        className="field-control mt-1"
+                      >
+                        <option value="published">Published (live)</option>
+                        <option value="draft">Draft (hidden)</option>
+                        <option value="archived">Archived</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div className="sm:col-span-2">
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Full details (30+ characters — summary is generated automatically)
+                    </label>
+                    <textarea
+                      name="description"
+                      rows={4}
+                      defaultValue={editingVacancy?.description ?? ""}
+                      placeholder="Responsibilities, qualifications, and application details..."
+                      required
+                      minLength={30}
+                      className="field-control mt-1"
+                    />
+                  </div>
+
+                  <details className="rounded-lg border border-black/[0.08] bg-slate-50 px-4 py-3 sm:col-span-2">
+                    <summary className="flex cursor-pointer items-center justify-between text-xs font-semibold text-slate-700">
+                      <span>More optional fields (city, salary, custom URL slug, summary override)</span>
+                      <ChevronDown size={14} aria-hidden="true" />
+                    </summary>
+                    <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-700">City</label>
+                        <input
+                          name="city"
+                          defaultValue={editingVacancy?.city ?? ""}
+                          placeholder="Optional"
+                          className="field-control mt-1"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-700">
+                          Salary / stipend
+                        </label>
+                        <input
+                          name="salary_text"
+                          defaultValue={editingVacancy?.salary_text ?? ""}
+                          placeholder="Optional"
+                          className="field-control mt-1"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-semibold text-slate-700">
+                          URL slug (auto-created if left blank)
+                        </label>
+                        <input
+                          name="slug"
+                          defaultValue={editingVacancy?.slug ?? ""}
+                          placeholder="auto-generated-from-title"
+                          className="field-control mt-1"
+                        />
+                      </div>
+                      <div className="flex flex-wrap items-center gap-4 pt-5 text-xs">
+                        <label className="inline-flex items-center gap-1.5">
+                          <input
+                            type="checkbox"
+                            name="is_rolling_deadline"
+                            defaultChecked={editingVacancy?.is_rolling_deadline}
+                          />
+                          <span>Rolling deadline</span>
+                        </label>
+                        <label className="inline-flex items-center gap-1.5">
+                          <input
+                            type="checkbox"
+                            name="is_sponsored"
+                            defaultChecked={editingVacancy?.is_sponsored}
+                          />
+                          <span>Sponsored label</span>
+                        </label>
+                      </div>
+                      <div className="sm:col-span-2">
+                        <label className="block text-xs font-semibold text-slate-700">
+                          Custom short summary (optional)
+                        </label>
+                        <textarea
+                          name="summary"
+                          rows={2}
+                          defaultValue={editingVacancy?.summary ?? ""}
+                          placeholder="Leave blank to auto-fill from full details"
+                          className="field-control mt-1"
+                        />
+                      </div>
+                    </div>
+                  </details>
+
+                  <button
+                    type="submit"
+                    className="rounded-md bg-[var(--accent-forest)] px-5 py-2.5 text-xs font-semibold text-white sm:col-span-2"
+                  >
+                    {editingVacancy ? "Update job listing" : "Save job listing"}
                   </button>
                 </form>
               ) : null}
@@ -728,22 +1081,23 @@ export function AdminDashboardClient({
             </AdminTable>
           ) : null}
 
-          {/* 4. INSTITUTIONS */}
+          {/* 4. INSTITUTIONS (3 SIMPLE FIELDS + COUNTRY DROPDOWN) */}
           {activeModule === "institutions" ? (
             <div className="space-y-4">
               <form
-                className="grid gap-3 rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] p-4 sm:grid-cols-4"
+                className="grid gap-3 rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] p-4 sm:grid-cols-3"
                 onSubmit={async (e) => {
                   e.preventDefault();
                   const fd = new FormData(e.currentTarget);
+                  const name = String(fd.get("name") || "").trim();
                   const ok = await mutateResource(
                     "institutions",
                     "POST",
                     {
-                      name: String(fd.get("name")),
-                      slug: String(fd.get("slug")),
+                      name,
+                      slug: toCleanSlug(name, true),
                       institution_type: String(fd.get("institution_type")),
-                      country: String(fd.get("country")),
+                      country: String(fd.get("country") || "India"),
                       is_verified: true,
                     },
                     "Institution saved."
@@ -751,25 +1105,43 @@ export function AdminDashboardClient({
                   if (ok) e.currentTarget.reset();
                 }}
               >
-                <input name="name" placeholder="Institution Name" required className="field-control" />
-                <input name="slug" placeholder="institution-slug" required className="field-control" />
-                <select name="institution_type" className="field-control">
-                  <option value="museum">Museum</option>
-                  <option value="university">University</option>
-                  <option value="conservation_lab">Conservation Lab</option>
-                  <option value="archive">Archive</option>
-                  <option value="library">Library</option>
-                  <option value="heritage_foundation">Heritage Foundation</option>
-                </select>
-                <div className="flex gap-2">
-                  <input name="country" placeholder="Country" required className="field-control" />
-                  <button type="submit" className="shrink-0 rounded-md bg-[var(--accent-forest)] px-4 text-xs font-semibold text-white">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700">
+                    Institution name
+                  </label>
+                  <input
+                    name="name"
+                    placeholder="Example: Kerala Folklore Museum"
+                    required
+                    className="field-control mt-1"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700">Type</label>
+                  <select name="institution_type" className="field-control mt-1">
+                    <option value="museum">Museum</option>
+                    <option value="university">University</option>
+                    <option value="conservation_lab">Conservation lab</option>
+                    <option value="archive">Archive</option>
+                    <option value="library">Library</option>
+                    <option value="heritage_foundation">Heritage foundation</option>
+                    <option value="research_institute">Research institute</option>
+                  </select>
+                </div>
+                <div className="flex items-end gap-2">
+                  <div className="flex-1">
+                    <CountryDropdownField label="Country" defaultValue="India" />
+                  </div>
+                  <button
+                    type="submit"
+                    className="h-[42px] shrink-0 rounded-md bg-[var(--accent-forest)] px-4 text-xs font-semibold text-white"
+                  >
                     Add
                   </button>
                 </div>
               </form>
 
-              <AdminTable id="institutions-table" caption="Managed institutions" headers={["Name", "Type", "Country", "Verified", "Actions"]}>
+              <AdminTable id="institutions-table" caption="Managed institutions" headers={["Name", "Type", "Country", "Status", "Actions"]}>
                 {institutions
                   .filter((i) => !q || i.name.toLowerCase().includes(q))
                   .map((inst) => (
@@ -777,7 +1149,7 @@ export function AdminDashboardClient({
                       <th scope="row">{inst.name}</th>
                       <td data-label="Type">{inst.institution_type}</td>
                       <td data-label="Country">{inst.country}</td>
-                      <td data-label="Verified">{inst.is_verified ? "Verified" : "Unverified"}</td>
+                      <td data-label="Status">{inst.is_verified ? "Approved" : "Pending"}</td>
                       <td data-label="Actions">
                         <button
                           type="button"
@@ -825,11 +1197,11 @@ export function AdminDashboardClient({
                             }
                             className="rounded border border-[var(--border-strong)] bg-[var(--bg-surface)] px-2 py-1 text-xs"
                           >
-                            <option value="candidate">candidate</option>
-                            <option value="employer">employer</option>
-                            <option value="moderator">moderator</option>
-                            <option value="admin">admin</option>
-                            <option value="super_admin">super_admin</option>
+                            <option value="candidate">Candidate</option>
+                            <option value="employer">Employer</option>
+                            <option value="moderator">Moderator</option>
+                            <option value="admin">Admin</option>
+                            <option value="super_admin">Super Admin</option>
                           </select>
                         ) : (
                           <span className="text-xs text-[var(--text-muted)]">
@@ -912,7 +1284,7 @@ export function AdminDashboardClient({
                       }
                       className="text-xs font-semibold text-[var(--accent-forest)] underline"
                     >
-                      Switch Tier
+                      Switch tier
                     </button>
                   </td>
                 </tr>
@@ -943,34 +1315,56 @@ export function AdminDashboardClient({
                       disclosure_label: "Sponsored Advertisement",
                       is_active: true,
                     },
-                    "Advertisement slot saved."
+                    "Advertisement saved."
                   );
                   if (ok) e.currentTarget.reset();
                 }}
               >
-                <input name="title" placeholder="Ad / Video / Trending Clip Title" required className="field-control" />
-                <input name="sponsor_name" placeholder="Sponsor or Partner Name (optional)" className="field-control" />
-                <select name="placement" className="field-control">
-                  <option value="home_inline">Homepage Inline Photo/Banner Space</option>
-                  <option value="trending_video">Trending Video &amp; Partner Clip Space</option>
-                  <option value="careers_top_banner">Careers Top Banner</option>
-                  <option value="jobs_sidebar">Jobs Sidebar</option>
-                  <option value="jobs_in_feed">Jobs In-Feed</option>
-                  <option value="resources_inline">Resources Inline</option>
-                  <option value="builder_footer">Builder Footer</option>
-                </select>
-                <select name="network" className="field-control">
-                  <option value="direct">Direct Photo / Video Sponsor</option>
-                  <option value="institutional_partner">Institutional Partner Media</option>
-                  <option value="adsense">Google AdSense</option>
-                </select>
-                <input name="image_url" type="url" placeholder="Photo / Poster Image URL (https://...)" className="field-control" />
-                <input name="video_url" type="url" placeholder="Video MP4 / WebM URL (https://...)" className="field-control" />
-                <input name="target_url" type="url" placeholder="Click Destination URL (https://...)" className="field-control" />
-                <div className="flex gap-2">
-                  <input name="adsense_slot_id" placeholder="AdSense Slot ID (if AdSense)" className="field-control" />
-                  <button type="submit" className="shrink-0 rounded-md bg-[var(--accent-forest)] px-4 text-xs font-semibold text-white">
-                    Add
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700">Campaign title</label>
+                  <input name="title" placeholder="Title" required className="field-control mt-1" />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700">Placement</label>
+                  <select name="placement" className="field-control mt-1">
+                    <option value="home_inline">Homepage inline banner</option>
+                    <option value="trending_video">Trending video slot</option>
+                    <option value="careers_top_banner">Careers top banner</option>
+                    <option value="jobs_sidebar">Jobs sidebar</option>
+                    <option value="jobs_in_feed">Jobs in-feed</option>
+                    <option value="resources_inline">Resources inline</option>
+                    <option value="builder_footer">Builder footer</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700">Ad type</label>
+                  <select name="network" className="field-control mt-1">
+                    <option value="direct">Direct photo / video sponsor</option>
+                    <option value="institutional_partner">Institutional partner media</option>
+                    <option value="adsense">Google AdSense</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700">Destination link</label>
+                  <input name="target_url" type="url" placeholder="https://partner.org" className="field-control mt-1" />
+                </div>
+
+                <details className="rounded-lg border border-black/[0.08] bg-slate-50 px-3.5 py-2.5 sm:col-span-2">
+                  <summary className="flex cursor-pointer items-center justify-between text-xs font-semibold text-slate-700">
+                    <span>Optional media &amp; AdSense fields</span>
+                    <ChevronDown size={14} aria-hidden="true" />
+                  </summary>
+                  <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                    <input name="sponsor_name" placeholder="Sponsor name" className="field-control" />
+                    <input name="adsense_slot_id" placeholder="AdSense slot ID" className="field-control" />
+                    <input name="image_url" type="url" placeholder="Image URL (https://...)" className="field-control" />
+                    <input name="video_url" type="url" placeholder="Video MP4 URL (https://...)" className="field-control" />
+                  </div>
+                </details>
+
+                <div className="flex justify-end sm:col-span-2">
+                  <button type="submit" className="rounded-md bg-[var(--accent-forest)] px-4 py-2 text-xs font-semibold text-white">
+                    Save advertisement
                   </button>
                 </div>
               </form>
@@ -993,20 +1387,21 @@ export function AdminDashboardClient({
             </div>
           ) : null}
 
-          {/* 9. AFFILIATE LINKS */}
+          {/* 9. AFFILIATE LINKS (AUTO-SLUG + DROPDOWN CATEGORY) */}
           {activeModule === "affiliates" ? (
             <div className="space-y-4">
               <form
-                className="grid gap-3 rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] p-4 sm:grid-cols-4"
+                className="grid gap-3 rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] p-4 sm:grid-cols-2"
                 onSubmit={async (e) => {
                   e.preventDefault();
                   const fd = new FormData(e.currentTarget);
+                  const title = String(fd.get("title") || "").trim();
                   const ok = await mutateResource(
                     "affiliates",
                     "POST",
                     {
-                      slug: String(fd.get("slug")),
-                      title: String(fd.get("title")),
+                      slug: toCleanSlug(title, true),
+                      title,
                       partner_name: String(fd.get("partner_name")),
                       category: String(fd.get("category")),
                       destination_url: String(fd.get("destination_url")),
@@ -1018,14 +1413,33 @@ export function AdminDashboardClient({
                   if (ok) e.currentTarget.reset();
                 }}
               >
-                <input name="title" placeholder="Resource Title" required className="field-control" />
-                <input name="slug" placeholder="affiliate-slug" required className="field-control" />
-                <input name="partner_name" placeholder="Partner (e.g. Bookshop)" required className="field-control" />
-                <input name="category" placeholder="Category (e.g. Books)" required className="field-control" />
-                <input name="destination_url" type="url" placeholder="https://partner.example/ref" required className="field-control sm:col-span-3" />
-                <button type="submit" className="rounded-md bg-[var(--accent-forest)] px-4 text-xs font-semibold text-white">
-                  Save Link
-                </button>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700">Title</label>
+                  <input name="title" placeholder="Resource title" required className="field-control mt-1" />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700">Partner name</label>
+                  <input name="partner_name" placeholder="Example: Bookshop" required className="field-control mt-1" />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700">Category</label>
+                  <select name="category" className="field-control mt-1">
+                    {AFFILIATE_CATEGORIES.map((cat) => (
+                      <option key={cat} value={cat}>
+                        {cat}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700">Affiliate link URL</label>
+                  <input name="destination_url" type="url" placeholder="https://partner.example/ref" required className="field-control mt-1" />
+                </div>
+                <div className="flex justify-end sm:col-span-2">
+                  <button type="submit" className="rounded-md bg-[var(--accent-forest)] px-4 py-2 text-xs font-semibold text-white">
+                    Save affiliate link
+                  </button>
+                </div>
               </form>
 
               <AdminTable id="affiliates-table" caption="Affiliate links" headers={["Title", "Partner", "Clicks", "Active", "Delete"]}>
@@ -1064,47 +1478,50 @@ export function AdminDashboardClient({
           {/* 11. WEBSITE PAGES & HOMEPAGE COPY EDITOR */}
           {activeModule === "pages" ? (
             <div className="space-y-6">
-              <form
-                key={JSON.stringify(pages.find((p) => p.slug === "home") ?? {})}
-                className="space-y-4 rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] p-5"
-                onSubmit={async (e) => {
-                  e.preventDefault();
-                  const fd = new FormData(e.currentTarget);
-                  await mutateResource(
-                    "pages",
-                    "POST",
-                    {
-                      slug: String(fd.get("slug") || "home"),
-                      title: String(fd.get("title")),
-                      subtitle: String(fd.get("subtitle") || "") || null,
-                      seo_title: String(fd.get("seo_title") || "") || null,
-                      seo_description: String(fd.get("seo_description") || "") || null,
-                      is_published: fd.get("is_published") === "on",
-                    },
-                    "Page text & SEO updated live."
-                  );
-                }}
-              >
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <div>
-                    <h3 className="font-editorial text-lg font-bold">Edit Homepage &amp; Page Copy</h3>
-                    <p className="text-xs text-[var(--text-muted)]">
-                      Update your Homepage headline, intro subtitle, and SEO metadata live without editing code.
-                    </p>
-                  </div>
-                </div>
+              {(() => {
+                const selectedRow = pages.find((p) => String(p.slug) === selectedPageSlug);
+                return (
+                  <form
+                    key={`${selectedPageSlug}-${String(selectedRow?.updated_at ?? "")}`}
+                    className="space-y-4 rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] p-5"
+                    onSubmit={async (e) => {
+                      e.preventDefault();
+                      const fd = new FormData(e.currentTarget);
+                      await mutateResource(
+                        "pages",
+                        "POST",
+                        {
+                          slug: selectedPageSlug,
+                          title: String(fd.get("title")),
+                          subtitle: String(fd.get("subtitle") || "") || null,
+                          seo_title: String(fd.get("seo_title") || "") || null,
+                          seo_description: String(fd.get("seo_description") || "") || null,
+                          is_published: fd.get("is_published") === "on",
+                        },
+                        "Page text updated."
+                      );
+                    }}
+                  >
+                    <div>
+                      <h3 className="font-editorial text-lg font-bold">Edit website page text</h3>
+                      <p className="text-xs text-[var(--text-muted)]">
+                        Choose a page from the dropdown to edit its headline or subtitle.
+                      </p>
+                    </div>
 
-                {(() => {
-                  const homeRow = pages.find((p) => p.slug === "home");
-                  return (
                     <div className="grid gap-3 sm:grid-cols-2">
                       <div>
-                        <label className="block text-xs font-semibold">Page Slug</label>
-                        <select name="slug" defaultValue="home" className="field-control mt-1">
-                          <option value="home">home (Homepage /)</option>
-                          <option value="portfolio">portfolio</option>
-                          <option value="careers">careers</option>
-                          <option value="disclosures">disclosures</option>
+                        <label className="block text-xs font-semibold text-slate-700">Page</label>
+                        <select
+                          name="slug"
+                          value={selectedPageSlug}
+                          onChange={(e) => setSelectedPageSlug(e.target.value)}
+                          className="field-control mt-1"
+                        >
+                          <option value="home">Homepage (/)</option>
+                          <option value="portfolio">Portfolio (/portfolio)</option>
+                          <option value="careers">Careers (/careers)</option>
+                          <option value="disclosures">Disclosures (/disclosures)</option>
                         </select>
                       </div>
                       <div className="flex items-end pb-2">
@@ -1112,65 +1529,74 @@ export function AdminDashboardClient({
                           <input
                             type="checkbox"
                             name="is_published"
-                            defaultChecked={homeRow ? Boolean(homeRow.is_published) : true}
+                            defaultChecked={selectedRow ? Boolean(selectedRow.is_published) : true}
                             className="h-4 w-4"
                           />
-                          <span>Published on Live Website</span>
+                          <span>Published on live site</span>
                         </label>
                       </div>
                       <div className="sm:col-span-2">
-                        <label className="block text-xs font-semibold">Headline / Title</label>
+                        <label className="block text-xs font-semibold text-slate-700">Headline / title</label>
                         <input
                           name="title"
                           required
                           defaultValue={
-                            typeof homeRow?.title === "string" && !homeRow.title.includes("—")
-                              ? homeRow.title
-                              : "I am Akhil T J, a museologist and heritage professional."
+                            typeof selectedRow?.title === "string"
+                              ? selectedRow.title
+                              : "Akhil T J"
                           }
                           className="field-control mt-1"
                         />
                       </div>
                       <div className="sm:col-span-2">
-                        <label className="block text-xs font-semibold">Intro Subtitle / Description</label>
+                        <label className="block text-xs font-semibold text-slate-700">Intro subtitle</label>
                         <textarea
                           name="subtitle"
                           rows={2}
                           defaultValue={
-                            typeof homeRow?.subtitle === "string"
-                              ? homeRow.subtitle
-                              : "Inside this website: my verified portfolio, international heritage job notifications, and free CV and application letter builders."
+                            typeof selectedRow?.subtitle === "string"
+                              ? selectedRow.subtitle
+                              : "Portfolio, heritage job listings, and free CV and cover-letter tools."
                           }
                           className="field-control mt-1"
                         />
                       </div>
-                      <div>
-                        <label className="block text-xs font-semibold">SEO Title (optional)</label>
-                        <input
-                          name="seo_title"
-                          defaultValue={String(homeRow?.seo_title ?? "")}
-                          className="field-control mt-1"
-                        />
-                      </div>
-                      <div>
-                        <label className="block text-xs font-semibold">SEO Description (optional)</label>
-                        <input
-                          name="seo_description"
-                          defaultValue={String(homeRow?.seo_description ?? "")}
-                          className="field-control mt-1"
-                        />
-                      </div>
-                    </div>
-                  );
-                })()}
 
-                <button
-                  type="submit"
-                  className="rounded-md bg-[var(--accent-forest)] px-5 py-2 text-xs font-semibold text-white"
-                >
-                  Save Page Text Live
-                </button>
-              </form>
+                      <details className="rounded-lg border border-black/[0.08] bg-slate-50 px-3.5 py-2.5 sm:col-span-2">
+                        <summary className="flex cursor-pointer items-center justify-between text-xs font-semibold text-slate-700">
+                          <span>Optional SEO title and meta description</span>
+                          <ChevronDown size={14} aria-hidden="true" />
+                        </summary>
+                        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                          <div>
+                            <label className="block text-xs font-semibold text-slate-700">SEO title</label>
+                            <input
+                              name="seo_title"
+                              defaultValue={String(selectedRow?.seo_title ?? "")}
+                              className="field-control mt-1"
+                            />
+                          </div>
+                          <div>
+                            <label className="block text-xs font-semibold text-slate-700">SEO description</label>
+                            <input
+                              name="seo_description"
+                              defaultValue={String(selectedRow?.seo_description ?? "")}
+                              className="field-control mt-1"
+                            />
+                          </div>
+                        </div>
+                      </details>
+                    </div>
+
+                    <button
+                      type="submit"
+                      className="rounded-md bg-[var(--accent-forest)] px-5 py-2 text-xs font-semibold text-white"
+                    >
+                      Save page text
+                    </button>
+                  </form>
+                );
+              })()}
 
               <AdminTable id="pages-table" caption="CMS site pages" headers={["Slug", "Title", "Published", "Quick Action"]}>
                 {pages.map((p) => (
@@ -1199,7 +1625,7 @@ export function AdminDashboardClient({
                         }
                         className="text-xs font-semibold text-[var(--accent-forest)] underline"
                       >
-                        Toggle Publish
+                        Toggle publish
                       </button>
                     </td>
                   </tr>
@@ -1208,7 +1634,7 @@ export function AdminDashboardClient({
             </div>
           ) : null}
 
-          {/* 12. ANALYTICS & REVENUE */}
+          {/* 12. ANALYTICS & REVENUE (CURRENCY DROPDOWN) */}
           {activeModule === "analytics" ? (
             <div className="space-y-6">
               <form
@@ -1223,30 +1649,50 @@ export function AdminDashboardClient({
                       stream: String(fd.get("stream")),
                       description: String(fd.get("description")),
                       amount_cents: Math.round(Number(fd.get("amount") || 0) * 100),
-                      currency: String(fd.get("currency") || "USD"),
-                      status: "recorded",
+                      currency: String(fd.get("currency") || "INR"),
+                      status: String(fd.get("status") || "recorded"),
                     },
                     "Revenue entry recorded."
                   );
                   if (ok) e.currentTarget.reset();
                 }}
               >
-                <select name="stream" className="field-control">
-                  <option value="sponsored_vacancy">Sponsored Vacancy</option>
-                  <option value="employer_promotion">Employer Promotion</option>
-                  <option value="premium_cv_template">Premium CV Template</option>
-                  <option value="paid_cv_review">Paid CV Review</option>
-                  <option value="institutional_partnership">Institutional Partnership</option>
-                  <option value="affiliate">Affiliate</option>
-                  <option value="adsense">AdSense</option>
-                </select>
-                <input name="description" placeholder="Ledger description" required className="field-control" />
-                <input name="amount" type="number" step="0.01" min="0" placeholder="Amount" required className="field-control" />
-                <div className="flex gap-2">
-                  <input name="currency" defaultValue="USD" maxLength={3} className="field-control w-24 uppercase" />
-                  <button type="submit" className="shrink-0 rounded-md bg-[var(--accent-forest)] px-4 text-xs font-semibold text-white">
-                    Record
-                  </button>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700">Revenue stream</label>
+                  <select name="stream" className="field-control mt-1">
+                    <option value="sponsored_vacancy">Sponsored vacancy</option>
+                    <option value="employer_promotion">Employer promotion</option>
+                    <option value="premium_cv_template">Premium CV template</option>
+                    <option value="paid_cv_review">Paid CV review</option>
+                    <option value="institutional_partnership">Institutional partnership</option>
+                    <option value="affiliate">Affiliate</option>
+                    <option value="adsense">AdSense</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700">Note</label>
+                  <input name="description" placeholder="Short description" required className="field-control mt-1" />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700">Amount</label>
+                  <input name="amount" type="number" step="0.01" min="0" placeholder="0.00" required className="field-control mt-1" />
+                </div>
+                <div className="grid grid-cols-2 gap-2">
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700">Currency</label>
+                    <select name="currency" defaultValue="INR" className="field-control mt-1">
+                      {CURRENCY_OPTIONS.map((cur) => (
+                        <option key={cur} value={cur}>
+                          {cur}
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+                  <div className="flex items-end">
+                    <button type="submit" className="h-[42px] w-full rounded-md bg-[var(--accent-forest)] px-3 text-xs font-semibold text-white">
+                      Add
+                    </button>
+                  </div>
                 </div>
               </form>
 
@@ -1324,16 +1770,18 @@ export function AdminDashboardClient({
                 >
                   <div>
                     <h3 className="font-editorial text-lg font-bold">
-                      Design Theme, Effects, Monetisation &amp; Security Policy
+                      Design theme, weather defaults and site controls
                     </h3>
                     <p className="mt-1 text-xs text-[var(--text-muted)]">
-                      Loaded setting keys: {settingsRows.length}. Set the default colourful backdrop and weather animation visitors see first.
+                      Use the dropdowns to choose defaults for visitors.
                     </p>
                   </div>
 
                   <div className="grid gap-4 rounded-lg border border-[var(--border-stone)] bg-[var(--bg-stone)] p-4 sm:grid-cols-2">
                     <div>
-                      <label className="block text-xs font-semibold">Default Colourful Background</label>
+                      <label className="block text-xs font-semibold text-slate-700">
+                        Default colourful background
+                      </label>
                       <select
                         name="defaultPalette"
                         defaultValue={String(atmoRow?.defaultPalette ?? "monsoon")}
@@ -1346,7 +1794,9 @@ export function AdminDashboardClient({
                       </select>
                     </div>
                     <div>
-                      <label className="block text-xs font-semibold">Default Weather Animation</label>
+                      <label className="block text-xs font-semibold text-slate-700">
+                        Default weather animation
+                      </label>
                       <select
                         name="defaultEffect"
                         defaultValue={String(atmoRow?.defaultEffect ?? "rain")}
@@ -1364,30 +1814,37 @@ export function AdminDashboardClient({
                     </div>
                   </div>
 
-                  <div className="grid gap-3 text-sm sm:grid-cols-2">
-                    <label className="flex items-center gap-2">
-                      <input type="checkbox" name="adsenseEnabled" defaultChecked={Boolean(monRow?.adsenseEnabled)} className="h-4 w-4" />
-                      <span>Enable AdSense Slots</span>
-                    </label>
-                    <label className="flex items-center gap-2">
-                      <input type="checkbox" name="affiliatesEnabled" defaultChecked={Boolean(monRow?.affiliatesEnabled)} className="h-4 w-4" />
-                      <span>Enable Affiliate Disclosures</span>
-                    </label>
-                    <label className="flex items-center gap-2">
-                      <input type="checkbox" name="sponsoredListingsEnabled" defaultChecked={monRow?.sponsoredListingsEnabled === undefined ? true : Boolean(monRow?.sponsoredListingsEnabled)} className="h-4 w-4" />
-                      <span>Enable Sponsored Vacancies</span>
-                    </label>
-                    <label className="flex items-center gap-2">
-                      <input type="checkbox" name="paidCvReviewEnabled" defaultChecked={Boolean(monRow?.paidCvReviewEnabled)} className="h-4 w-4" />
-                      <span>Enable Paid CV Review Service</span>
-                    </label>
-                    <label className="flex items-center gap-2 sm:col-span-2">
-                      <input type="checkbox" name="requireMfaForSuperAdmin" defaultChecked={Boolean(secRow?.requireMfaForSuperAdmin)} className="h-4 w-4" />
-                      <span>Enforce TOTP 2FA policy note for Super Admins</span>
-                    </label>
-                  </div>
+                  <details className="rounded-lg border border-black/[0.08] bg-slate-50 px-4 py-3">
+                    <summary className="flex cursor-pointer items-center justify-between text-xs font-semibold text-slate-700">
+                      <span>Monetisation &amp; security switches</span>
+                      <ChevronDown size={14} aria-hidden="true" />
+                    </summary>
+                    <div className="mt-3 grid gap-3 text-sm sm:grid-cols-2">
+                      <label className="flex items-center gap-2">
+                        <input type="checkbox" name="adsenseEnabled" defaultChecked={Boolean(monRow?.adsenseEnabled)} className="h-4 w-4" />
+                        <span>Enable AdSense slots</span>
+                      </label>
+                      <label className="flex items-center gap-2">
+                        <input type="checkbox" name="affiliatesEnabled" defaultChecked={Boolean(monRow?.affiliatesEnabled)} className="h-4 w-4" />
+                        <span>Enable affiliate disclosures</span>
+                      </label>
+                      <label className="flex items-center gap-2">
+                        <input type="checkbox" name="sponsoredListingsEnabled" defaultChecked={monRow?.sponsoredListingsEnabled === undefined ? true : Boolean(monRow?.sponsoredListingsEnabled)} className="h-4 w-4" />
+                        <span>Enable sponsored vacancies</span>
+                      </label>
+                      <label className="flex items-center gap-2">
+                        <input type="checkbox" name="paidCvReviewEnabled" defaultChecked={Boolean(monRow?.paidCvReviewEnabled)} className="h-4 w-4" />
+                        <span>Enable paid CV review service</span>
+                      </label>
+                      <label className="flex items-center gap-2 sm:col-span-2">
+                        <input type="checkbox" name="requireMfaForSuperAdmin" defaultChecked={Boolean(secRow?.requireMfaForSuperAdmin)} className="h-4 w-4" />
+                        <span>Enforce TOTP 2FA policy note for Super Admins</span>
+                      </label>
+                    </div>
+                  </details>
+
                   <button type="submit" className="rounded-md bg-[var(--accent-forest)] px-5 py-2 text-xs font-semibold text-white">
-                    Save Website Settings
+                    Save website settings
                   </button>
                 </form>
               </div>
