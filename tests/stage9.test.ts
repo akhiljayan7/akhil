@@ -82,8 +82,12 @@ describe("Stage 9 Platform QA, SEO & Security Regression Audit", () => {
     expect(configSrc).toContain("noindex, nofollow, noarchive");
   });
 
-  it("provides 6 synced Kerala heritage music tracks and excludes Heritage Advisor phrasing", () => {
+  it("provides 6 synced Wikimedia Commons Kerala/Indian heritage music tracks and excludes Heritage Advisor", () => {
     expect(KERALA_HERITAGE_TRACKS).toHaveLength(6);
+    for (const track of KERALA_HERITAGE_TRACKS) {
+      expect(track.audioUrl).toMatch(/^https:\/\/upload\.wikimedia\.org\/wikipedia\/commons\//);
+      expect(track.license.length).toBeGreaterThan(2);
+    }
     expect(getNextHeritageTrackIndex(0)).toBe(1);
     expect(getNextHeritageTrackIndex(5)).toBe(0);
 

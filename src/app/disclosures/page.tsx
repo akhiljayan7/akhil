@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { KERALA_HERITAGE_TRACKS } from "@/lib/audio/kerala-heritage-tracks";
 import { ROUTES } from "@/lib/routes";
 
 export const metadata: Metadata = {
@@ -68,26 +69,26 @@ export default function DisclosuresPage() {
           </p>
         </section>
 
-        <section className="rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] p-6">
-          <h2 className="font-editorial text-xl font-bold">
-            4. Google AdSense &amp; Ad-Free Portfolio Commitment
+        <section className="rounded-[12px] border border-black/[0.08] bg-[#fafafa] p-6">
+          <h2 className="text-xl font-semibold tracking-[-0.02em]">
+            4. Google AdSense, Photo/Video Slots &amp; Ad-Free Portfolio
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-            Display advertisements (managed via Google AdSense or direct cultural sponsors) are
-            confined to designated Careers pages and clearly labelled as{" "}
-            <strong>Advertisement</strong>. Akhil TJ&apos;s personal{" "}
+          <p className="mt-2 text-sm leading-relaxed text-[#555]">
+            Display advertisements, partner photos, and trending news video placements (managed via
+            Google AdSense or direct cultural sponsors) sit clearly labelled within the homepage
+            and designated Careers pages. Akhil TJ&apos;s formal{" "}
             <Link href={ROUTES.portfolio} className="underline">
-              Portfolio
+              Portfolio Monograph (/portfolio)
             </Link>{" "}
-            remains completely free of display advertisements.
+            remains free of display advertisements.
           </p>
         </section>
 
-        <section className="rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] p-6">
-          <h2 className="font-editorial text-xl font-bold">
+        <section className="rounded-[12px] border border-black/[0.08] bg-[#fafafa] p-6">
+          <h2 className="text-xl font-semibold tracking-[-0.02em]">
             5. Premium CV Templates &amp; Paid Review Services
           </h2>
-          <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+          <p className="mt-2 text-sm leading-relaxed text-[#555]">
             Core Academic, Museum, Conservation, and European CV and Letter tools are freely
             accessible. Optional premium template packs and individual CV/Statement reviews are
             offered transparently as paid professional services via{" "}
@@ -96,6 +97,31 @@ export default function DisclosuresPage() {
             </Link>
             .
           </p>
+        </section>
+
+        <section className="rounded-[12px] border border-black/[0.08] bg-[#fafafa] p-6">
+          <h2 className="text-xl font-semibold tracking-[-0.02em]">
+            6. Kerala &amp; Indian Traditional Audio Licensing
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-[#555]">
+            The site&apos;s background music disk cycles through open-licensed &amp; public-domain
+            recordings from Wikimedia Commons:
+          </p>
+          <ul className="mt-3 space-y-2 text-xs text-[#444]">
+            {KERALA_HERITAGE_TRACKS.map((track) => (
+              <li key={track.id} className="border-b border-black/[0.06] pb-1.5">
+                <a
+                  href={track.pageUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-semibold text-black underline"
+                >
+                  {track.title}
+                </a>{" "}
+                — {track.attribution} ({track.license})
+              </li>
+            ))}
+          </ul>
         </section>
       </div>
     </main>
