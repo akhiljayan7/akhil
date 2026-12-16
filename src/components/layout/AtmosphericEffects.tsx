@@ -12,14 +12,11 @@ import {
 } from "react";
 import { usePathname } from "next/navigation";
 import {
-  ChevronsLeft,
-  ChevronsRight,
   CloudRain,
   Flower2,
   Palette,
   Pause,
   Play,
-  SlidersHorizontal,
   Snowflake,
   Sparkles,
   X,
@@ -723,104 +720,59 @@ function AtmosphereFloatingDock({
 
 export function AtmosphereQuickStrip() {
   const { effect, palette, setEffect, setPalette } = useAtmosphere();
-  const [expanded, setExpanded] = useState(false);
-
-  const currentOption =
-    WEATHER_OPTIONS.find((item) => item.id === effect) ?? {
-      id: "rain" as const,
-      label: "Monsoon Rain",
-      shortLabel: "Rain",
-    };
-  const currentPalette =
-    PALETTE_OPTIONS.find((item) => item.id === palette) ?? {
-      id: "monsoon" as const,
-      label: "Monsoon Emerald",
-      swatch: "linear-gradient(135deg, #0d9488, #f59e0b)",
-      suggestedEffect: "rain" as const,
-    };
 
   return (
     <div
-      aria-label="Slide to enlarge or shorten scene mood and weather switcher"
-      className="colourful-card inline-flex max-w-full flex-wrap items-center justify-center gap-1.5 rounded-[14px] p-1.5 transition-all duration-300"
+      aria-label="Interactive scene mood and weather switcher"
+      className="colourful-card inline-flex flex-wrap items-center gap-1.5 rounded-[12px] p-1.5"
     >
-      <button
-        type="button"
-        onClick={() => setExpanded((prev) => !prev)}
-        aria-expanded={expanded}
-        className="inline-flex items-center gap-1.5 rounded-[9px] bg-black/[0.04] px-3 py-1.5 text-xs font-semibold text-black transition hover:bg-black/[0.08]"
-      >
-        <SlidersHorizontal size={13} aria-hidden="true" />
-        <WeatherIcon mode={effect} size={13} />
-        <span>{currentOption.shortLabel}</span>
-        <span
-          aria-hidden="true"
-          className="h-3.5 w-3.5 rounded-full border border-black/20"
-          style={{ backgroundImage: currentPalette.swatch }}
-        />
-        {expanded ? (
-          <ChevronsLeft size={14} className="text-black/60" aria-hidden="true" />
-        ) : (
-          <ChevronsRight size={14} className="text-black/60" aria-hidden="true" />
-        )}
-      </button>
+      {WEATHER_OPTIONS.map((item) => {
+        const active = effect === item.id;
+        return (
+          <button
+            key={item.id}
+            type="button"
+            aria-pressed={active}
+            onClick={() => setEffect(item.id)}
+            className={`inline-flex items-center gap-1.5 rounded-[8px] px-2.5 py-1.5 text-xs font-semibold transition ${
+              active
+                ? "heritage-accent-pill"
+                : "text-black/75 hover:bg-black/[0.05] hover:text-black"
+            }`}
+          >
+            <WeatherIcon mode={item.id} size={13} />
+            <span>{item.shortLabel}</span>
+          </button>
+        );
+      })}
 
-      <div
-        className={`flex flex-wrap items-center justify-center gap-1.5 overflow-hidden transition-all duration-300 ease-out ${
-          expanded ? "max-w-[720px] opacity-100" : "max-w-0 opacity-0"
-        }`}
-        aria-hidden={!expanded}
-      >
-        {WEATHER_OPTIONS.map((item) => {
-          const active = effect === item.id;
+      <span aria-hidden="true" className="mx-1 h-4 w-px bg-black/10" />
+
+      <div className="flex items-center gap-1.5 pr-1">
+        {PALETTE_OPTIONS.map((item) => {
+          const active = palette === item.id;
           return (
             <button
               key={item.id}
               type="button"
-              tabIndex={expanded ? 0 : -1}
+              aria-label={`Switch theme color to ${item.label}`}
               aria-pressed={active}
-              onClick={() => setEffect(item.id)}
-              className={`inline-flex items-center gap-1.5 rounded-[8px] px-2.5 py-1.5 text-xs font-semibold transition ${
+              title={item.label}
+              onClick={() => {
+                setPalette(item.id);
+                if (effect !== "off") {
+                  setEffect(item.suggestedEffect);
+                }
+              }}
+              className={`h-5 w-5 rounded-full border transition ${
                 active
-                  ? "heritage-accent-pill"
-                  : "text-black/75 hover:bg-black/[0.05] hover:text-black"
+                  ? "scale-110 border-black ring-2 ring-black/25"
+                  : "border-black/20 hover:scale-105"
               }`}
-            >
-              <WeatherIcon mode={item.id} size={13} />
-              <span>{item.shortLabel}</span>
-            </button>
+              style={{ backgroundImage: item.swatch }}
+            />
           );
         })}
-
-        <span aria-hidden="true" className="mx-1 h-4 w-px bg-black/10" />
-
-        <div className="flex items-center gap-1.5 pr-1">
-          {PALETTE_OPTIONS.map((item) => {
-            const active = palette === item.id;
-            return (
-              <button
-                key={item.id}
-                type="button"
-                tabIndex={expanded ? 0 : -1}
-                aria-label={`Switch theme color to ${item.label}`}
-                aria-pressed={active}
-                title={item.label}
-                onClick={() => {
-                  setPalette(item.id);
-                  if (effect !== "off") {
-                    setEffect(item.suggestedEffect);
-                  }
-                }}
-                className={`h-5 w-5 rounded-full border transition ${
-                  active
-                    ? "scale-110 border-black ring-2 ring-black/25"
-                    : "border-black/20 hover:scale-105"
-                }`}
-                style={{ backgroundImage: item.swatch }}
-              />
-            );
-          })}
-        </div>
       </div>
     </div>
   );

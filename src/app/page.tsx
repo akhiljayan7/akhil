@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { Bell, FileText, PenLine, Search, ShieldCheck } from "lucide-react";
-import { HeritageQuizCard } from "@/components/heritage/HeritageQuizCard";
 import { AtmosphereQuickStrip } from "@/components/layout/AtmosphericEffects";
 import { AdSlotBanner } from "@/components/monetisation/AdSlotBanner";
 import { HERITAGE_CAREER_CATEGORIES } from "@/data/career-categories";
@@ -85,178 +84,155 @@ export default async function HomePage() {
 
   return (
     <main className="relative">
-      {/* 1. Centered Editorial Hero, First Search Bar, Slide Atmosphere Strip & Dual Showcase */}
+      {/* 1. Colorful Hero: Brief Intro, Atmosphere Controls & Compact Name Tag */}
       <section className="mx-auto max-w-[1440px] px-5 pt-8 pb-10 sm:pt-12 sm:pb-14">
-        <div className="mx-auto max-w-4xl text-center">
-          <h1 className="studio-statement scene-hero-text">
-            {heroHeadline}{" "}
-            <span className="scene-hero-sub">{heroSubtitle}</span>
-          </h1>
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
+          <div className="lg:col-span-8">
+            <h1 className="studio-statement scene-hero-text">
+              {heroHeadline}{" "}
+              <span className="scene-hero-sub">{heroSubtitle}</span>
+            </h1>
 
-          {/* Slide-to-Enlarge / Shorten Atmosphere Effects & Backdrop Bar */}
-          <div className="mt-6 flex justify-center">
-            <AtmosphereQuickStrip />
+            <div className="mt-6 flex flex-wrap items-center gap-3">
+              <AtmosphereQuickStrip />
+            </div>
+
+            {/* First Search Option Above the Fold */}
+            <search className="mt-6 max-w-3xl">
+              <form
+                action={ROUTES.jobs}
+                method="GET"
+                className="colourful-card grid gap-2.5 rounded-[16px] p-2.5 sm:grid-cols-12 sm:items-center"
+              >
+                <div className="sm:col-span-6">
+                  <label htmlFor="home-first-search" className="visually-hidden">
+                    Search heritage jobs, fellowships, or countries
+                  </label>
+                  <div className="relative">
+                    <Search
+                      size={16}
+                      className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-[#64748b]"
+                      aria-hidden="true"
+                    />
+                    <input
+                      id="home-first-search"
+                      name="q"
+                      type="search"
+                      placeholder="Search museum jobs, conservation, India, Europe..."
+                      enterKeyHint="search"
+                      className="field-control field-control--search !rounded-[10px] !border-black/10 !bg-white/85"
+                    />
+                  </div>
+                </div>
+
+                <div className="sm:col-span-4">
+                  <label htmlFor="home-first-category" className="visually-hidden">
+                    Select heritage sector
+                  </label>
+                  <select
+                    id="home-first-category"
+                    name="category"
+                    className="field-control !rounded-[10px] !border-black/10 !bg-white/85"
+                  >
+                    <option value="all">All 8 Heritage Sectors</option>
+                    {HERITAGE_CAREER_CATEGORIES.map((cat) => (
+                      <option key={cat.slug} value={cat.slug}>
+                        {cat.name}
+                      </option>
+                    ))}
+                  </select>
+                </div>
+
+                <div className="sm:col-span-2">
+                  <button
+                    type="submit"
+                    className="heritage-accent-pill inline-flex min-h-[42px] w-full items-center justify-center rounded-[10px] px-4 py-2 text-xs font-semibold transition hover:opacity-90"
+                  >
+                    Search
+                  </button>
+                </div>
+              </form>
+              <div className="mt-2.5 flex flex-wrap items-center gap-2 text-[11px] font-medium text-[#475569]">
+                <span>Quick search:</span>
+                <Link
+                  href={`${ROUTES.jobs}?country=India`}
+                  className="rounded-full border border-black/10 bg-white/70 px-2.5 py-0.5 text-black no-underline hover:bg-white"
+                >
+                  India
+                </Link>
+                <Link
+                  href={`${ROUTES.jobs}?category=conservation`}
+                  className="rounded-full border border-black/10 bg-white/70 px-2.5 py-0.5 text-black no-underline hover:bg-white"
+                >
+                  Conservation
+                </Link>
+                <Link
+                  href={`${ROUTES.jobs}?type=fellowship`}
+                  className="rounded-full border border-black/10 bg-white/70 px-2.5 py-0.5 text-black no-underline hover:bg-white"
+                >
+                  Fellowships
+                </Link>
+                <Link
+                  href={`${ROUTES.jobs}?type=fsj`}
+                  className="rounded-full border border-black/10 bg-white/70 px-2.5 py-0.5 text-black no-underline hover:bg-white"
+                >
+                  FSJ / BFD Europe
+                </Link>
+              </div>
+            </search>
           </div>
 
-          {/* Centered First Search Option Above the Fold */}
-          <search className="mx-auto mt-6 max-w-3xl text-left">
-            <form
-              action={ROUTES.jobs}
-              method="GET"
-              className="colourful-card grid gap-2.5 rounded-[16px] p-2.5 sm:grid-cols-12 sm:items-center"
-            >
-              <div className="sm:col-span-6">
-                <label htmlFor="home-first-search" className="visually-hidden">
-                  Search heritage jobs, fellowships, or countries
-                </label>
-                <div className="relative">
-                  <Search
-                    size={16}
-                    className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-[#64748b]"
-                    aria-hidden="true"
-                  />
-                  <input
-                    id="home-first-search"
-                    name="q"
-                    type="search"
-                    placeholder="Search museum jobs, conservation, India, Europe..."
-                    enterKeyHint="search"
-                    className="field-control field-control--search !rounded-[10px] !border-black/10 !bg-white/85"
-                  />
-                </div>
-              </div>
-
-              <div className="sm:col-span-4">
-                <label htmlFor="home-first-category" className="visually-hidden">
-                  Select heritage sector
-                </label>
-                <select
-                  id="home-first-category"
-                  name="category"
-                  className="field-control !rounded-[10px] !border-black/10 !bg-white/85"
-                >
-                  <option value="all">All 8 Heritage Sectors</option>
-                  {HERITAGE_CAREER_CATEGORIES.map((cat) => (
-                    <option key={cat.slug} value={cat.slug}>
-                      {cat.name}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="sm:col-span-2">
-                <button
-                  type="submit"
-                  className="heritage-accent-pill inline-flex min-h-[42px] w-full items-center justify-center rounded-[10px] px-4 py-2 text-xs font-semibold transition hover:opacity-90"
-                >
-                  Search
-                </button>
-              </div>
-            </form>
-            <div className="mt-2.5 flex flex-wrap items-center justify-center gap-2 text-[11px] font-medium text-[#475569]">
-              <span>Quick search:</span>
-              <Link
-                href={`${ROUTES.jobs}?country=India`}
-                className="rounded-full border border-black/10 bg-white/75 px-2.5 py-0.5 text-black no-underline hover:bg-white"
-              >
-                India
-              </Link>
-              <Link
-                href={`${ROUTES.jobs}?category=conservation`}
-                className="rounded-full border border-black/10 bg-white/75 px-2.5 py-0.5 text-black no-underline hover:bg-white"
-              >
-                Conservation
-              </Link>
-              <Link
-                href={`${ROUTES.jobs}?type=fellowship`}
-                className="rounded-full border border-black/10 bg-white/75 px-2.5 py-0.5 text-black no-underline hover:bg-white"
-              >
-                Fellowships
-              </Link>
-              <Link
-                href={`${ROUTES.jobs}?type=fsj`}
-                className="rounded-full border border-black/10 bg-white/75 px-2.5 py-0.5 text-black no-underline hover:bg-white"
-              >
-                FSJ / BFD Europe
-              </Link>
-            </div>
-          </search>
-        </div>
-
-        {/* Balanced Dual Showcase: Enlarged Profile Card + Interactive Heritage Mini-Game */}
-        <div className="mt-10 grid items-stretch gap-6 lg:grid-cols-12">
-          <div className="lg:col-span-6">
-            <div className="colourful-card flex h-full flex-col justify-between rounded-[18px] p-6 sm:p-7">
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-black/[0.08] pb-3">
-                  <span className="text-xs font-bold tracking-wide text-[#475569] uppercase">
-                    Museologist Dossier
-                  </span>
-                  <span className="rounded-full bg-emerald-100 px-3 py-0.5 text-[11px] font-bold text-emerald-900">
+          {/* Compact Profile Card (ATJ logo removed from card header as requested) */}
+          <div className="flex lg:col-span-4 lg:justify-end">
+            <div className="colourful-card w-full max-w-[340px] overflow-hidden rounded-[16px]">
+              <div className="p-4">
+                <div className="flex items-center justify-end border-b border-black/[0.08] pb-2.5 text-[11px] font-semibold text-[#475569]">
+                  <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-bold text-emerald-900">
                     ICOM Member
                   </span>
                 </div>
 
-                <div className="mt-5 flex flex-col items-center gap-4 text-center sm:flex-row sm:items-center sm:text-left">
+                <div className="mt-3 flex items-center gap-3.5">
                   <img
                     src={VERIFIED_PORTFOLIO.portraitImage}
                     alt={VERIFIED_PORTFOLIO.fullName}
-                    width={88}
-                    height={88}
+                    width={64}
+                    height={64}
                     fetchPriority="high"
-                    className="h-[88px] w-[88px] shrink-0 rounded-[14px] border border-emerald-600/25 object-cover shadow-xs"
+                    className="h-16 w-16 shrink-0 rounded-[10px] border border-emerald-600/25 object-cover shadow-xs"
                   />
                   <div className="min-w-0">
-                    <p className="text-lg font-bold tracking-[-0.02em] text-black sm:text-xl">
+                    <p className="truncate text-sm font-bold tracking-[-0.02em] text-black">
                       {VERIFIED_PORTFOLIO.fullName}
                     </p>
-                    <p className="mt-0.5 text-sm font-semibold text-[var(--accent-forest)]">
+                    <p className="mt-0.5 text-xs font-semibold text-[var(--accent-forest)]">
                       Museologist &amp; Heritage Professional
                     </p>
-                    <p className="mt-1 text-xs font-medium text-[#475569]">
+                    <p className="mt-0.5 text-[11px] text-[#475569]">
                       {VERIFIED_PORTFOLIO.location}
                     </p>
                   </div>
                 </div>
 
-                <div className="mt-4 flex flex-wrap justify-center gap-2 sm:justify-start">
-                  <span className="rounded-full border border-emerald-500/25 bg-emerald-50/90 px-3 py-1 text-[11px] font-semibold text-emerald-950">
-                    MA Museology (6th Position)
-                  </span>
-                  <span className="rounded-full border border-amber-500/25 bg-amber-50/90 px-3 py-1 text-[11px] font-semibold text-amber-950">
-                    Vazhachal Museum DPR
-                  </span>
-                  <span className="rounded-full border border-sky-500/25 bg-sky-50/90 px-3 py-1 text-[11px] font-semibold text-sky-950">
-                    ASSF · Deccan College · PAMA
-                  </span>
+                <div className="mt-3 flex items-center gap-4 border-t border-black/[0.08] pt-2.5 text-xs font-semibold">
+                  <Link href={ROUTES.portfolio} className="text-black no-underline hover:underline">
+                    Portfolio →
+                  </Link>
+                  <Link
+                    href={ROUTES.jobs}
+                    className="text-[var(--accent-forest)] no-underline hover:underline"
+                  >
+                    Jobs →
+                  </Link>
+                  <Link
+                    href={`${ROUTES.portfolio}#contact`}
+                    className="text-[#475569] no-underline hover:text-black"
+                  >
+                    Contact →
+                  </Link>
                 </div>
               </div>
-
-              <div className="mt-6 grid grid-cols-3 gap-2 border-t border-black/[0.08] pt-4 text-center text-xs font-semibold">
-                <Link
-                  href={ROUTES.portfolio}
-                  className="rounded-[10px] border border-black/10 bg-white/85 px-3 py-2 text-black no-underline transition hover:border-black/30"
-                >
-                  Portfolio →
-                </Link>
-                <Link
-                  href={ROUTES.jobs}
-                  className="heritage-accent-pill rounded-[10px] px-3 py-2 no-underline transition hover:opacity-90"
-                >
-                  Jobs →
-                </Link>
-                <Link
-                  href={`${ROUTES.portfolio}#contact`}
-                  className="rounded-[10px] border border-black/10 bg-white/85 px-3 py-2 text-[#334155] no-underline transition hover:border-black/30 hover:text-black"
-                >
-                  Contact →
-                </Link>
-              </div>
             </div>
-          </div>
-
-          <div className="lg:col-span-6">
-            <HeritageQuizCard />
           </div>
         </div>
 
@@ -433,7 +409,7 @@ export default async function HomePage() {
         </div>
 
         {/* Ad Panel 2 & 3: Dual Partner Photo Ad + Trending News / Video Player Within Text */}
-        <div className="grid gap-6 lg:grid-cols-2">
+        <div className="grid gap-3 lg:grid-cols-2">
           <AdSlotBanner
             placement="home_inline"
             showPreviewPlaceholder
@@ -505,9 +481,9 @@ export default async function HomePage() {
 
       {/* 3. Small, Compact Colourful Focus Areas Strip */}
       <section className="mx-auto max-w-[1440px] px-5 pt-4 pb-8">
-        <div className="colourful-card flex flex-col items-center gap-3 rounded-[16px] px-5 py-4 text-center sm:flex-row sm:justify-between sm:text-left">
+        <div className="colourful-card flex flex-col gap-3 rounded-[16px] px-5 py-4 sm:flex-row sm:items-center sm:justify-between">
           <h2 className="text-xs font-bold tracking-wide text-[#475569] uppercase">Focus areas</h2>
-          <ul className="flex flex-wrap justify-center gap-2 text-xs font-semibold sm:justify-end">
+          <ul className="flex flex-wrap gap-2 text-xs font-semibold">
             {SMALL_FOCUS_AREAS.map((area) => (
               <li key={area.label}>
                 <Link
