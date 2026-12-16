@@ -169,7 +169,7 @@ export const VERIFIED_PORTFOLIO: VerifiedPortfolioProfile = {
     verifiedRoleSummary:
       "Project Intern – Art Conservation at Acharya Shanti Sagar Foundation, Bengaluru (Jul 2026 – Present), alongside verified conservation competency across paintings, paper and manuscripts.",
     confirmationNote:
-      "[Confirmation Required] Add specific ASSF manuscript conservation collection details, script/material types, and approved case-study text or images before publishing dedicated manuscript case studies.",
+      "Optional Showcase Slot: Specific ASSF manuscript collection details, script/material types, and conservation case-study plates can be added here whenever approved for public release.",
     verificationStatus: "placeholder_needs_confirmation",
   },
   projects: [
