@@ -62,7 +62,7 @@ export default async function VacancyDetailPage({ params }: VacancyDetailProps) 
         </ol>
       </nav>
 
-      <article className="rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] p-6 sm:p-8">
+      <article className="colourful-card rounded-[16px] p-6 sm:p-8">
         <div className="flex flex-wrap items-center gap-2">
           <span className="rounded bg-[var(--bg-stone)] px-3 py-1 text-xs font-semibold text-[var(--accent-forest)]">
             {opportunityMeta?.label ?? vacancy.opportunity_type}

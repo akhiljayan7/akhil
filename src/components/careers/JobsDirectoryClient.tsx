@@ -487,7 +487,7 @@ export function JobsDirectoryClient({
       {result.vacancies.length > 0 ? (
         <>
           {viewMode === "notice" ? (
-            <div className="border-t border-[var(--border-stone)]">
+            <div className="space-y-3">
               {result.vacancies.map((vacancy) => {
                 const pubMs = vacancy.published_at ? Date.parse(vacancy.published_at) : NaN;
                 const isNew =
@@ -513,13 +513,13 @@ export function JobsDirectoryClient({
           {result.totalPages > 1 ? (
             <nav
               aria-label="Pagination"
-              className="flex items-center justify-between border-t border-[var(--border-stone)] pt-5"
+              className="flex items-center justify-between pt-2"
             >
               <button
                 type="button"
                 disabled={result.page <= 1 || loading}
                 onClick={() => void executeSearch({ page: result.page - 1 })}
-                className="inline-flex items-center gap-1.5 border border-[var(--border-stone)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-medium text-[var(--text-ink)] disabled:opacity-40"
+                className="colourful-card inline-flex items-center gap-1.5 rounded-[10px] px-4 py-2 text-xs font-medium text-[var(--text-ink)] disabled:opacity-40"
               >
                 <ChevronLeft size={14} aria-hidden="true" />
                 <span>Previous</span>
@@ -531,7 +531,7 @@ export function JobsDirectoryClient({
                 type="button"
                 disabled={result.page >= result.totalPages || loading}
                 onClick={() => void executeSearch({ page: result.page + 1 })}
-                className="inline-flex items-center gap-1.5 border border-[var(--border-stone)] bg-[var(--bg-surface)] px-4 py-2 text-xs font-medium text-[var(--text-ink)] disabled:opacity-40"
+                className="colourful-card inline-flex items-center gap-1.5 rounded-[10px] px-4 py-2 text-xs font-medium text-[var(--text-ink)] disabled:opacity-40"
               >
                 <span>Next</span>
                 <ChevronRight size={14} aria-hidden="true" />

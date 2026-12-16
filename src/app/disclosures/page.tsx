@@ -25,7 +25,7 @@ export default function DisclosuresPage() {
       </header>
 
       <div className="mt-8 space-y-6">
-        <section className="rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] p-6">
+        <section className="colourful-card rounded-[16px] p-6">
           <h2 className="font-editorial text-xl font-bold">
             1. Verified Listings &amp; Zero Unauthorised Scraping
           </h2>
@@ -43,7 +43,7 @@ export default function DisclosuresPage() {
           </p>
         </section>
 
-        <section className="rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] p-6">
+        <section className="colourful-card rounded-[16px] p-6">
           <h2 className="font-editorial text-xl font-bold">
             2. Sponsored Vacancy Listings &amp; Institutional Partnerships
           </h2>
@@ -55,7 +55,7 @@ export default function DisclosuresPage() {
           </p>
         </section>
 
-        <section className="rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] p-6">
+        <section className="colourful-card rounded-[16px] p-6">
           <h2 className="font-editorial text-xl font-bold">3. Affiliate Marketing Disclosure</h2>
           <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
             Selected links to museology books, archival conservation supplies, and study toolkits
@@ -69,7 +69,7 @@ export default function DisclosuresPage() {
           </p>
         </section>
 
-        <section className="rounded-[12px] border border-black/[0.08] bg-[#fafafa] p-6">
+        <section className="colourful-card rounded-[16px] p-6">
           <h2 className="text-xl font-semibold tracking-[-0.02em]">
             4. Google AdSense, Photo/Video Slots &amp; Ad-Free Portfolio
           </h2>
@@ -84,7 +84,7 @@ export default function DisclosuresPage() {
           </p>
         </section>
 
-        <section className="rounded-[12px] border border-black/[0.08] bg-[#fafafa] p-6">
+        <section className="colourful-card rounded-[16px] p-6">
           <h2 className="text-xl font-semibold tracking-[-0.02em]">
             5. Premium CV Templates &amp; Paid Review Services
           </h2>
@@ -99,7 +99,7 @@ export default function DisclosuresPage() {
           </p>
         </section>
 
-        <section className="rounded-[12px] border border-black/[0.08] bg-[#fafafa] p-6">
+        <section className="colourful-card rounded-[16px] p-6">
           <h2 className="text-xl font-semibold tracking-[-0.02em]">
             6. Kerala &amp; Indian Traditional Audio Licensing
           </h2>

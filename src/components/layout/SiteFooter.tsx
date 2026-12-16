@@ -15,6 +15,8 @@ const FOOTER_LINKS = [
   { href: ROUTES.resources, label: "Resources" },
   { href: ROUTES.employers, label: "Employers" },
   { href: ROUTES.careersAccount, label: "Alerts" },
+  { href: ROUTES.privacy, label: "Privacy" },
+  { href: ROUTES.terms, label: "Terms" },
   { href: ROUTES.disclosures, label: "Disclosures" },
   { href: ROUTES.adminLogin, label: "Admin" },
 ];
@@ -26,34 +28,45 @@ export function SiteFooter() {
   return (
     <>
       <footer className="site-footer no-print relative z-10 mx-auto w-full max-w-[1440px] px-5 pt-8 pb-24">
-        <div className="colourful-card flex flex-col gap-5 rounded-[16px] px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
-          <Link
-            href={ROUTES.home}
-            className="text-[14px] font-bold tracking-[-0.02em] text-black no-underline"
-          >
-            Akhil TJ
-          </Link>
-
-          <nav
-            aria-label="Footer"
-            className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-7 sm:gap-y-2"
-          >
-            <a
-              href={`mailto:${VERIFIED_PORTFOLIO.contact.email}`}
-              className="text-[14px] font-semibold tracking-[-0.02em] text-[#475569] transition hover:text-black"
+        <div className="colourful-card rounded-[16px] px-6 py-5">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+            <Link
+              href={ROUTES.home}
+              className="text-[14px] font-bold tracking-[-0.02em] text-black no-underline"
             >
-              Email
-            </a>
-            {FOOTER_LINKS.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
+              Akhil TJ
+            </Link>
+
+            <nav
+              aria-label="Footer"
+              className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-6 sm:gap-y-2"
+            >
+              <a
+                href={`mailto:${VERIFIED_PORTFOLIO.contact.email}`}
                 className="text-[14px] font-semibold tracking-[-0.02em] text-[#475569] transition hover:text-black"
               >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
+                Email
+              </a>
+              {FOOTER_LINKS.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="text-[14px] font-semibold tracking-[-0.02em] text-[#475569] transition hover:text-black"
+                >
+                  {item.label}
+                </Link>
+              ))}
+            </nav>
+          </div>
+
+          <div className="mt-4 flex flex-col gap-2 border-t border-black/[0.08] pt-4 text-xs text-[#64748b] sm:flex-row sm:items-center sm:justify-between">
+            <p>
+              &copy; 2026 {VERIFIED_PORTFOLIO.fullName} (Akhil TJ). All rights reserved.
+            </p>
+            <p>
+              Verified Heritage &amp; Museum Careers · Personal Museology Platform (akhiltj.in)
+            </p>
+          </div>
         </div>
       </footer>
 

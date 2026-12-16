@@ -40,14 +40,14 @@ export function VacancyCard({
 
   if (variant === "notice") {
     return (
-      <article className="grid gap-3 border-b border-black/[0.06] bg-white py-5 transition hover:bg-[#fafafa] sm:grid-cols-12 sm:items-center sm:px-3">
+      <article className="colourful-card grid gap-4 rounded-[16px] px-5 py-5 transition hover:border-black/20 sm:grid-cols-12 sm:items-center sm:px-6">
         {/* Column 1: Deadline & Format */}
         <div className="sm:col-span-3">
           <div className="flex flex-wrap items-center gap-2 text-xs">
             {isNewNotice ? <span className="notice-tag-new">New</span> : null}
             <span className="font-medium text-black tabular-nums">{deadline.label}</span>
           </div>
-          <p className="mt-0.5 text-xs text-[#6e6e6e]">
+          <p className="mt-1 text-xs text-[#6e6e6e]">
             {opportunityMeta?.shortLabel ?? vacancy.opportunity_type}
             {vacancy.is_sponsored ? ` · ${vacancy.sponsor_label || "Sponsored"}` : ""}
           </p>
@@ -63,7 +63,7 @@ export function VacancyCard({
               {vacancy.title}
             </Link>
           </h2>
-          <p className="mt-0.5 text-xs text-[#6e6e6e]">
+          <p className="mt-1 text-xs text-[#6e6e6e]">
             <span className="font-medium text-black">{institutionName}</span>
             {" · "}
             {vacancy.city ? `${vacancy.city}, ` : ""}
@@ -72,14 +72,16 @@ export function VacancyCard({
           </p>
         </div>
 
-        {/* Column 3: Quiet Save + Rounded Pill Action */}
-        <div className="flex shrink-0 items-center gap-4 sm:col-span-3 sm:justify-end">
+        {/* Column 3: Aligned Save + Rounded Pill Action */}
+        <div className="flex shrink-0 items-center justify-between gap-3 pt-1 sm:col-span-3 sm:justify-end sm:pt-0">
           <button
             type="button"
             aria-pressed={saved}
             onClick={handleToggleSave}
-            className={`inline-flex items-center gap-1 text-xs font-medium transition ${
-              saved ? "text-black underline" : "text-[#6e6e6e] hover:text-black"
+            className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-[10px] border px-3.5 py-1.5 text-xs font-medium transition ${
+              saved
+                ? "border-black bg-black/[0.06] text-black"
+                : "border-black/15 bg-white/80 text-black hover:border-black"
             }`}
           >
             <Bookmark size={13} aria-hidden="true" />
@@ -110,7 +112,7 @@ export function VacancyCard({
   }
 
   return (
-    <article className="rounded-[12px] border border-black/[0.07] bg-white p-6 transition hover:border-black/20">
+    <article className="colourful-card rounded-[16px] p-5 transition hover:border-black/20 sm:p-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div className="space-y-1.5">
           <div className="flex flex-wrap items-center gap-3 text-xs">

@@ -13,6 +13,8 @@ export const ROUTES = {
   adminLogin: "/admin/login",
   adminDashboard: "/admin/dashboard",
   disclosures: "/disclosures",
+  privacy: "/privacy",
+  terms: "/terms",
 } as const;
 
 export type AppRouteKey = keyof typeof ROUTES;

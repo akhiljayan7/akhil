@@ -390,7 +390,7 @@ export const VERIFIED_PORTFOLIO: VerifiedPortfolioProfile = {
       organisation: "International Council of Museums (ICOM)",
       location: "Dubai World Trade Centre, UAE",
       summary:
-        'Attended the conference on "The Future of Museums in Rapidly Changing Communities", the inaugural ICOM General Conference in the Middle East, North Africa and South Asia (MEASA) region.',
+        'Attended the conference on "The Future of Museums in Rapidly Changing Communities", the inaugural ICOM General Conference in the Middle East, Africa, and South Asia (MEASA) region.',
       verificationStatus: "verified",
     },
     {
