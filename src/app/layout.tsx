@@ -15,11 +15,11 @@ export const metadata: Metadata = {
     canonical: "./",
   },
   title: {
-    default: "Akhil T J — Museologist & International Heritage Careers | akhiltj.in",
-    template: "%s | akhiltj.in",
+    default: "Akhil T J — Museologist and heritage professional",
+    template: "%s | Akhil T J",
   },
   description:
-    "Official digital platform of Akhil Thattaruparambil Jayan — personal museology, conservation, and exhibition portfolio alongside an international heritage and museum careers directory.",
+    "Portfolio of Akhil T J, museologist and heritage professional, with heritage job listings and free CV and cover-letter tools.",
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
@@ -30,24 +30,24 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: SITE_URL,
-    siteName: "Akhil T J Digital Platform",
-    title: "Akhil T J — Museologist & International Heritage Careers",
+    siteName: "Akhil Thattaruparambil Jayan",
+    title: "Akhil T J — Museologist and heritage professional",
     description:
-      "Personal museology portfolio and international recruitment platform for museums, archaeology, conservation, archives, and cultural heritage.",
+      "Portfolio of Akhil Thattaruparambil Jayan (Akhil T J), with heritage job listings and free CV and cover-letter tools.",
     images: [
       {
         url: "/images/akhiltj-mark.png",
         width: 512,
         height: 512,
-        alt: "akhiltj.in — ATJ Brand Logo",
+        alt: "Akhil T J emblem",
       },
     ],
   },
   twitter: {
     card: "summary",
-    title: "Akhil T J — Museologist & International Heritage Careers",
+    title: "Akhil T J — Museologist and heritage professional",
     description:
-      "Official museology portfolio and international museum & heritage careers platform on akhiltj.in.",
+      "Portfolio of Akhil Thattaruparambil Jayan (Akhil T J), with heritage job listings and free CV and cover-letter tools.",
     images: ["/images/akhiltj-mark.png"],
   },
 };

@@ -82,7 +82,7 @@ export function LetterBuilderClient() {
     } catch {
       // Guest fallback
     }
-    return "Draft saved in browser storage. Sign in under Saved Jobs & Alerts to sync to cloud.";
+    return "Draft saved in browser storage. Sign in under Job alerts to sync to your account.";
   };
 
   return (
@@ -95,8 +95,8 @@ export function LetterBuilderClient() {
           onSelect={setVariant}
         />
         <p className="text-xs text-[var(--text-muted)]">
-          <strong>Best for:</strong> {currentMeta.audience} ·{" "}
-          <strong>Target length:</strong> {currentMeta.recommendedWords}
+          <strong>Best for:</strong> {currentMeta.audience}.{" "}
+          <strong>Target length:</strong> {currentMeta.recommendedWords}.
         </p>
       </div>
 
@@ -294,7 +294,7 @@ export function LetterBuilderClient() {
         <div className="space-y-4 lg:sticky lg:top-24 lg:col-span-7">
           <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-[12px] border border-black/[0.06] bg-[#f5f5f5] px-4 py-3">
             <span className="text-xs font-medium text-black tabular-nums">
-              Live preview · {bodyWordCount} words
+              Live preview, {bodyWordCount} words
             </span>
             <BuilderActionsBar
               getPlainText={() => formatLetterAsPlainText(variant, doc)}

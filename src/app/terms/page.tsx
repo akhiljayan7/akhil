@@ -4,111 +4,98 @@ import { VERIFIED_PORTFOLIO } from "@/data/verified-profile";
 import { ROUTES } from "@/lib/routes";
 
 export const metadata: Metadata = {
-  title: "Terms of Use & Disclaimer",
+  title: { absolute: "Terms and disclaimer | Akhil T J" },
   description:
-    "Terms of use, official vacancy verification disclaimer, non-endorsement notice, and copyright terms for Akhil T J Digital Platform (akhiltj.in).",
+    "Terms of use, job directory disclaimer, career templates notice, and intellectual property terms for Akhil T J (akhiltj.in).",
 };
 
 export default function TermsAndDisclaimerPage() {
   return (
-    <main className="mx-auto max-w-4xl px-5 py-10 sm:px-10 sm:py-14">
-      <header className="colourful-card rounded-[16px] p-6 sm:p-8">
-        <p className="text-xs font-medium tracking-[0.04em] text-[#6e6e6e] uppercase">
-          Effective 2026 · akhiltj.in
+    <main className="mx-auto max-w-4xl px-5 py-10 text-left sm:px-10 sm:py-14">
+      <header className="colourful-card max-w-[75ch] rounded-[16px] p-6 sm:p-8">
+        <p className="text-xs font-medium text-[#6e6e6e]">
+          Effective 2026
         </p>
         <h1 className="gallery-display mt-2 text-[var(--text-ink)]">
-          Terms of Use &amp; Disclaimer
+          Terms and disclaimer
         </h1>
         <p className="mt-3 text-base leading-relaxed text-[var(--text-muted)]">
-          By accessing <strong>akhiltj.in</strong>, you agree to the following terms governing the
-          use of our personal portfolio, heritage careers directory, CV and letter preparation tools,
-          and informational resources.
+          By accessing this website, you agree to the following terms governing the personal
+          portfolio, heritage job board, CV and cover-letter tools, and career guides.
         </p>
       </header>
 
-      <div className="mt-8 space-y-5">
+      <div className="mt-8 max-w-[75ch] space-y-5">
         <section className="colourful-card rounded-[16px] p-6">
           <h2 className="font-editorial text-xl font-bold text-[var(--text-ink)]">
-            1. Informational Careers Directory &amp; External Applications
+            1. Informational job directory and external applications
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-            Opportunities published on{" "}
+            Listings published on{" "}
             <Link href={ROUTES.jobs} className="underline hover:text-black">
-              akhiltj.in/careers/jobs
+              Heritage jobs
             </Link>{" "}
-            are manually reviewed or submitted by organisations through our employer portal for
-            informational discovery. While we take care to verify sources and deadlines at the time
-            of publication, hiring institutions may amend deadlines, stipends, visa sponsorship, or
-            eligibility criteria without prior notice. Always verify final terms directly on the
-            official institution&apos;s recruitment page before applying.
+            are provided for informational discovery. Institutions may change closing dates, stipends,
+            eligibility, or application requirements without notice. Always check the final terms on
+            the destination employer or institution website before applying.
           </p>
         </section>
 
         <section className="colourful-card rounded-[16px] p-6">
           <h2 className="font-editorial text-xl font-bold text-[var(--text-ink)]">
-            2. No Recruitment Agency Relationship or Employment Guarantee
+            2. No recruitment agency relationship or employment guarantee
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-            <strong>akhiltj.in</strong> operates as an independent curated portfolio and career
-            information platform, not a recruitment agency or employer of record for listed third-party
-            institutions. Listing a vacancy or providing CV/letter guidance does not guarantee
-            shortlisting, interviews, scholarships, or visa issuance.
+            This website is a personal portfolio and career directory curated by{" "}
+            <strong>Akhil T J</strong>. It is not a recruitment agency or employer of record for
+            listed third-party organisations, and listing a role does not guarantee shortlisting,
+            scholarships, or visas.
           </p>
         </section>
 
         <section className="colourful-card rounded-[16px] p-6">
           <h2 className="font-editorial text-xl font-bold text-[var(--text-ink)]">
-            3. CV &amp; Letter Builders Disclaimer
+            3. CV and letter tools disclaimer
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-            The templates, academic formatting suggestions, and European/international application
-            guides provided under{" "}
+            The templates under{" "}
             <Link href={ROUTES.cvBuilder} className="underline hover:text-black">
-              CV Builder
+              CV and letter tools
             </Link>
             ,{" "}
             <Link href={ROUTES.letterBuilder} className="underline hover:text-black">
-              Letter Builder
+              Cover and motivation letter tools
             </Link>
             , and{" "}
             <Link href={ROUTES.resources} className="underline hover:text-black">
-              Resources
+              Career resources
             </Link>{" "}
-            are offered for educational and personal career preparation only and do not constitute
-            formal legal, immigration, or institutional admissions advice.
+            are educational aids for preparing personal applications and do not constitute formal legal
+            or immigration advice.
           </p>
         </section>
 
         <section className="colourful-card rounded-[16px] p-6">
           <h2 className="font-editorial text-xl font-bold text-[var(--text-ink)]">
-            4. Intellectual Property &amp; Copyright Notice
+            4. Intellectual property and acknowledgements
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-            &copy; 2026 <strong>{VERIFIED_PORTFOLIO.fullName} (Akhil T J)</strong>. All rights
-            reserved. Original editorial writing, portfolio case studies, bespoke platform visual
-            assets, and directory curation on <strong>akhiltj.in</strong> may not be republished or
-            bulk-scraped commercially without written permission. Third-party museum, university, and
-            conservation body trademarks remain the property of their respective organisations. Ambient
-            audio recordings are streamed from Wikimedia Commons under their respective Creative
-            Commons / public domain licenses listed on the{" "}
-            <Link href={ROUTES.disclosures} className="underline hover:text-black">
-              Disclosures
-            </Link>{" "}
-            page.
-          </p>
-        </section>
-
-        <section className="colourful-card rounded-[16px] p-6">
-          <h2 className="font-editorial text-xl font-bold text-[var(--text-ink)]">
-            5. Sponsored Content, Affiliates &amp; Contact
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-            Paid promotions, partner banners, affiliate links, and paid CV review options are
-            clearly labelled and governed by our{" "}
-            <Link href={ROUTES.disclosures} className="underline hover:text-black">
-              Editorial &amp; Monetisation Disclosures
+            &copy; 2026 <strong>Akhil T J</strong>. Original writing, curated portfolio records, and
+            site software remain protected. Third-party icons, visual credits, and Wikimedia Commons
+            audio files are listed on{" "}
+            <Link href="/acknowledgements" className="underline hover:text-black">
+              Acknowledgements
             </Link>
-            . For takedown requests, institutional corrections, or general enquiries, email{" "}
+            .
+          </p>
+        </section>
+
+        <section className="colourful-card rounded-[16px] p-6">
+          <h2 className="font-editorial text-xl font-bold text-[var(--text-ink)]">
+            5. Takedowns and contact
+          </h2>
+          <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+            For corrections, takedown requests, or institutional updates, email{" "}
             <a
               href={`mailto:${VERIFIED_PORTFOLIO.contact.email}`}
               className="font-medium underline hover:text-black"

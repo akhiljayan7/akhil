@@ -6,9 +6,9 @@ import { isSupabaseConfigured } from "@/lib/env";
 import { createSupabaseServerClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = {
-  title: "Saved Jobs, Email Alerts & Candidate Account",
+  title: { absolute: "Saved jobs and job alerts | Akhil T J" },
   description:
-    "Manage saved heritage vacancies, configure email job alerts, and create or sign in to a candidate account on akhiltj.in.",
+    "Manage your saved heritage jobs and configure email job alerts on Akhil T J's platform.",
 };
 
 export const dynamic = "force-dynamic";
@@ -100,13 +100,13 @@ export default async function CareersAccountPage() {
 
   return (
     <main className="mx-auto max-w-[1440px] px-5 py-12 sm:py-16">
-      <div className="colourful-card mb-8 max-w-3xl rounded-[16px] p-6 sm:p-8">
+      <div className="colourful-card mb-8 max-w-[75ch] rounded-[16px] p-6 text-left sm:p-8">
         <h1 className="gallery-display text-[var(--text-ink)]">
-          Candidate Workspace, Saved Jobs &amp; Alerts
+          Saved jobs and job alerts
         </h1>
         <p className="mt-2 text-sm text-[var(--text-muted)]">
-          Track bookmarked opportunities, customize international alert digests, and register your
-          candidate profile.
+          Save job listings, configure email alerts by discipline or country, and manage your
+          account.
         </p>
       </div>
 

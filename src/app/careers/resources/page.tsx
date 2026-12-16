@@ -10,41 +10,46 @@ import {
 import { ROUTES } from "@/lib/routes";
 
 export const metadata: Metadata = {
-  title: "Career Resources — Cultural Heritage & Museums",
+  title: { absolute: "Career resources | Akhil T J" },
   description:
-    "International heritage career guides, FSJ/BFD pathways, conservation documentation advice, and official cultural sector directories.",
+    "Museum and conservation application guides, volunteer placements in Europe (FSJ and BFD), and international heritage reference bodies.",
 };
 
 export default function ResourcesPage() {
   return (
-    <main className="mx-auto max-w-[1440px] px-5 py-12 sm:py-16">
+    <main className="mx-auto max-w-[1440px] px-5 py-12 text-left sm:py-16">
       <div className="colourful-card grid gap-6 rounded-[18px] p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
-        <div className="lg:col-span-8">
+        <div className="max-w-[70ch] lg:col-span-8">
           <h1 className="gallery-display text-[var(--text-ink)]">
-            Heritage Career Resources &amp; Application Guides
+            Heritage career resources and application guides
           </h1>
           <p className="mt-3 text-base leading-relaxed text-[var(--text-muted)]">
             Practical guidance informed by museum practice, conservation training, and MA Museology
             research into employability pathways across the heritage sector.
           </p>
         </div>
-        <div className="overflow-hidden rounded-[12px] border border-black/[0.08] lg:col-span-4">
-          <img
-            src="/images/heritage-museum-gallery.jpg"
-            alt="Exhibition gallery hall with terracotta and sapphire architecture"
-            width={640}
-            height={360}
-            fetchPriority="high"
-            className="aspect-[16/9] w-full object-cover"
-          />
-        </div>
+        <figure className="lg:col-span-4">
+          <div className="overflow-hidden rounded-[12px] border border-black/[0.08]">
+            <img
+              src="/images/heritage-museum-gallery.jpg"
+              alt="Exhibition gallery hall with arched passages and illuminated artefact cases"
+              width={640}
+              height={360}
+              fetchPriority="high"
+              className="aspect-[16/9] w-full object-cover"
+            />
+          </div>
+          <figcaption className="mt-2 text-xs text-[var(--text-muted)]">
+            Museum gallery artwork; credited on Acknowledgements.
+          </figcaption>
+        </figure>
       </div>
 
       {/* Editorial Guides */}
       <section className="mt-10">
         <div className="flex items-center gap-2">
           <BookOpen size={20} className="text-[var(--accent-forest)]" aria-hidden="true" />
-          <h2 className="editorial-h2 scene-hero-text font-bold">Core Application Guides</h2>
+          <h2 className="editorial-h2 scene-hero-text font-bold">Core application guides</h2>
         </div>
 
         <div className="mt-6 grid gap-6 md:grid-cols-2">
@@ -62,7 +67,7 @@ export default function ResourcesPage() {
               <h3 className="font-editorial mt-2 text-xl font-bold text-[var(--text-ink)]">
                 {guide.title}
               </h3>
-              <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
+              <p className="mt-2 max-w-[70ch] text-sm leading-relaxed text-[var(--text-muted)]">
                 {guide.summary}
               </p>
               <ul className="mt-4 list-disc space-y-1.5 pl-5 text-xs leading-relaxed text-[var(--text-ink)]">
@@ -75,26 +80,17 @@ export default function ResourcesPage() {
         </div>
       </section>
 
-      {/* Inline Sponsored Video / Photo Space Between Articles */}
-      <section className="mt-10">
-        <AdSlotBanner
-          placement="resources_inline"
-          showPreviewPlaceholder
-          mediaKind="video"
-          placeholderTitle="Trending heritage news & sponsored video spot"
-          placeholderHint="Watch trending cultural sector updates, training videos, or sponsored partner ads right between guides."
-        />
-      </section>
+      <AdSlotBanner placement="resources_inline" />
 
       {/* Tooling CTA */}
       <section className="mt-12 rounded-xl border border-[var(--border-stone)] bg-[var(--bg-stone)] p-6 sm:p-8">
         <div className="flex flex-wrap items-center justify-between gap-6">
-          <div className="max-w-2xl">
+          <div className="max-w-[70ch]">
             <h2 className="font-editorial text-2xl font-bold text-[var(--text-ink)]">
-              Put These Guides Into Practice
+              Use the CV and letter tools
             </h2>
             <p className="mt-2 text-sm text-[var(--text-muted)]">
-              Build sector-specific CVs and Motivation Letters using our editable templates with live
+              Build sector-specific CVs and motivation letters using editable templates with live
               preview and PDF export.
             </p>
           </div>
@@ -104,13 +100,13 @@ export default function ResourcesPage() {
               className="inline-flex items-center gap-2 rounded-md bg-[var(--accent-forest)] px-4 py-2.5 text-sm font-semibold text-white hover:bg-[var(--accent-forest-hover)]"
             >
               <FileText size={16} aria-hidden="true" />
-              <span>Open CV Builder</span>
+              <span>CV and letter tools</span>
             </Link>
             <Link
               href={ROUTES.letterBuilder}
               className="inline-flex items-center gap-2 rounded-md border border-[var(--border-strong)] bg-[var(--bg-surface)] px-4 py-2.5 text-sm font-semibold text-[var(--text-ink)] hover:border-[var(--accent-forest)]"
             >
-              <span>Open Letter Builder</span>
+              <span>Cover and motivation letter tools</span>
             </Link>
           </div>
         </div>
@@ -120,7 +116,9 @@ export default function ResourcesPage() {
       <section className="mt-12">
         <div className="flex items-center gap-2">
           <Globe size={20} className="text-[var(--accent-forest)]" aria-hidden="true" />
-          <h2 className="editorial-h2 scene-hero-text font-bold">Official International Reference Bodies</h2>
+          <h2 className="editorial-h2 scene-hero-text font-bold">
+            International heritage reference bodies
+          </h2>
         </div>
 
         <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -149,7 +147,6 @@ export default function ResourcesPage() {
         </div>
       </section>
 
-      <AdSlotBanner placement="resources_inline" />
       <AffiliateResourcesPanel />
     </main>
   );

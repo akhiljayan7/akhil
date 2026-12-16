@@ -6,7 +6,10 @@ import { useRouter } from "next/navigation";
 import { Bell, Bookmark, Eye, EyeOff, LogOut, Trash2, UserCheck } from "lucide-react";
 import { HERITAGE_CAREER_CATEGORIES } from "@/data/career-categories";
 import { type JobAlertCriterion } from "@/lib/careers/alert-matcher";
-import { OPPORTUNITY_TYPES } from "@/lib/careers/validation";
+import {
+  formatHumanDate,
+  OPPORTUNITY_TYPES,
+} from "@/lib/careers/validation";
 import { type SavedJobSnapshot, useSavedJobs } from "@/lib/careers/use-saved-jobs";
 import { ROUTES } from "@/lib/routes";
 
@@ -180,25 +183,24 @@ export function CandidateAccountWorkspace({
             <div className="flex items-center gap-2">
               <Bookmark size={18} className="text-[var(--accent-forest)]" aria-hidden="true" />
               <h2 className="font-editorial text-2xl font-bold">
-                Saved Opportunities ({effectiveSavedJobs.length})
+                Saved jobs ({effectiveSavedJobs.length})
               </h2>
             </div>
             <Link
               href={ROUTES.jobs}
               className="text-xs font-semibold text-[var(--accent-forest)] hover:underline"
             >
-              Browse Directory →
+              Browse heritage jobs
             </Link>
           </div>
 
           {effectiveSavedJobs.length === 0 ? (
             <p className="mt-4 text-sm text-[var(--text-muted)]">
-              You have no saved vacancies yet. Use the <strong>Save</strong> button on any
-              opportunity in the{" "}
+              You have no saved jobs yet. Select <strong>Save</strong> on any listing in{" "}
               <Link href={ROUTES.jobs} className="underline">
-                Vacancy Directory
+                Heritage jobs
               </Link>{" "}
-              to bookmark deadlines here.
+              to bookmark it here.
             </p>
           ) : (
             <ul className="mt-4 divide-y divide-[var(--border-stone)]">
@@ -212,8 +214,10 @@ export function CandidateAccountWorkspace({
                       {job.title}
                     </Link>
                     <p className="text-xs text-[var(--text-muted)]">
-                      {job.institutionName} · {job.country} ·{" "}
-                      {job.deadlineAt ? `Deadline: ${job.deadlineAt}` : "Rolling"}
+                      {job.institutionName}, {job.country},{" "}
+                      {job.deadlineAt
+                        ? `deadline ${formatHumanDate(job.deadlineAt)}`
+                        : "deadline not listed"}
                     </p>
                   </div>
                   <button
@@ -234,7 +238,7 @@ export function CandidateAccountWorkspace({
         <section className="rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] p-6">
           <div className="flex items-center gap-2 border-b border-[var(--border-stone)] pb-4">
             <Bell size={18} className="text-[var(--accent-bronze)]" aria-hidden="true" />
-            <h2 className="font-editorial text-2xl font-bold">Email Job Alerts</h2>
+            <h2 className="font-editorial text-2xl font-bold">Job alerts</h2>
           </div>
 
           {alerts.length > 0 ? (
@@ -248,7 +252,7 @@ export function CandidateAccountWorkspace({
                     <strong className="text-[var(--text-ink)]">{al.name}</strong>{" "}
                     <span className="text-[var(--text-muted)]">
                       ({al.frequency})
-                      {al.keywords ? ` · "${al.keywords}"` : ""}
+                      {al.keywords ? `, keywords "${al.keywords}"` : ""}
                     </span>
                   </div>
                   <button

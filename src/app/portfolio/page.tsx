@@ -9,22 +9,22 @@ import { VerificationBadge } from "@/components/portfolio/VerificationBadge";
 import { VERIFIED_PORTFOLIO } from "@/data/verified-profile";
 
 export const metadata: Metadata = {
-  title: "Portfolio — Akhil Thattaruparambil Jayan",
+  title: { absolute: "Portfolio | Akhil Thattaruparambil Jayan" },
   description:
-    "Verified museology portfolio of Akhil Thattaruparambil Jayan: MA Museology, ICOM membership, PAMA research, ASSF & Deccan College conservation, Vazhachal Forest Museum, and exhibitions.",
+    "Museology portfolio of Akhil T J: MA Museology, ICOM membership, PAMA research, ASSF and Deccan College conservation, Vazhachal Forest Museum, and exhibitions.",
 };
 
 const PORTFOLIO_SECTIONS: PortfolioNavSection[] = [
   { id: "biography", label: "Biography" },
-  { id: "education", label: "Education & MA Museology" },
-  { id: "icom", label: "ICOM Membership" },
-  { id: "experience", label: "Museum & Conservation Work" },
-  { id: "assf-manuscripts", label: "ASSF Manuscript Conservation" },
-  { id: "vazhachal", label: "Vazhachal Museum Project" },
-  { id: "exhibitions", label: "Exhibitions & Outreach" },
-  { id: "publications", label: "Publications & Reports" },
+  { id: "education", label: "Education and MA Museology" },
+  { id: "icom", label: "ICOM membership" },
+  { id: "experience", label: "Museum and conservation work" },
+  { id: "assf-manuscripts", label: "ASSF manuscript conservation" },
+  { id: "vazhachal", label: "Vazhachal Forest Museum" },
+  { id: "exhibitions", label: "Exhibitions and outreach" },
+  { id: "publications", label: "Publications and reports" },
   { id: "photography", label: "Photography" },
-  { id: "skills", label: "Skills & Languages" },
+  { id: "skills", label: "Skills and languages" },
   { id: "cv-download", label: "Downloadable CV" },
   { id: "contact", label: "Contact" },
 ];
@@ -45,38 +45,36 @@ export default function PortfolioPage() {
           <PortfolioScrollSpyNav sections={PORTFOLIO_SECTIONS} />
         </aside>
 
-        {/* Main Frosted Editorial Monograph */}
-        <div className="colourful-card space-y-16 rounded-[20px] p-6 sm:p-10 lg:col-span-9">
-          {/* 01. Biography & Compact Name Tag Header */}
+        {/* Main Editorial Content */}
+        <div className="colourful-card space-y-16 rounded-[20px] p-6 text-left sm:p-10 lg:col-span-9">
+          {/* 01. Biography */}
           <section id="biography" tabIndex={-1}>
-            <div className="max-w-3xl">
+            <div className="max-w-[75ch]">
               <div className="mb-6 flex flex-wrap items-center gap-4 rounded-[12px] border border-black/[0.08] bg-[#fafafa] p-4">
                 <img
                   src={VERIFIED_PORTFOLIO.portraitImage}
-                  alt={VERIFIED_PORTFOLIO.fullName}
+                  alt="Portrait of Akhil T J at an international museum conference"
                   width={84}
                   height={84}
                   fetchPriority="high"
                   className="h-20 w-20 shrink-0 rounded-[8px] border border-black/[0.08] object-cover"
                 />
                 <div className="min-w-0 flex-1">
-                  <div className="flex flex-wrap items-center gap-2">
-                    <VerificationBadge status="verified" />
-                    <span className="text-xs text-[#6e6e6e]">
-                      27th ICOM General Conference, Dubai · Nov 2025
-                    </span>
-                  </div>
-                  <p className="mt-1.5 text-xs font-medium text-black">
-                    Heritage Professional · {VERIFIED_PORTFOLIO.location}
+                  <p className="text-xs font-semibold text-black">
+                    Museologist and heritage professional
+                  </p>
+                  <p className="mt-1 text-xs text-[#6e6e6e]">
+                    {VERIFIED_PORTFOLIO.location}
+                  </p>
+                  <p className="mt-1 text-xs text-[#6e6e6e]">
+                    27th International Council of Museums (ICOM) General Conference, Dubai, November 2025
                   </p>
                 </div>
               </div>
 
-              <h1 className="gallery-display text-[var(--text-ink)]">
-                {VERIFIED_PORTFOLIO.fullName}
-              </h1>
+              <h1 className="gallery-display text-[var(--text-ink)]">Akhil T J</h1>
               <p className="mt-3 text-base font-medium text-[var(--accent-forest)]">
-                {VERIFIED_PORTFOLIO.headline}
+                Museologist and heritage professional
               </p>
 
               <div className="mt-5 space-y-3.5 text-sm leading-relaxed text-[var(--text-muted)]">
@@ -86,29 +84,26 @@ export default function PortfolioPage() {
               </div>
 
               <div className="no-print mt-7 flex flex-wrap items-center gap-3">
-                <CvDossierModal triggerLabel="Inspect & Print CV Dossier" />
+                <CvDossierModal triggerLabel="Open and print or save CV" />
                 <a
                   href="#contact"
                   className="rounded-[10px] border border-black/15 bg-white px-5 py-2.5 text-sm font-medium text-black transition hover:border-black"
                 >
-                  Professional Contact
+                  Contact
                 </a>
               </div>
             </div>
           </section>
 
-          {/* 02. Education & MA Museology */}
+          {/* 02. Education */}
           <section
             id="education"
             tabIndex={-1}
             className="border-t border-[var(--border-stone)] pt-10"
           >
-            <div className="flex flex-wrap items-baseline justify-between gap-3">
-              <h2 className="gallery-h2 text-[var(--text-ink)]">
-                Education &amp; Academic Training
-              </h2>
-              <VerificationBadge status="verified" />
-            </div>
+            <h2 className="gallery-h2 text-[var(--text-ink)]">
+              Education and academic training
+            </h2>
 
             <div className="mt-7 divide-y divide-[var(--border-stone)] border-y border-[var(--border-stone)]">
               {VERIFIED_PORTFOLIO.education.map((edu) => (
@@ -121,10 +116,10 @@ export default function PortfolioPage() {
                       {edu.gradeOrRank}
                     </p>
                   </div>
-                  <div className="sm:col-span-9">
+                  <div className="max-w-[70ch] sm:col-span-9">
                     <h3 className="font-editorial text-xl text-[var(--text-ink)]">{edu.degree}</h3>
                     <p className="mt-1 text-sm font-medium text-[var(--text-ink)]">
-                      {edu.institution} · {edu.location}
+                      {edu.institution}, {edu.location}
                     </p>
                     <p className="mt-2.5 text-sm text-[var(--text-muted)]">
                       <strong className="text-[var(--text-ink)]">Dissertation:</strong>{" "}
@@ -147,12 +142,9 @@ export default function PortfolioPage() {
             tabIndex={-1}
             className="border-t border-[var(--border-stone)] pt-10"
           >
-            <div className="flex flex-wrap items-baseline justify-between gap-3">
-              <h2 className="gallery-h2 text-[var(--text-ink)]">
-                ICOM Membership &amp; International Representation
-              </h2>
-              <VerificationBadge status="verified" />
-            </div>
+            <h2 className="gallery-h2 text-[var(--text-ink)]">
+              ICOM membership and international representation
+            </h2>
 
             <div className="mt-7 grid gap-8 md:grid-cols-3 md:gap-0 md:divide-x md:divide-[var(--border-stone)]">
               {VERIFIED_PORTFOLIO.memberships.map((m, idx) => (
@@ -166,7 +158,7 @@ export default function PortfolioPage() {
                   <h3 className="mt-2 font-editorial text-xl text-[var(--text-ink)]">{m.title}</h3>
                   <p className="mt-1 text-xs font-semibold text-[var(--accent-forest)]">
                     {m.organisation}
-                    {m.location ? ` · ${m.location}` : ""}
+                    {m.location ? `, ${m.location}` : ""}
                   </p>
                   <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
                     {m.summary}
@@ -176,18 +168,15 @@ export default function PortfolioPage() {
             </div>
           </section>
 
-          {/* 04. Museum, Archaeological & Conservation Experience */}
+          {/* 04. Experience */}
           <section
             id="experience"
             tabIndex={-1}
             className="border-t border-[var(--border-stone)] pt-10"
           >
-            <div className="flex flex-wrap items-baseline justify-between gap-3">
-              <h2 className="gallery-h2 text-[var(--text-ink)]">
-                Museum, Conservation &amp; Research Experience
-              </h2>
-              <VerificationBadge status="verified" />
-            </div>
+            <h2 className="gallery-h2 text-[var(--text-ink)]">
+              Museum, conservation and research experience
+            </h2>
 
             <div className="mt-7 divide-y divide-[var(--border-stone)] border-y border-[var(--border-stone)]">
               {heritageRoles.map((exp) => (
@@ -198,7 +187,7 @@ export default function PortfolioPage() {
                     </p>
                     <p className="mt-1 text-xs text-[var(--text-muted)]">{exp.location}</p>
                   </div>
-                  <div className="sm:col-span-9">
+                  <div className="max-w-[70ch] sm:col-span-9">
                     <h3 className="font-editorial text-xl text-[var(--text-ink)]">{exp.role}</h3>
                     <p className="mt-1 text-sm font-medium text-[var(--accent-forest)]">
                       {exp.organisation}
@@ -214,8 +203,8 @@ export default function PortfolioPage() {
             </div>
 
             <div className="mt-8">
-              <h3 className="text-xs font-semibold tracking-widest text-[var(--accent-bronze)] uppercase">
-                Additional Verified Technical &amp; Professional Roles
+              <h3 className="text-sm font-semibold text-[var(--accent-bronze)]">
+                Additional technical and professional roles
               </h3>
               <div className="mt-4 grid gap-6 sm:grid-cols-2">
                 {additionalRoles.map((exp) => (
@@ -230,7 +219,7 @@ export default function PortfolioPage() {
                       </span>
                     </div>
                     <p className="mt-0.5 text-xs font-medium text-[var(--accent-forest)]">
-                      {exp.organisation} · {exp.location}
+                      {exp.organisation}, {exp.location}
                     </p>
                     <p className="mt-2 text-xs leading-relaxed text-[var(--text-muted)]">
                       {exp.highlights[0]}
@@ -249,70 +238,72 @@ export default function PortfolioPage() {
           >
             <div className="flex flex-wrap items-baseline justify-between gap-3">
               <h2 className="gallery-h2 text-[var(--text-ink)]">
-                ASSF Manuscript &amp; Art Conservation
+                Acharya Shanti Sagar Foundation (ASSF) manuscript conservation
               </h2>
               <VerificationBadge
                 status={VERIFIED_PORTFOLIO.assfManuscriptPlaceholder.verificationStatus}
               />
             </div>
 
-            <p className="mt-4 text-sm leading-relaxed text-[var(--text-ink)]">
-              <strong>Verified Role:</strong>{" "}
+            <p className="mt-4 max-w-[75ch] text-sm leading-relaxed text-[var(--text-ink)]">
+              <strong>Role:</strong>{" "}
               {VERIFIED_PORTFOLIO.assfManuscriptPlaceholder.verifiedRoleSummary}
             </p>
             <figure className="mt-5 overflow-hidden rounded-[12px] border border-amber-600/20 bg-amber-50/40">
               <img
                 src="/images/conservation-manuscripts-studio.jpg"
-                alt="Editorial conservation studio setup with palm-leaf manuscript bundles, natural mineral pigments, brushes, and brass magnifying lens"
+                alt="Palm-leaf manuscripts arranged with mineral pigments, conservation brushes, and a magnifying glass"
                 width={960}
                 height={540}
                 loading="lazy"
                 className="aspect-[16/9] max-h-[280px] w-full object-cover"
               />
               <figcaption className="px-4 py-2 text-xs text-[var(--text-muted)]">
-                Illustrative studio view representing manuscript care, pigments, and archival documentation practice.
+                Studio desk artwork representing manuscript care and pigment conservation; credited on
+                Acknowledgements.
               </figcaption>
             </figure>
-            <div className="mt-4 rounded-r-lg border-l-4 border-[var(--accent-bronze)] bg-[var(--accent-amber-bg)] px-5 py-4 text-sm text-[var(--text-ink)]">
+            <div className="mt-4 max-w-[75ch] rounded-r-lg border-l-4 border-[var(--accent-bronze)] bg-[var(--accent-amber-bg)] px-5 py-4 text-sm text-[var(--text-ink)]">
               {VERIFIED_PORTFOLIO.assfManuscriptPlaceholder.confirmationNote}
             </div>
           </section>
 
-          {/* 06. Vazhachal Forest Museum Project */}
+          {/* 06. Vazhachal Forest Museum */}
           <section
             id="vazhachal"
             tabIndex={-1}
             className="rounded-[14px] border border-emerald-600/20 bg-emerald-50/65 px-6 py-8 sm:px-10 sm:py-10"
           >
-            <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-emerald-900/10 pb-4">
-              <div>
-                <p className="text-xs font-semibold text-emerald-800">
-                  Flagship institutional planning project
-                </p>
-                <h2 className="gallery-h2 mt-1 text-black">
-                  Vazhachal Forest Museum &amp; Interpretation Centre
-                </h2>
-              </div>
-              <VerificationBadge status="verified" />
+            <div className="border-b border-emerald-900/10 pb-4">
+              <p className="text-xs font-semibold text-emerald-800">
+                Institutional planning project
+              </p>
+              <h2 className="gallery-h2 mt-1 text-black">Vazhachal Forest Museum</h2>
             </div>
 
-            <div className="mt-5 overflow-hidden rounded-[12px] border border-emerald-900/15">
-              <img
-                src="/images/hero-vazhachal-rainforest.jpg"
-                alt="Western Ghats monsoon forest interpretation context featuring rainforest canopy, misty waterfall, and wooden walkway"
-                width={960}
-                height={540}
-                loading="lazy"
-                className="aspect-[16/9] max-h-[300px] w-full object-cover"
-              />
-            </div>
+            <figure className="mt-5">
+              <div className="overflow-hidden rounded-[12px] border border-emerald-900/15">
+                <img
+                  src="/images/hero-vazhachal-rainforest.jpg"
+                  alt="Wooden walkway in a misty rainforest leading toward a waterfall"
+                  width={960}
+                  height={540}
+                  loading="lazy"
+                  className="aspect-[16/9] max-h-[300px] w-full object-cover"
+                />
+              </div>
+              <figcaption className="mt-2 text-xs text-[var(--text-muted)]">
+                Forest walkway artwork representing the Vazhachal Forest Museum planning project;
+                credited on Acknowledgements.
+              </figcaption>
+            </figure>
 
             {VERIFIED_PORTFOLIO.projects
               .filter((p) => p.id === "vazhachal-forest-museum")
               .map((project) => (
-                <div key={project.id} className="mt-5 space-y-3">
+                <div key={project.id} className="mt-5 max-w-[75ch] space-y-3">
                   <p className="text-sm font-medium text-[var(--accent-forest)]">
-                    {project.organisation} · {project.location} · {project.period}
+                    {project.organisation}, {project.location} ({project.period})
                   </p>
                   <p className="text-sm leading-relaxed text-[var(--text-ink)]">
                     {project.summary}
@@ -332,23 +323,25 @@ export default function PortfolioPage() {
             tabIndex={-1}
             className="border-t border-[var(--border-stone)] pt-10"
           >
-            <div className="flex flex-wrap items-baseline justify-between gap-3">
-              <h2 className="gallery-h2 text-[var(--text-ink)]">
-                Exhibition Projects, Workshops &amp; Outreach
-              </h2>
-              <VerificationBadge status="verified" />
-            </div>
+            <h2 className="gallery-h2 text-[var(--text-ink)]">
+              Exhibition projects, workshops and outreach
+            </h2>
 
-            <div className="mt-5 overflow-hidden rounded-[12px] border border-black/[0.08]">
-              <img
-                src="/images/heritage-museum-gallery.jpg"
-                alt="Illuminated museum exhibition gallery with terracotta and sapphire walls and artefact vitrines"
-                width={960}
-                height={540}
-                loading="lazy"
-                className="aspect-[16/9] max-h-[260px] w-full object-cover"
-              />
-            </div>
+            <figure className="mt-5">
+              <div className="overflow-hidden rounded-[12px] border border-black/[0.08]">
+                <img
+                  src="/images/heritage-museum-gallery.jpg"
+                  alt="Museum gallery interior with arched passages and illuminated display cases"
+                  width={960}
+                  height={540}
+                  loading="lazy"
+                  className="aspect-[16/9] max-h-[260px] w-full object-cover"
+                />
+              </div>
+              <figcaption className="mt-2 text-xs text-[var(--text-muted)]">
+                Museum exhibition gallery artwork; credited on Acknowledgements.
+              </figcaption>
+            </figure>
 
             <div className="mt-7 grid gap-8 md:grid-cols-2">
               {VERIFIED_PORTFOLIO.projects
@@ -365,7 +358,7 @@ export default function PortfolioPage() {
                       {project.title}
                     </h3>
                     <p className="mt-1 text-xs font-medium text-[var(--accent-forest)]">
-                      {project.organisation} · {project.location}
+                      {project.organisation}, {project.location}
                     </p>
                     <p className="mt-3 text-sm leading-relaxed text-[var(--text-muted)]">
                       {project.summary}
@@ -387,12 +380,12 @@ export default function PortfolioPage() {
             className="border-t border-[var(--border-stone)] pt-10"
           >
             <h2 className="gallery-h2 text-[var(--text-ink)]">
-              Publications, Dissertations &amp; Institutional Reports
+              Publications, dissertations and institutional reports
             </h2>
 
             <div className="mt-7 divide-y divide-[var(--border-stone)] border-y border-[var(--border-stone)]">
               {VERIFIED_PORTFOLIO.publications.map((pub) => (
-                <article key={pub.id} className="py-5">
+                <article key={pub.id} className="max-w-[75ch] py-5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <span className="text-xs font-medium text-[var(--accent-bronze)] tabular-nums">
                       {pub.yearOrStatus}
@@ -418,7 +411,7 @@ export default function PortfolioPage() {
             className="border-t border-[var(--border-stone)] pt-10"
           >
             <h2 className="gallery-h2 text-[var(--text-ink)]">
-              Photography &amp; Visual Documentation
+              Photography and visual documentation
             </h2>
 
             <div className="mt-7 grid gap-8 sm:grid-cols-2">
@@ -438,14 +431,14 @@ export default function PortfolioPage() {
                       <div className="relative aspect-[4/3] w-full">
                         <img
                           src="/images/kerala-monsoon-courtyard.jpg"
-                          alt="Atmospheric Kerala heritage courtyard study during twilight rain"
+                          alt="Traditional courtyard architecture under twilight rain awaiting fieldwork photographs"
                           width={520}
                           height={380}
                           loading="lazy"
                           className="h-full w-full object-cover opacity-55"
                         />
-                        <div className="absolute inset-0 flex items-center justify-center bg-black/45 p-5 text-center">
-                          <p className="rounded-lg bg-white/90 px-4 py-3 text-xs leading-relaxed font-medium text-slate-900 shadow-sm">
+                        <div className="absolute inset-0 flex items-end bg-black/45 p-4 text-left">
+                          <p className="rounded-lg bg-white/95 px-3.5 py-2.5 text-xs leading-relaxed font-medium text-slate-900 shadow-sm">
                             {item.subject}
                           </p>
                         </div>
@@ -470,16 +463,13 @@ export default function PortfolioPage() {
             tabIndex={-1}
             className="border-t border-[var(--border-stone)] pt-10"
           >
-            <div className="flex flex-wrap items-baseline justify-between gap-3">
-              <h2 className="gallery-h2 text-[var(--text-ink)]">
-                Skills, Achievements &amp; Languages
-              </h2>
-              <VerificationBadge status="verified" />
-            </div>
+            <h2 className="gallery-h2 text-[var(--text-ink)]">
+              Skills, achievements and languages
+            </h2>
 
             <div className="mt-6 border-l-2 border-[var(--accent-forest)] bg-[var(--bg-stone)] px-5 py-4">
-              <h3 className="text-xs font-semibold tracking-widest text-[var(--accent-bronze)] uppercase">
-                Verified Achievements
+              <h3 className="text-xs font-semibold text-[var(--accent-bronze)]">
+                Achievements
               </h3>
               <ul className="mt-2.5 list-disc space-y-1.5 pl-5 text-sm text-[var(--text-ink)]">
                 {VERIFIED_PORTFOLIO.achievements.map((ach) => (
@@ -502,8 +492,8 @@ export default function PortfolioPage() {
             </div>
 
             <div className="mt-7">
-              <h3 className="text-xs font-semibold tracking-widest text-[var(--accent-bronze)] uppercase">
-                Languages (CEFR Proficiency)
+              <h3 className="text-xs font-semibold text-[var(--accent-bronze)]">
+                Languages (CEFR proficiency)
               </h3>
               <div className="mt-3 flex flex-wrap gap-3">
                 {VERIFIED_PORTFOLIO.languages.map((lang) => (
@@ -525,58 +515,56 @@ export default function PortfolioPage() {
             tabIndex={-1}
             className="border-t border-[var(--border-stone)] pt-10"
           >
-            <div className="flex flex-wrap items-baseline justify-between gap-3">
-              <h2 className="gallery-h2 text-[var(--text-ink)]">
-                Downloadable CV &amp; Printable Dossier
-              </h2>
-              <VerificationBadge status={VERIFIED_PORTFOLIO.downloadableCv.verificationStatus} />
-            </div>
+            <h2 className="gallery-h2 text-[var(--text-ink)]">
+              Downloadable CV and printable profile
+            </h2>
 
-            <p className="mt-4 text-sm leading-relaxed text-[var(--text-muted)]">
-              Preview the complete verified dossier or print and save a clean archival PDF directly
-              from your browser.
+            <p className="mt-4 max-w-[75ch] text-sm leading-relaxed text-[var(--text-muted)]">
+              Preview the complete curriculum vitae or print and save a clean PDF copy directly from
+              your browser.
             </p>
-            <div className="mt-4 border-l-2 border-[var(--accent-bronze)] bg-[var(--accent-amber-bg)] px-5 py-3 text-xs text-[var(--text-ink)]">
+            <div className="mt-4 max-w-[75ch] border-l-2 border-[var(--accent-bronze)] bg-[var(--accent-amber-bg)] px-5 py-3 text-xs text-[var(--text-ink)]">
               {VERIFIED_PORTFOLIO.downloadableCv.placeholderNote}
             </div>
             <div className="no-print mt-5">
-              <CvDossierModal triggerLabel="Open & Print / Save CV as PDF" />
+              <CvDossierModal triggerLabel="Open and print or save CV as PDF" />
             </div>
           </section>
 
-          {/* 12. Professional Contact */}
+          {/* 12. Contact */}
           <section
             id="contact"
             tabIndex={-1}
             className="rounded-[12px] border border-black/[0.05] bg-[#f5f5f5] px-6 py-8 sm:px-10 sm:py-10"
           >
-            <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-black/[0.08] pb-4">
-              <h2 className="gallery-h2 text-black">Professional Contact</h2>
-              <VerificationBadge status="verified" />
+            <div className="border-b border-black/[0.08] pb-4">
+              <h2 className="gallery-h2 text-black">Contact</h2>
             </div>
 
             <div className="mt-6 grid gap-8 sm:grid-cols-2">
               <div>
-                <p className="text-xs font-medium text-[#6e6e6e]">Direct Email</p>
+                <p className="text-xs font-medium text-[#6e6e6e]">Direct email</p>
                 <p className="mt-2 text-base font-medium text-black">
-                  {VERIFIED_PORTFOLIO.contact.email}
+                  <a href={`mailto:${VERIFIED_PORTFOLIO.contact.email}`} className="underline">
+                    {VERIFIED_PORTFOLIO.contact.email}
+                  </a>
                 </p>
                 <div className="no-print mt-4 flex flex-wrap gap-3">
                   <a
                     href={`mailto:${VERIFIED_PORTFOLIO.contact.email}`}
                     className="rounded-[10px] bg-black px-4 py-2 text-xs font-medium text-white transition hover:bg-black/80"
                   >
-                    Send Email
+                    Send email
                   </a>
                   <ContactCopyAction
                     value={VERIFIED_PORTFOLIO.contact.email}
-                    label="Copy Email"
+                    label="Copy email"
                   />
                 </div>
               </div>
 
               <div>
-                <p className="text-xs font-medium text-[#6e6e6e]">Telephone &amp; Location</p>
+                <p className="text-xs font-medium text-[#6e6e6e]">Telephone and location</p>
                 <p className="mt-2 text-base font-medium text-[var(--text-ink)] tabular-nums">
                   <a href={`tel:${VERIFIED_PORTFOLIO.contact.phone.replace(/\s+/g, "")}`}>
                     {VERIFIED_PORTFOLIO.contact.phone}
@@ -595,7 +583,7 @@ export default function PortfolioPage() {
                 rel="noopener noreferrer"
                 className="text-[var(--text-ink)] underline decoration-[var(--accent-bronze)] underline-offset-4 hover:text-[var(--accent-bronze)]"
               >
-                LinkedIn · akhiltjmuseologist
+                LinkedIn profile for Akhil T J
               </a>
               <a
                 href={VERIFIED_PORTFOLIO.contact.instagramUrl}
@@ -603,7 +591,7 @@ export default function PortfolioPage() {
                 rel="noopener noreferrer"
                 className="text-[var(--text-ink)] underline decoration-[var(--accent-bronze)] underline-offset-4 hover:text-[var(--accent-bronze)]"
               >
-                Instagram · {VERIFIED_PORTFOLIO.contact.instagramHandle}
+                Instagram account {VERIFIED_PORTFOLIO.contact.instagramHandle}
               </a>
             </div>
           </section>

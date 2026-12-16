@@ -53,7 +53,7 @@ export function BuilderActionsBar({
           ) : (
             <Copy size={14} aria-hidden="true" />
           )}
-          <span>{copied ? "Copied Text" : "Copy Text"}</span>
+          <span>{copied ? "Copied text" : "Copy text"}</span>
         </button>
 
         <button
@@ -72,7 +72,7 @@ export function BuilderActionsBar({
           className="inline-flex min-h-[42px] items-center gap-1.5 rounded-[10px] border border-black/15 bg-white px-4 py-2 text-xs font-medium text-black hover:border-black disabled:opacity-50"
         >
           <Save size={14} aria-hidden="true" />
-          <span>{saving ? "Saving..." : "Save Draft"}</span>
+          <span>{saving ? "Saving..." : "Save draft"}</span>
         </button>
 
         <button
