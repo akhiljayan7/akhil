@@ -92,7 +92,7 @@ export function CvBuilderClient() {
     } catch {
       // Offline / guest fallback
     }
-    return "Draft saved in browser storage. Sign in under Saved Jobs & Alerts to sync to cloud.";
+    return "Draft saved in browser storage. Sign in under Job alerts to sync to your account.";
   };
 
   return (
@@ -465,7 +465,7 @@ export function CvBuilderClient() {
         <div className="space-y-4 lg:sticky lg:top-24 lg:col-span-7">
           <div className="no-print flex flex-wrap items-center justify-between gap-3 rounded-[12px] border border-black/[0.06] bg-[#f5f5f5] px-4 py-3">
             <span className="text-xs font-medium text-black">
-              Live preview · {currentMeta.shortLabel}
+              Live preview, {currentMeta.shortLabel}
             </span>
             <BuilderActionsBar
               getPlainText={() => formatCvAsPlainText(variant, doc)}

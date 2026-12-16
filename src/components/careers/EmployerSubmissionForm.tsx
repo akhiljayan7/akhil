@@ -8,6 +8,7 @@ import {
   OPPORTUNITY_TYPES,
   WORKPLACE_OPTIONS,
 } from "@/lib/careers/validation";
+import { PUBLIC_FEATURE_FLAGS } from "@/lib/feature-flags";
 
 interface SubmissionResult {
   ok: boolean;
@@ -558,17 +559,19 @@ export function EmployerSubmissionForm() {
       </div>
 
       <div className="mt-6 space-y-3 border-t border-[var(--border-stone)] pt-5 text-sm">
-        <label className="flex cursor-pointer items-start gap-2.5">
-          <input
-            type="checkbox"
-            name="wantsSponsoredUpgrade"
-            className="mt-1 h-4 w-4 shrink-0 accent-[var(--accent-forest)]"
-          />
-          <span>
-            Request information about <strong>Sponsored Opportunity Promotion</strong> (clearly
-            labelled in the directory; subject to moderation approval).
-          </span>
-        </label>
+        {PUBLIC_FEATURE_FLAGS.showAdsAndSponsors ? (
+          <label className="flex cursor-pointer items-start gap-2.5">
+            <input
+              type="checkbox"
+              name="wantsSponsoredUpgrade"
+              className="mt-1 h-4 w-4 shrink-0 accent-[var(--accent-forest)]"
+            />
+            <span>
+              Request information about <strong>Sponsored Opportunity Promotion</strong> (clearly
+              labelled in the directory; subject to moderation approval).
+            </span>
+          </label>
+        ) : null}
 
         <div>
           <label className="flex cursor-pointer items-start gap-2.5">

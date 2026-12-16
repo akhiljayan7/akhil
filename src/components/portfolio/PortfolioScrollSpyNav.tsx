@@ -65,8 +65,8 @@ export function PortfolioScrollSpyNav({ sections }: PortfolioScrollSpyNavProps) 
       aria-label="Portfolio sections"
       className="portfolio-scrollspy colourful-card no-print sticky top-24 hidden space-y-1 rounded-[16px] p-4 lg:block"
     >
-      <p className="mb-3 text-xs font-semibold tracking-widest text-[var(--accent-bronze)] uppercase">
-        Catalogue Index
+      <p className="mb-3 text-xs font-semibold text-[var(--accent-bronze)]">
+        Portfolio sections
       </p>
       {sections.map((sec) => (
         <a

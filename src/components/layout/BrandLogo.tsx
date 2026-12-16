@@ -7,7 +7,7 @@ export function BrandMark({ size = 40, className = "" }: BrandMarkProps) {
   return (
     <img
       src="/icon.svg"
-      alt="akhiltj.in — ATJ Brand Logo"
+      alt="Akhil T J, home"
       width={size}
       height={size}
       className={`shrink-0 rounded-[25%] shadow-xs ${className}`}

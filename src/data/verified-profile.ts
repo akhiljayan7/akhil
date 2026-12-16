@@ -27,17 +27,17 @@ export const VERIFIED_PORTFOLIO: VerifiedPortfolioProfile = {
   downloadableCv: {
     pdfPublicPath: null,
     placeholderNote:
-      "Verified against Akhil T J's official 2-page PDF CV (updated 2026). Use 'Inspect & Print CV Dossier' above to save or print a clean PDF copy.",
+      "Prepared from Akhil T J's 2-page PDF CV (updated 2026). Use the printable CV preview above to save or print a PDF copy.",
     verificationStatus: "verified",
   },
   education: [
     {
       id: "ma-museology",
       degree: "MA Museology",
-      period: "Jun 2024 – Apr 2026",
+      period: "June 2024 to April 2026",
       institution: "Sree Sankaracharya University of Sanskrit (Centre for Museum Studies)",
       location: "Kalady, Kerala",
-      gradeOrRank: "6th position in programme · Grade A-",
+      gradeOrRank: "MA Museology, 6th position (Grade A-)",
       thesisTitle:
         "From Theory to Practice: The Emergence of Professional Pathways and Employability in Contemporary Heritage Practices.",
       highlights: [
@@ -49,7 +49,7 @@ export const VERIFIED_PORTFOLIO: VerifiedPortfolioProfile = {
     {
       id: "ba-history",
       degree: "BA History",
-      period: "Aug 2020 – Mar 2023",
+      period: "August 2020 to March 2023",
       institution: "Mahatma Gandhi University",
       location: "Kottayam, Kerala",
       gradeOrRank: "Grade B+",
@@ -65,7 +65,7 @@ export const VERIFIED_PORTFOLIO: VerifiedPortfolioProfile = {
     {
       id: "pama-research-associate",
       role: "Research Associate (Freelance)",
-      period: "Oct 2026 – Present",
+      period: "October 2026 to present",
       organisation:
         "PAMA Institute for the Advancement of Transdisciplinary Archaeological Sciences",
       location: "Ernakulam, Kerala",
@@ -78,8 +78,8 @@ export const VERIFIED_PORTFOLIO: VerifiedPortfolioProfile = {
     },
     {
       id: "assf-conservation-intern",
-      role: "Project Intern – Art Conservation",
-      period: "Jul 2026 – Present",
+      role: "Project Intern, Art Conservation",
+      period: "July 2026 to present",
       organisation: "Acharya Shanti Sagar Foundation (ASSF)",
       location: "Bengaluru, Karnataka",
       sector: "heritage_conservation",
@@ -93,7 +93,7 @@ export const VERIFIED_PORTFOLIO: VerifiedPortfolioProfile = {
     {
       id: "deccan-college-intern",
       role: "Museum Intern",
-      period: "Jan 2025 – Feb 2025",
+      period: "January 2025 to February 2025",
       organisation: "Deccan College Archaeology Museum",
       location: "Pune, Maharashtra",
       sector: "museum_archaeology",
@@ -105,8 +105,8 @@ export const VERIFIED_PORTFOLIO: VerifiedPortfolioProfile = {
     },
     {
       id: "indusind-sales-intern",
-      role: "Sales & Marketing Intern",
-      period: "Aug 2026 – Sep 2026",
+      role: "Sales and Marketing Intern",
+      period: "August 2026 to September 2026",
       organisation: "IndusInd Bank",
       location: "Chalakudy, Kerala",
       sector: "technical_commercial",
@@ -118,7 +118,7 @@ export const VERIFIED_PORTFOLIO: VerifiedPortfolioProfile = {
     {
       id: "seagull-technical-associate",
       role: "Technical Associate (Freelance)",
-      period: "Jun 2020 – Present",
+      period: "June 2020 to present",
       organisation: "Seagull Security Systems & Networking",
       location: "Thrissur, Kerala",
       sector: "technical_commercial",
@@ -130,7 +130,7 @@ export const VERIFIED_PORTFOLIO: VerifiedPortfolioProfile = {
     {
       id: "incheon-kia-cs",
       role: "Customer Service Executive",
-      period: "Oct 2023 – Jan 2024",
+      period: "October 2023 to January 2024",
       organisation: "Incheon Kia",
       location: "Aluva, Kerala",
       sector: "technical_commercial",
@@ -142,7 +142,7 @@ export const VERIFIED_PORTFOLIO: VerifiedPortfolioProfile = {
     {
       id: "allset-bpo-cs",
       role: "Customer Care Executive",
-      period: "May 2023 – Sep 2023",
+      period: "May 2023 to September 2023",
       organisation: "Allset Business Solutions (BPO)",
       location: "Chennai, Tamil Nadu",
       sector: "technical_commercial",
@@ -155,7 +155,7 @@ export const VERIFIED_PORTFOLIO: VerifiedPortfolioProfile = {
     {
       id: "zomato-delivery",
       role: "Delivery Partner (Part-time)",
-      period: "Jul 2020 – Jan 2025",
+      period: "July 2020 to January 2025",
       organisation: "Zomato",
       location: "Chalakudy, Kerala",
       sector: "technical_commercial",
@@ -167,31 +167,31 @@ export const VERIFIED_PORTFOLIO: VerifiedPortfolioProfile = {
   ],
   assfManuscriptPlaceholder: {
     verifiedRoleSummary:
-      "Project Intern – Art Conservation at Acharya Shanti Sagar Foundation, Bengaluru (Jul 2026 – Present), alongside verified conservation competency across paintings, paper and manuscripts.",
+      "Project Intern in Art Conservation at Acharya Shanti Sagar Foundation (ASSF), Bengaluru (July 2026 to present), with conservation practice across paintings, paper and manuscripts.",
     confirmationNote:
-      "Optional Showcase Slot: Specific ASSF manuscript collection details, script/material types, and conservation case-study plates can be added here whenever approved for public release.",
+      "Pending confirmation: specific ASSF manuscript collection details, script types, and approved case-study photographs will be published here once cleared.",
     verificationStatus: "placeholder_needs_confirmation",
   },
   projects: [
     {
       id: "vazhachal-forest-museum",
-      title: "Vazhachal Forest Museum & Interpretation Centre",
+      title: "Vazhachal Forest Museum",
       period: "Ongoing",
       organisation: "Vazhachal Forest Division",
       location: "Thrissur District, Kerala",
       category: "museum_project",
       summary:
-        "Took over the project to convert an Information Centre into a natural history museum with nine volunteers.",
+        "Took over the project to convert an information centre into a natural history museum with nine volunteers.",
       highlights: [
-        "Produced the project proposal and a 20-chapter Detailed Project Report (exhibit programming, biophilic design, AV systems, revenue framework and phased implementation).",
+        "Produced the project proposal and a 20-chapter detailed project report (DPR) covering exhibit programming, biophilic design, audiovisual systems, revenue framework and phased implementation.",
         "Seeking departmental approval for the project from the Range Officer, Charpa Range.",
       ],
       verificationStatus: "verified",
     },
     {
       id: "evolution-early-human-exhibition",
-      title: "Academic Exhibition: Evolution of Early Human Technology & Culture",
-      period: "Jun 2025 – Jan 2026",
+      title: "Academic Exhibition: Evolution of Early Human Technology and Culture",
+      period: "June 2025 to January 2026",
       organisation: "Sree Sankaracharya University of Sanskrit (Centre for Museum Studies)",
       location: "Kalady, Kerala",
       category: "exhibition",
@@ -204,8 +204,8 @@ export const VERIFIED_PORTFOLIO: VerifiedPortfolioProfile = {
     },
     {
       id: "utuppum-utalum-exhibition",
-      title: "Exhibition Lead – Uṭuppum Uṭalum: Dressed-Up Bodies in Kerala",
-      period: "Dec 2024 – Mar 2025",
+      title: "Exhibition Lead: Uṭuppum Uṭalum (Dressed-Up Bodies in Kerala)",
+      period: "December 2024 to March 2025",
       organisation: "Sree Sankaracharya University of Sanskrit (Centre for Museum Studies)",
       location: "Kalady, Kerala",
       category: "exhibition",
@@ -219,8 +219,8 @@ export const VERIFIED_PORTFOLIO: VerifiedPortfolioProfile = {
     },
     {
       id: "university-museum-workshop",
-      title: 'National Level Workshop – "Crafting the Ideas of University Museum"',
-      period: "22–23 Jan 2026",
+      title: 'National Level Workshop: "Crafting the Ideas of University Museum"',
+      period: "22 to 23 January 2026",
       organisation: "Sree Sankaracharya University of Sanskrit (Centre for Museum Studies)",
       location: "Kalady, Kerala",
       category: "workshop",
@@ -233,10 +233,10 @@ export const VERIFIED_PORTFOLIO: VerifiedPortfolioProfile = {
     },
     {
       id: "museoexplorer-digital",
-      title: "Content Creator – Digital Museum Content (@museoexplorer.in)",
+      title: "Content Creator: Digital Museum Content (@museoexplorer.in)",
       period: "Ongoing",
       organisation: "@museoexplorer.in",
-      location: "Digital / Public Outreach",
+      location: "Digital and public outreach",
       category: "digital_outreach",
       summary:
         "Create museum-focused educational content, including short-form reels and YouTube videos, to raise public awareness of heritage.",
@@ -254,17 +254,17 @@ export const VERIFIED_PORTFOLIO: VerifiedPortfolioProfile = {
       kind: "report_dissertation",
       venueOrContext: "MA Museology Dissertation, Sree Sankaracharya University of Sanskrit",
       yearOrStatus: "2026",
-      note: "Verified academic dissertation title.",
+      note: "Master's dissertation title completed during MA Museology.",
       verificationStatus: "verified",
     },
     {
       id: "pub-vazhachal-dpr",
       title:
-        "Vazhachal Forest Museum & Interpretation Centre — 20-Chapter Detailed Project Report",
+        "Vazhachal Forest Museum 20-chapter detailed project report (DPR)",
       kind: "report_dissertation",
       venueOrContext: "Vazhachal Forest Division, Thrissur District",
-      yearOrStatus: "Ongoing / Institutional Proposal",
-      note: "Verified institutional report prepared for Charpa Range.",
+      yearOrStatus: "Ongoing proposal",
+      note: "Institutional planning report prepared for Charpa Range.",
       verificationStatus: "verified",
     },
     {
@@ -274,16 +274,16 @@ export const VERIFIED_PORTFOLIO: VerifiedPortfolioProfile = {
       kind: "report_dissertation",
       venueOrContext: "BA History Undergraduate Project, Mahatma Gandhi University",
       yearOrStatus: "2023",
-      note: "Verified undergraduate project record.",
+      note: "Undergraduate historical project report.",
       verificationStatus: "verified",
     },
     {
       id: "pub-placeholder-articles",
-      title: "Additional Published Articles, Essays & Exhibition Catalogues",
+      title: "Additional Published Articles, Essays and Exhibition Catalogues",
       kind: "journal_article",
       venueOrContext: "Peer-reviewed journals, edited volumes, or gallery catalogues",
-      yearOrStatus: "Optional archive addition",
-      note: "Space reserved for future bibliographic citations, DOIs, or PDF links.",
+      yearOrStatus: "Pending addition",
+      note: "Space reserved for bibliographic citations, DOIs, or PDF links once confirmed.",
       verificationStatus: "placeholder_needs_confirmation",
     },
   ],
@@ -291,16 +291,16 @@ export const VERIFIED_PORTFOLIO: VerifiedPortfolioProfile = {
     {
       id: "photo-portrait-icom",
       title: "27th ICOM General Conference Portrait",
-      location: "Dubai World Trade Centre, UAE",
-      subject: "Verified conference portrait (akhil-portrait.jpg)",
+      location: "Dubai World Trade Centre, United Arab Emirates",
+      subject: "Conference portrait of Akhil T J",
       imageSrc: "/images/akhil-portrait.jpg",
       verificationStatus: "verified",
     },
     {
       id: "photo-gallery-placeholder",
-      title: "Museum, Fieldwork & Conservation Photography Series",
-      location: "Kerala / Pune / Bengaluru",
-      subject: "Optional showcase frame for field, exhibition, and conservation photographs.",
+      title: "Museum, Fieldwork and Conservation Photography Series",
+      location: "Kerala, Pune and Bengaluru",
+      subject: "Placeholder awaiting original fieldwork, exhibition and conservation photographs from Akhil T J.",
       imageSrc: null,
       verificationStatus: "placeholder_needs_confirmation",
     },
@@ -377,18 +377,18 @@ export const VERIFIED_PORTFOLIO: VerifiedPortfolioProfile = {
     },
   ],
   achievements: [
-    "Secured 6th position in MA Museology (Grade A-), Sree Sankaracharya University of Sanskrit, Kalady (2024–2026).",
-    "Individual Member of the International Council of Museums (ICOM) (Feb 2025 – Present).",
-    "Attended the 27th ICOM General Conference at Dubai World Trade Centre, UAE (11–17 Nov 2025) — inaugural MEASA General Conference.",
-    "Authored 20-chapter Detailed Project Report for the Vazhachal Forest Museum & Interpretation Centre.",
+    "MA Museology, 6th position (Grade A-), Sree Sankaracharya University of Sanskrit, Kalady (2024 to 2026).",
+    "Individual Member of the International Council of Museums (ICOM) (February 2025 to present).",
+    "Attended the 27th ICOM General Conference at Dubai World Trade Centre, UAE (11 to 17 November 2025), inaugural MEASA General Conference.",
+    "Authored 20-chapter detailed project report (DPR) for the Vazhachal Forest Museum.",
   ],
   memberships: [
     {
       id: "icom-conference-2025",
       title: "27th ICOM General Conference Attendee",
-      period: "11–17 Nov 2025",
+      period: "11 to 17 November 2025",
       organisation: "International Council of Museums (ICOM)",
-      location: "Dubai World Trade Centre, UAE",
+      location: "Dubai World Trade Centre, United Arab Emirates",
       summary:
         'Attended the conference on "The Future of Museums in Rapidly Changing Communities", the inaugural ICOM General Conference in the Middle East, Africa, and South Asia (MEASA) region.',
       verificationStatus: "verified",
@@ -396,7 +396,7 @@ export const VERIFIED_PORTFOLIO: VerifiedPortfolioProfile = {
     {
       id: "icom-member",
       title: "Individual Member",
-      period: "Feb 2025 – Present",
+      period: "February 2025 to present",
       organisation: "International Council of Museums (ICOM)",
       summary:
         "Networked with museum professionals and shared information within the international ICOM community.",
@@ -405,7 +405,7 @@ export const VERIFIED_PORTFOLIO: VerifiedPortfolioProfile = {
     {
       id: "nss-volunteer",
       title: "Student Volunteer",
-      period: "Jun 2018 – Present",
+      period: "June 2018 to present",
       organisation: "National Service Scheme (NSS)",
       summary:
         "Volunteer in community-service activities, including regular and virtual NSS camps.",

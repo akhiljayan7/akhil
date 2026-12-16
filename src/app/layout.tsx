@@ -15,11 +15,11 @@ export const metadata: Metadata = {
     canonical: "./",
   },
   title: {
-    default: "Akhil T J — Museologist & International Heritage Careers | akhiltj.in",
-    template: "%s | akhiltj.in",
+    default: "Akhil T J — Museologist and heritage professional",
+    template: "%s | Akhil T J",
   },
   description:
-    "Official digital platform of Akhil Thattaruparambil Jayan — personal museology, conservation, and exhibition portfolio alongside an international heritage and museum careers directory.",
+    "Portfolio of Akhil T J, museologist and heritage professional, with heritage job listings and free CV and cover-letter tools.",
   icons: {
     icon: [
       { url: "/icon.svg", type: "image/svg+xml" },
@@ -30,24 +30,24 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: SITE_URL,
-    siteName: "Akhil T J Digital Platform",
-    title: "Akhil T J — Museologist & International Heritage Careers",
+    siteName: "Akhil Thattaruparambil Jayan",
+    title: "Akhil T J — Museologist and heritage professional",
     description:
-      "Personal museology portfolio and international recruitment platform for museums, archaeology, conservation, archives, and cultural heritage.",
+      "Portfolio of Akhil Thattaruparambil Jayan (Akhil T J), with heritage job listings and free CV and cover-letter tools.",
     images: [
       {
         url: "/images/akhiltj-mark.png",
         width: 512,
         height: 512,
-        alt: "akhiltj.in — ATJ Brand Logo",
+        alt: "Akhil T J emblem",
       },
     ],
   },
   twitter: {
     card: "summary",
-    title: "Akhil T J — Museologist & International Heritage Careers",
+    title: "Akhil T J — Museologist and heritage professional",
     description:
-      "Official museology portfolio and international museum & heritage careers platform on akhiltj.in.",
+      "Portfolio of Akhil Thattaruparambil Jayan (Akhil T J), with heritage job listings and free CV and cover-letter tools.",
     images: ["/images/akhiltj-mark.png"],
   },
 };
@@ -57,13 +57,20 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const lastUpdatedLabel = new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date());
+
   const atmosphere = await getAtmosphereDefaults();
   const structuredData = [
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
       name: "Akhil T J",
-      alternateName: "Akhil T J Digital Platform",
+      alternateName: "Akhil Thattaruparambil Jayan",
       url: SITE_URL,
       potentialAction: {
         "@type": "SearchAction",
@@ -78,7 +85,11 @@ export default async function RootLayout({
       alternateName: VERIFIED_PORTFOLIO.shortName,
       url: `${SITE_URL}${ROUTES.portfolio}`,
       image: `${SITE_URL}${VERIFIED_PORTFOLIO.portraitImage}`,
-      jobTitle: "Museologist & Heritage Professional",
+      jobTitle: "Museologist and heritage professional",
+      alumniOf: VERIFIED_PORTFOLIO.education.map((edu) => ({
+        "@type": "CollegeOrUniversity",
+        name: edu.institution,
+      })),
       memberOf: {
         "@type": "Organization",
         name: "International Council of Museums (ICOM)",
@@ -108,7 +119,7 @@ export default async function RootLayout({
           <div id="main-content" className="relative z-10 flex-1">
             {children}
           </div>
-          <SiteFooter />
+          <SiteFooter lastUpdatedLabel={lastUpdatedLabel} />
         </AtmosphereProvider>
       </body>
     </html>

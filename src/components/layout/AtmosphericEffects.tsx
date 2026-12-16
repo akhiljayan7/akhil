@@ -39,11 +39,11 @@ export const WEATHER_OPTIONS: ReadonlyArray<{
   label: string;
   shortLabel: string;
 }> = [
-  { id: "rain", label: "Monsoon Rain", shortLabel: "Rain" },
-  { id: "snow", label: "Winter Snow", shortLabel: "Snow" },
-  { id: "petals", label: "Blossoms & Leaves", shortLabel: "Leaves" },
-  { id: "fireflies", label: "Festival Fireflies", shortLabel: "Fireflies" },
-  { id: "off", label: "Off (Calm)", shortLabel: "Off" },
+  { id: "rain", label: "Background effect: rain", shortLabel: "Background effect: rain" },
+  { id: "snow", label: "Background effect: snow", shortLabel: "Background effect: snow" },
+  { id: "petals", label: "Background effect: leaves", shortLabel: "Background effect: leaves" },
+  { id: "fireflies", label: "Background effect: fireflies", shortLabel: "Background effect: fireflies" },
+  { id: "off", label: "Background effect: off", shortLabel: "Background effect: off" },
 ];
 
 export const PALETTE_OPTIONS: ReadonlyArray<{
@@ -605,7 +605,7 @@ function AtmosphereFloatingDock({
   const isPaused = effect === "off";
 
   return (
-    <div className="no-print fixed bottom-5 left-[78px] z-40">
+    <div className="no-print fixed bottom-[76px] left-5 z-40 md:bottom-5 md:left-[156px]">
       {open ? (
         <section
           aria-label="Scene colors and weather animations"
@@ -613,7 +613,7 @@ function AtmosphereFloatingDock({
         >
           <div className="flex items-center justify-between border-b border-black/[0.08] pb-2">
             <p className="text-xs font-bold tracking-[-0.01em] text-black">
-              Scene &amp; Weather Effects
+              Scene and weather effects
             </p>
             <button
               type="button"
@@ -651,7 +651,7 @@ function AtmosphereFloatingDock({
           </div>
 
           <div className="mt-3 border-t border-black/[0.08] pt-2.5">
-            <p className="text-[11px] font-semibold text-[#475569]">Colourful Backdrop</p>
+            <p className="text-[11px] font-semibold text-[#475569]">Colourful backdrop</p>
             <div className="mt-1.5 grid grid-cols-2 gap-1.5">
               {PALETTE_OPTIONS.map((item) => {
                 const active = palette === item.id;

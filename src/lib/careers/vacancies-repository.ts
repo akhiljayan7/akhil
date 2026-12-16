@@ -226,47 +226,63 @@ export async function searchVacancies(
     };
   }
 
-  const offset = (params.page - 1) * params.pageSize;
-  const [searchRes, facetsRes] = await Promise.all([
-    supabase.rpc("search_published_vacancies", {
-      p_query: params.q || null,
-      p_category_slug: params.category,
-      p_opportunity_type: params.type,
-      p_country: params.country || null,
-      p_workplace_type: params.workplace,
-      p_deadline_mode: params.deadline,
-      p_sort_by: params.sort,
-      p_limit: params.pageSize,
-      p_offset: offset,
-    }),
-    supabase.rpc("get_published_vacancy_facets"),
-  ]);
+  try {
+    const offset = (params.page - 1) * params.pageSize;
+    const [searchRes, facetsRes] = await Promise.all([
+      supabase.rpc("search_published_vacancies", {
+        p_query: params.q || null,
+        p_category_slug: params.category,
+        p_opportunity_type: params.type,
+        p_country: params.country || null,
+        p_workplace_type: params.workplace,
+        p_deadline_mode: params.deadline,
+        p_sort_by: params.sort,
+        p_limit: params.pageSize,
+        p_offset: offset,
+      }),
+      supabase.rpc("get_published_vacancy_facets"),
+    ]);
 
-  if (searchRes.error) {
-    throw new Error(`Vacancy search failed: ${searchRes.error.message}`);
+    if (searchRes.error) {
+      throw new Error(`Vacancy search failed: ${searchRes.error.message}`);
+    }
+
+    const rows = (searchRes.data ?? []) as Array<VacancyWithRelations & { total_count?: number }>;
+    const total = rows.length > 0 ? Number(rows[0]?.total_count ?? rows.length) : 0;
+    const totalPages = Math.max(1, Math.ceil(total / params.pageSize));
+    const facetsRaw = (facetsRes.data ?? {}) as {
+      countries?: Array<{ country: string; total: number }>;
+      opportunity_types?: Array<{ opportunity_type: string; total: number }>;
+    };
+
+    return {
+      vacancies: rows,
+      total,
+      page: params.page,
+      pageSize: params.pageSize,
+      totalPages,
+      facets: {
+        countries: facetsRaw.countries ?? [],
+        opportunityTypes: facetsRaw.opportunity_types ?? [],
+        categories: HERITAGE_CAREER_CATEGORIES,
+      },
+      source: "supabase",
+    };
+  } catch {
+    return {
+      vacancies: [],
+      total: 0,
+      page: params.page,
+      pageSize: params.pageSize,
+      totalPages: 1,
+      facets: {
+        countries: [],
+        opportunityTypes: [],
+        categories: HERITAGE_CAREER_CATEGORIES,
+      },
+      source: "unconfigured",
+    };
   }
-
-  const rows = (searchRes.data ?? []) as Array<VacancyWithRelations & { total_count?: number }>;
-  const total = rows.length > 0 ? Number(rows[0]?.total_count ?? rows.length) : 0;
-  const totalPages = Math.max(1, Math.ceil(total / params.pageSize));
-  const facetsRaw = (facetsRes.data ?? {}) as {
-    countries?: Array<{ country: string; total: number }>;
-    opportunity_types?: Array<{ opportunity_type: string; total: number }>;
-  };
-
-  return {
-    vacancies: rows,
-    total,
-    page: params.page,
-    pageSize: params.pageSize,
-    totalPages,
-    facets: {
-      countries: facetsRaw.countries ?? [],
-      opportunityTypes: facetsRaw.opportunity_types ?? [],
-      categories: HERITAGE_CAREER_CATEGORIES,
-    },
-    source: "supabase",
-  };
 }
 
 export async function getPublishedVacancyBySlug(
@@ -278,32 +294,36 @@ export async function getPublishedVacancyBySlug(
   const supabase = getAnonSupabaseClient();
   if (!supabase) return null;
 
-  const { data, error } = await supabase
-    .from("vacancies")
-    .select(
+  try {
+    const { data, error } = await supabase
+      .from("vacancies")
+      .select(
+        `
+        *,
+        career_categories ( slug, name ),
+        institutions ( name, is_verified, website_url )
       `
-      *,
-      career_categories ( slug, name ),
-      institutions ( name, is_verified, website_url )
-    `
-    )
-    .eq("slug", cleanSlug)
-    .eq("status", "published")
-    .maybeSingle();
+      )
+      .eq("slug", cleanSlug)
+      .eq("status", "published")
+      .maybeSingle();
 
-  if (error || !data) return null;
+    if (error || !data) return null;
 
-  const category = data.career_categories as { slug?: string; name?: string } | null;
-  const institution = data.institutions as {
-    name?: string;
-    is_verified?: boolean;
-  } | null;
+    const category = data.career_categories as { slug?: string; name?: string } | null;
+    const institution = data.institutions as {
+      name?: string;
+      is_verified?: boolean;
+    } | null;
 
-  return {
-    ...(data as VacancyWithRelations),
-    category_slug: category?.slug,
-    category_name: category?.name,
-    institution_name: institution?.name ?? data.institution_name_override ?? undefined,
-    institution_verified: institution?.is_verified ?? false,
-  };
+    return {
+      ...(data as VacancyWithRelations),
+      category_slug: category?.slug,
+      category_name: category?.name,
+      institution_name: institution?.name ?? data.institution_name_override ?? undefined,
+      institution_verified: institution?.is_verified ?? false,
+    };
+  } catch {
+    return null;
+  }
 }

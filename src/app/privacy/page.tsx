@@ -4,129 +4,105 @@ import { VERIFIED_PORTFOLIO } from "@/data/verified-profile";
 import { ROUTES } from "@/lib/routes";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy",
+  title: { absolute: "Privacy policy | Akhil T J" },
   description:
-    "How akhiltj.in handles personal data, candidate alert subscriptions, employer vacancy submissions, client-side CV tools, cookies, and Google AdSense disclosures.",
+    "How Akhil T J handles candidate job alerts, submitted job notices, browser CV tools, and contact correspondence.",
 };
 
 export default function PrivacyPolicyPage() {
   return (
-    <main className="mx-auto max-w-4xl px-5 py-10 sm:px-10 sm:py-14">
-      <header className="colourful-card rounded-[16px] p-6 sm:p-8">
-        <p className="text-xs font-medium tracking-[0.04em] text-[#6e6e6e] uppercase">
-          Effective 2026 · akhiltj.in
+    <main className="mx-auto max-w-4xl px-5 py-10 text-left sm:px-10 sm:py-14">
+      <header className="colourful-card max-w-[75ch] rounded-[16px] p-6 sm:p-8">
+        <p className="text-xs font-medium text-[#6e6e6e]">
+          Effective 2026
         </p>
-        <h1 className="gallery-display mt-2 text-[var(--text-ink)]">Privacy Policy</h1>
+        <h1 className="gallery-display mt-2 text-[var(--text-ink)]">Privacy policy</h1>
         <p className="mt-3 text-base leading-relaxed text-[var(--text-muted)]">
-          This Privacy Policy explains how <strong>akhiltj.in</strong>, operated by{" "}
-          <strong>{VERIFIED_PORTFOLIO.fullName}</strong> (Akhil T J), collects, uses, and protects
-          information when you browse the portfolio, search heritage opportunities, use the CV and
-          application letter builders, or submit institutional opportunities.
+          This Privacy policy explains how <strong>Akhil T J</strong> collects, uses, and protects
+          information when you browse the portfolio, search heritage jobs, use the CV and letter
+          tools, or submit a job listing.
         </p>
       </header>
 
-      <div className="mt-8 space-y-5">
+      <div className="mt-8 max-w-[75ch] space-y-5">
         <section className="colourful-card rounded-[16px] p-6">
           <h2 className="font-editorial text-xl font-bold text-[var(--text-ink)]">
-            1. Information We Collect Voluntarily
+            1. Information we collect voluntarily
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-            You may browse our portfolio and careers directory without creating an account. We only
-            process personal information when you actively provide it, including:
+            You may browse the portfolio and job board without creating an account. Personal
+            information is collected only when you provide it directly:
           </p>
           <ul className="mt-3 list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-[var(--text-muted)]">
             <li>
-              <strong>Candidate Alert Accounts:</strong> Your email address, optional sector or
-              country alert preferences, and saved vacancies when you register for job notifications
-              under{" "}
+              <strong>Job alerts:</strong> Your email address, optional discipline or country
+              preferences, and saved jobs when you register under{" "}
               <Link href={ROUTES.careersAccount} className="underline hover:text-black">
-                Saved Jobs &amp; Alerts
+                Job alerts
               </Link>
               .
             </li>
             <li>
-              <strong>Employer Submissions:</strong> Institution name, contact email, role details,
-              and official application links submitted through{" "}
+              <strong>Job submissions:</strong> Organisation name, contact email, role details, and
+              application links submitted on{" "}
               <Link href={ROUTES.employers} className="underline hover:text-black">
-                For Employers
-              </Link>{" "}
-              for editorial moderation.
+                Submit a job
+              </Link>
+              .
             </li>
             <li>
-              <strong>Direct Enquiries:</strong> Email correspondence sent to{" "}
+              <strong>Direct enquiries:</strong> Emails sent to{" "}
               <a href={`mailto:${VERIFIED_PORTFOLIO.contact.email}`} className="underline">
                 {VERIFIED_PORTFOLIO.contact.email}
-              </a>{" "}
-              for museum collaborations, sponsored placements, or paid CV review inquiries.
+              </a>
+              .
             </li>
           </ul>
         </section>
 
         <section className="colourful-card rounded-[16px] p-6">
           <h2 className="font-editorial text-xl font-bold text-[var(--text-ink)]">
-            2. Browser-Based CV Builder, Letter Builder &amp; Saved Jobs
+            2. Browser-based CV and letter tools and saved jobs
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
             Drafts created in the{" "}
             <Link href={ROUTES.cvBuilder} className="underline hover:text-black">
-              CV Builder
+              CV and letter tools
             </Link>{" "}
             and{" "}
             <Link href={ROUTES.letterBuilder} className="underline hover:text-black">
-              Letter Builder
+              Cover and motivation letter tools
             </Link>{" "}
-            are processed directly in your browser so you can preview, copy, and print/export to PDF
-            without storing private resumes on our servers. Anonymous bookmarking of jobs relies on
-            your browser&apos;s local storage unless you sign in to sync your saved list.
+            are processed directly in your browser so you can preview, copy, and export PDFs without
+            uploading private resumes unless you sign in to sync saved drafts.
           </p>
         </section>
 
         <section className="colourful-card rounded-[16px] p-6">
           <h2 className="font-editorial text-xl font-bold text-[var(--text-ink)]">
-            3. Cookies, Authentication &amp; Advertising (Google AdSense)
+            3. Session cookies and external links
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-            Essential strictly necessary cookies and local tokens are used to maintain authenticated
-            user sessions and security checks. When Google AdSense or authorised advertising widgets
-            are enabled via site settings, third-party vendors including Google may use cookies or
-            device identifiers to serve and measure advertisements in accordance with Google&apos;s
-            advertising policies. Visitors can manage or opt out of personalised advertising via browser
-            cookie controls or Google Ads Settings. Further monetisation details appear on our{" "}
-            <Link href={ROUTES.disclosures} className="underline hover:text-black">
-              Disclosures
-            </Link>{" "}
-            page.
+            Essential session cookies keep signed-in candidate and administrator sessions secure.
+            Job listings link to external institutional or job websites whose own privacy notices
+            apply once you leave this site.
           </p>
         </section>
 
         <section className="colourful-card rounded-[16px] p-6">
           <h2 className="font-editorial text-xl font-bold text-[var(--text-ink)]">
-            4. Third-Party Institutional Links &amp; Data Security
+            4. Data requests and contact
           </h2>
           <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-            Job notices link directly to official university, museum, archive, and heritage
-            institution application portals. Once you leave <strong>akhiltj.in</strong>, the external
-            institution&apos;s own privacy notice governs your application data. Authenticated records
-            and administrative actions are stored on PostgreSQL infrastructure protected by
-            Row-Level Security (RLS) policies and encrypted HTTPS transport.
-          </p>
-        </section>
-
-        <section className="colourful-card rounded-[16px] p-6">
-          <h2 className="font-editorial text-xl font-bold text-[var(--text-ink)]">
-            5. Your Rights &amp; Contact
-          </h2>
-          <p className="mt-2 text-sm leading-relaxed text-[var(--text-muted)]">
-            You may request access to, correction of, or deletion of your candidate alert email or
-            submitted institutional record at any time by writing to{" "}
+            Request access to, correction of, or deletion of your alert email or submitted record at
+            any time by emailing{" "}
             <a
               href={`mailto:${VERIFIED_PORTFOLIO.contact.email}`}
               className="font-medium underline hover:text-black"
             >
               {VERIFIED_PORTFOLIO.contact.email}
             </a>
-            . We also review updates promptly and never sell personal user lists to third-party
-            brokers.
+            .
           </p>
         </section>
       </div>

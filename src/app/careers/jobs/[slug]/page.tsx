@@ -10,7 +10,12 @@ import {
   MapPin,
   ShieldCheck,
 } from "lucide-react";
-import { getDeadlineStatus, isSafeHttpUrl, OPPORTUNITY_TYPES } from "@/lib/careers/validation";
+import {
+  getDeadlineStatus,
+  isSafeHttpUrl,
+  isSearchListingUrl,
+  OPPORTUNITY_TYPES,
+} from "@/lib/careers/validation";
 import { getPublishedVacancyBySlug } from "@/lib/careers/vacancies-repository";
 import { ROUTES, SITE_URL } from "@/lib/routes";
 
@@ -25,7 +30,7 @@ export async function generateMetadata({ params }: VacancyDetailProps): Promise<
     return { title: "Opportunity Not Found" };
   }
   return {
-    title: `${vacancy.title} — Heritage Careers`,
+    title: { absolute: `${vacancy.title} | Heritage jobs | Akhil T J` },
     description: vacancy.summary,
     alternates: {
       canonical: `${SITE_URL}${ROUTES.jobs}/${vacancy.slug}`,
@@ -46,6 +51,9 @@ export default async function VacancyDetailPage({ params }: VacancyDetailProps) 
   const opportunityMeta = OPPORTUNITY_TYPES.find((o) => o.value === vacancy.opportunity_type);
   const deadline = getDeadlineStatus(vacancy.deadline_at, vacancy.is_rolling_deadline);
   const safeApplyUrl = isSafeHttpUrl(vacancy.official_apply_url);
+  const linksToSearchPage = safeApplyUrl && isSearchListingUrl(vacancy.official_apply_url);
+  const isExpired = deadline.status === "expired";
+  const locationLabel = vacancy.city ? `${vacancy.city}, ${vacancy.country}` : vacancy.country;
   const jobPostingJsonLd = JSON.stringify({
     "@context": "https://schema.org",
     "@type": "JobPosting",
@@ -79,10 +87,7 @@ export default async function VacancyDetailPage({ params }: VacancyDetailProps) 
       <nav aria-label="Breadcrumbs" className="breadcrumb mb-6">
         <ol>
           <li>
-            <Link href={ROUTES.careers}>Heritage Careers</Link>
-          </li>
-          <li>
-            <Link href={ROUTES.jobs}>Vacancy Directory</Link>
+            <Link href={ROUTES.jobs}>Heritage jobs</Link>
           </li>
           <li>
             <Link href={`${ROUTES.jobs}/${vacancy.slug}`} aria-current="page">
@@ -138,19 +143,19 @@ export default async function VacancyDetailPage({ params }: VacancyDetailProps) 
 
         <dl className="mt-6 grid gap-4 rounded-lg border border-[var(--border-stone)] bg-[var(--bg-ivory)] p-4 text-xs sm:grid-cols-3">
           <div>
-            <dt className="font-mono-meta text-[var(--text-muted)] uppercase">Compensation</dt>
+            <dt className="font-mono-meta text-[var(--text-muted)]">Compensation</dt>
             <dd className="mt-1 font-semibold text-[var(--text-ink)]">
               {vacancy.salary_text || "Not disclosed by institution"}
             </dd>
           </div>
           <div>
-            <dt className="font-mono-meta text-[var(--text-muted)] uppercase">Experience Level</dt>
+            <dt className="font-mono-meta text-[var(--text-muted)]">Experience level</dt>
             <dd className="mt-1 font-semibold text-[var(--text-ink)]">
               {vacancy.experience_level || "See official listing"}
             </dd>
           </div>
           <div>
-            <dt className="font-mono-meta text-[var(--text-muted)] uppercase">Languages</dt>
+            <dt className="font-mono-meta text-[var(--text-muted)]">Languages</dt>
             <dd className="mt-1 font-semibold text-[var(--text-ink)]">
               {vacancy.languages_required.length > 0
                 ? vacancy.languages_required.join(", ")
@@ -160,16 +165,16 @@ export default async function VacancyDetailPage({ params }: VacancyDetailProps) 
         </dl>
 
         <div className="mt-8 space-y-6 text-sm leading-relaxed text-[var(--text-ink)]">
-          <section>
-            <h2 className="font-editorial text-xl font-bold">Role Overview</h2>
+          <section className="max-w-[75ch]">
+            <h2 className="font-editorial text-xl font-bold">Role overview</h2>
             <p className="mt-2 whitespace-pre-line text-[var(--text-muted)]">
               {vacancy.description}
             </p>
           </section>
 
           {vacancy.requirements ? (
-            <section>
-              <h2 className="font-editorial text-xl font-bold">Eligibility &amp; Requirements</h2>
+            <section className="max-w-[75ch]">
+              <h2 className="font-editorial text-xl font-bold">Eligibility and requirements</h2>
               <p className="mt-2 whitespace-pre-line text-[var(--text-muted)]">
                 {vacancy.requirements}
               </p>
@@ -179,14 +184,18 @@ export default async function VacancyDetailPage({ params }: VacancyDetailProps) 
 
         <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-[var(--border-stone)] pt-6">
           <div className="flex flex-wrap gap-3">
-            {safeApplyUrl ? (
+            {!isExpired && safeApplyUrl ? (
               <a
                 href={vacancy.official_apply_url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-md bg-[var(--accent-forest)] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[var(--accent-forest-hover)]"
               >
-                <span>Apply on Official Institution Site</span>
+                <span>
+                  {linksToSearchPage
+                    ? `Search external job board for ${locationLabel}`
+                    : `Apply on ${institutionName}`}
+                </span>
                 <ExternalLink size={15} aria-hidden="true" />
               </a>
             ) : null}
@@ -195,13 +204,13 @@ export default async function VacancyDetailPage({ params }: VacancyDetailProps) 
               className="inline-flex items-center gap-2 rounded-md border border-[var(--border-strong)] px-4 py-2.5 text-sm font-semibold text-[var(--text-ink)] hover:border-[var(--accent-forest)]"
             >
               <FileText size={15} aria-hidden="true" />
-              <span>Tailor CV</span>
+              <span>Prepare CV</span>
             </Link>
             <Link
               href={ROUTES.letterBuilder}
               className="inline-flex items-center gap-2 rounded-md border border-[var(--border-strong)] px-4 py-2.5 text-sm font-semibold text-[var(--text-ink)] hover:border-[var(--accent-forest)]"
             >
-              <span>Draft Application Letter</span>
+              <span>Prepare application letter</span>
             </Link>
           </div>
 
