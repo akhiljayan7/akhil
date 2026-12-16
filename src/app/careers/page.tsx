@@ -1,18 +1,24 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { Search } from "lucide-react";
 import { AdSlotBanner } from "@/components/monetisation/AdSlotBanner";
 import { HERITAGE_CAREER_CATEGORIES } from "@/data/career-categories";
 import { OPPORTUNITY_TYPES } from "@/lib/careers/validation";
+import { PUBLIC_FEATURE_FLAGS } from "@/lib/feature-flags";
 import { ROUTES } from "@/lib/routes";
 
 export const metadata: Metadata = {
-  title: "International Heritage Careers",
+  title: { absolute: "Heritage jobs | Akhil T J" },
   description:
-    "Curated international museum, archaeology, conservation, archives, libraries, creative heritage, FSJ, BFD, fellowship, and scholarship opportunities.",
+    "Museum, conservation, archaeology, archive, fellowship, and volunteer placements in Europe (FSJ and BFD) curated on Akhil T J's heritage job board.",
 };
 
 export default function CareersHubPage() {
+  if (!PUBLIC_FEATURE_FLAGS.showCareersHubPage) {
+    redirect(ROUTES.jobs);
+  }
+
   return (
     <main className="mx-auto max-w-[1440px] px-5 py-12 sm:py-16">
       {/* Studio Statement & Minimal Search */}

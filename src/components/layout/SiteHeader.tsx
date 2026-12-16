@@ -10,20 +10,21 @@ import { BrandMark } from "./BrandLogo";
 const DESKTOP_LINKS = [
   { href: ROUTES.portfolio, label: "Portfolio" },
   { href: ROUTES.jobs, label: "Jobs" },
-  { href: ROUTES.cvBuilder, label: "Builders" },
-  { href: ROUTES.careers, label: "Careers" },
+  { href: ROUTES.cvBuilder, label: "CV and letter tools" },
+  { href: "/#contact", label: "Contact" },
 ];
 
 const ALL_MENU_LINKS = [
   { href: ROUTES.home, label: "Home" },
   { href: ROUTES.portfolio, label: "Portfolio" },
-  { href: ROUTES.jobs, label: "Job Notifications" },
-  { href: ROUTES.careers, label: "Careers Hub" },
-  { href: ROUTES.cvBuilder, label: "CV Builder" },
-  { href: ROUTES.letterBuilder, label: "Letter Builder" },
-  { href: ROUTES.resources, label: "Resources" },
-  { href: ROUTES.employers, label: "For Employers" },
-  { href: ROUTES.careersAccount, label: "Saved Jobs & Alerts" },
+  { href: ROUTES.jobs, label: "Jobs" },
+  { href: ROUTES.cvBuilder, label: "CV and letter tools" },
+  { href: ROUTES.letterBuilder, label: "Letter builder" },
+  { href: ROUTES.resources, label: "Career resources" },
+  { href: ROUTES.employers, label: "Submit a job" },
+  { href: ROUTES.careersAccount, label: "Job alerts" },
+  { href: "/#contact", label: "Contact" },
+  { href: "/acknowledgements", label: "Acknowledgements" },
 ];
 
 export function SiteHeader() {
@@ -31,9 +32,9 @@ export function SiteHeader() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const isLinkActive = (href: string) => {
-    if (href === "/careers") return pathname === "/careers";
-    if (href === "/careers/cv-builder") {
-      return pathname === "/careers/cv-builder" || pathname === "/careers/letter-builder";
+    if (href === "/#contact") return false;
+    if (href === ROUTES.cvBuilder) {
+      return pathname === ROUTES.cvBuilder || pathname === ROUTES.letterBuilder;
     }
     return pathname.startsWith(href);
   };
@@ -41,7 +42,7 @@ export function SiteHeader() {
   return (
     <header className="site-header pointer-events-none no-print px-5 pt-5">
       <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4">
-        {/* Top-Left: ATJ Emblem + Larger Name & Headline */}
+        {/* Top-Left: ATJ Emblem + Name & Title */}
         <Link
           href={ROUTES.home}
           onClick={() => setMobileOpen(false)}
@@ -53,7 +54,7 @@ export function SiteHeader() {
               Akhil T J
             </span>
             <span className="block text-[14px] leading-tight font-medium tracking-[-0.015em] text-black/65">
-              Museologist &amp; Heritage Professional
+              Museologist and heritage professional
             </span>
           </span>
         </Link>
@@ -64,7 +65,7 @@ export function SiteHeader() {
             aria-label="Primary"
             className="frosted-pill flex items-center gap-5 rounded-[10px] px-4 py-2.5"
           >
-            {/* Desktop Clean Unboxed Links */}
+            {/* Desktop Clean Links */}
             <div className="hidden items-center gap-5 md:flex">
               {DESKTOP_LINKS.map((item) => (
                 <Link
@@ -76,16 +77,9 @@ export function SiteHeader() {
                   {item.label}
                 </Link>
               ))}
-              <Link
-                href={ROUTES.employers}
-                className="gallery-nav-link"
-                aria-current={pathname.startsWith(ROUTES.employers) ? "page" : undefined}
-              >
-                Employers
-              </Link>
             </div>
 
-            {/* Mobile Clean Links + Toggle Inside Same Compact Frosted Pill */}
+            {/* Mobile Clean Links + Menu Toggle */}
             <div className="flex items-center gap-3.5 md:hidden">
               <Link
                 href={ROUTES.portfolio}
@@ -93,7 +87,7 @@ export function SiteHeader() {
                 className="gallery-nav-link"
                 aria-current={pathname === "/portfolio" ? "page" : undefined}
               >
-                Works
+                Portfolio
               </Link>
               <Link
                 href={ROUTES.jobs}

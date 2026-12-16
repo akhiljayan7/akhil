@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { Bookmark, ChevronLeft, ChevronRight, LayoutList, Rows3, Search, X } from "lucide-react";
+import { Bookmark, ChevronLeft, ChevronRight, Search, X } from "lucide-react";
 import { HERITAGE_CAREER_CATEGORIES } from "@/data/career-categories";
 import { OPPORTUNITY_TYPES, WORKPLACE_OPTIONS } from "@/lib/careers/validation";
 import { useSavedJobs } from "@/lib/careers/use-saved-jobs";
@@ -39,7 +39,6 @@ export function JobsDirectoryClient({
   const [result, setResult] = useState<VacancySearchResult>(initialResult);
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
-  const [viewMode, setViewMode] = useState<"notice" | "card">("notice");
   const [showAdvanced, setShowAdvanced] = useState(false);
   const [mountTimeMs, setMountTimeMs] = useState<number | null>(null);
 
@@ -184,13 +183,13 @@ export function JobsDirectoryClient({
             void executeSearch({ page: 1 });
           }}
         >
-          <div className="grid gap-4 md:grid-cols-12">
+          <div className="grid gap-4 text-left md:grid-cols-12">
             <div className="md:col-span-5">
               <label
                 htmlFor="job-search-q"
-                className="block text-xs font-semibold tracking-wider text-[var(--text-ink)] uppercase"
+                className="block text-xs font-semibold text-[var(--text-ink)]"
               >
-                Keywords, Institution or Material
+                Keywords, institution or material
               </label>
               <div className="relative mt-1.5">
                 <Search
@@ -216,9 +215,9 @@ export function JobsDirectoryClient({
             <div className="md:col-span-4">
               <label
                 htmlFor="job-filter-country"
-                className="block text-xs font-semibold tracking-wider text-[var(--text-ink)] uppercase"
+                className="block text-xs font-semibold text-[var(--text-ink)]"
               >
-                Country or Region
+                Country or region
               </label>
               <input
                 id="job-filter-country"
@@ -226,7 +225,7 @@ export function JobsDirectoryClient({
                 type="text"
                 value={country}
                 onChange={(e) => setCountry(e.target.value)}
-                placeholder="e.g. India, Germany, UK, UAE"
+                placeholder="India, Germany, United Kingdom, UAE"
                 list="heritage-countries-datalist"
                 className="field-control mt-1.5"
               />
@@ -240,7 +239,7 @@ export function JobsDirectoryClient({
             <div className="md:col-span-3">
               <label
                 htmlFor="job-filter-category"
-                className="block text-xs font-semibold tracking-wider text-[var(--text-ink)] uppercase"
+                className="block text-xs font-semibold text-[var(--text-ink)]"
               >
                 Category
               </label>
@@ -251,7 +250,7 @@ export function JobsDirectoryClient({
                 onChange={(e) => setCategory(e.target.value)}
                 className="field-control mt-1.5"
               >
-                <option value="all">All Sectors</option>
+                <option value="all">All sectors</option>
                 {HERITAGE_CAREER_CATEGORIES.map((cat) => (
                   <option key={cat.slug} value={cat.slug}>
                     {cat.name}
@@ -262,10 +261,13 @@ export function JobsDirectoryClient({
           </div>
 
           {showAdvanced ? (
-            <div className="mt-5 grid gap-5 border-t border-[var(--border-stone)] pt-5 lg:grid-cols-12">
+            <div
+              id="advanced-job-filters"
+              className="mt-5 grid gap-5 border-t border-[var(--border-stone)] pt-5 text-left lg:grid-cols-12"
+            >
               <fieldset className="lg:col-span-6">
-                <legend className="text-xs font-semibold tracking-wider text-[var(--text-ink)] uppercase">
-                  Opportunity Type
+                <legend className="text-xs font-semibold text-[var(--text-ink)]">
+                  Opportunity type
                 </legend>
                 <div className="mt-2 flex flex-wrap gap-2">
                   <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[var(--border-stone)] bg-[var(--bg-ivory)] px-3 py-1.5 text-xs font-medium">
@@ -299,8 +301,8 @@ export function JobsDirectoryClient({
               </fieldset>
 
               <fieldset className="lg:col-span-3">
-                <legend className="text-xs font-semibold tracking-wider text-[var(--text-ink)] uppercase">
-                  Workplace Mode
+                <legend className="text-xs font-semibold text-[var(--text-ink)]">
+                  Workplace mode
                 </legend>
                 <div className="mt-2 flex flex-wrap gap-2">
                   <label className="inline-flex cursor-pointer items-center gap-1.5 rounded-md border border-[var(--border-stone)] bg-[var(--bg-ivory)] px-3 py-1.5 text-xs font-medium">
@@ -337,9 +339,9 @@ export function JobsDirectoryClient({
                 <div>
                   <label
                     htmlFor="job-deadline-mode"
-                    className="block text-xs font-semibold tracking-wider text-[var(--text-ink)] uppercase"
+                    className="block text-xs font-semibold text-[var(--text-ink)]"
                   >
-                    Deadline Window
+                    Deadline window
                   </label>
                   <select
                     id="job-deadline-mode"
@@ -350,19 +352,19 @@ export function JobsDirectoryClient({
                     }
                     className="field-control mt-1.5"
                   >
-                    <option value="active">Open &amp; Rolling Deadlines</option>
-                    <option value="closing_14d">Closing Within 14 Days</option>
-                    <option value="rolling">Rolling Deadlines Only</option>
-                    <option value="all">Include Expired</option>
+                    <option value="active">Open deadlines</option>
+                    <option value="closing_14d">Closing within 14 days</option>
+                    <option value="rolling">Rolling deadlines</option>
+                    <option value="all">Include closed listings</option>
                   </select>
                 </div>
 
                 <div>
                   <label
                     htmlFor="job-sort"
-                    className="block text-xs font-semibold tracking-wider text-[var(--text-ink)] uppercase"
+                    className="block text-xs font-semibold text-[var(--text-ink)]"
                   >
-                    Sort By
+                    Sort by
                   </label>
                   <select
                     id="job-sort"
@@ -371,10 +373,10 @@ export function JobsDirectoryClient({
                     onChange={(e) => setSortBy(e.target.value as NormalizedVacancyQuery["sort"])}
                     className="field-control mt-1.5"
                   >
-                    <option value="sponsored_first">Sponsored &amp; Newest</option>
-                    <option value="deadline_soon">Closing Soonest</option>
-                    <option value="newest">Recently Published</option>
-                    <option value="relevance">Keyword Relevance</option>
+                    <option value="sponsored_first">Featured and newest</option>
+                    <option value="deadline_soon">Closing soonest</option>
+                    <option value="newest">Recently published</option>
+                    <option value="relevance">Keyword relevance</option>
                   </select>
                 </div>
               </div>
@@ -388,14 +390,16 @@ export function JobsDirectoryClient({
                 className="inline-flex items-center gap-1.5 text-xs font-semibold text-[var(--accent-forest)] hover:underline"
               >
                 <Bookmark size={13} aria-hidden="true" />
-                <span>Saved Jobs ({savedJobs.length})</span>
+                <span>Saved jobs ({savedJobs.length})</span>
               </Link>
               <button
                 type="button"
+                aria-expanded={showAdvanced}
+                aria-controls="advanced-job-filters"
                 onClick={() => setShowAdvanced((v) => !v)}
                 className="text-xs font-semibold text-[var(--accent-bronze)] hover:text-[var(--text-ink)] hover:underline"
               >
-                {showAdvanced ? "Hide Detailed Filters ▲" : "More Filters (Type, Mode, Deadline) ▼"}
+                {showAdvanced ? "Hide extra filters" : "More filters"}
               </button>
             </div>
 
@@ -405,14 +409,14 @@ export function JobsDirectoryClient({
                 onClick={handleResetFilters}
                 className="rounded-[10px] border border-black/15 bg-white px-4 py-2 text-xs font-medium text-black hover:border-black"
               >
-                Reset
+                Clear filters
               </button>
               <button
                 type="submit"
                 disabled={loading}
                 className="inline-flex items-center rounded-[10px] bg-black px-5 py-2 text-xs font-medium text-white transition hover:bg-black/80 disabled:opacity-60"
               >
-                <span>{loading ? "Searching..." : "Apply Filters"}</span>
+                <span>{loading ? "Searching..." : "Apply filters"}</span>
               </button>
             </div>
           </div>
@@ -442,73 +446,26 @@ export function JobsDirectoryClient({
         </p>
       ) : null}
 
-      {/* Results Header & Layout Toggle */}
-      <div className="colourful-card flex flex-wrap items-center justify-between gap-3 rounded-[12px] px-4 py-3">
+      {/* Results Header */}
+      <div className="colourful-card flex flex-wrap items-center justify-between gap-3 rounded-[12px] px-5 py-3 text-left">
         <p className="text-sm text-[var(--text-muted)]" role="status" aria-live="polite">
-          Showing <strong className="text-[var(--text-ink)]">{result.vacancies.length}</strong> of{" "}
-          <strong className="text-[var(--text-ink)]">{result.total}</strong> verified{" "}
-          {result.total === 1 ? "notification" : "notifications"}
-          {result.source === "unconfigured" ? " · Ready after connecting Supabase" : ""}
+          Showing <strong className="text-[var(--text-ink)]">{result.total}</strong>{" "}
+          {result.total === 1 ? "job" : "jobs"}
         </p>
-
-        <div className="flex flex-wrap items-center gap-4">
-          <div className="inline-flex overflow-hidden rounded-[10px] border border-black/[0.08] bg-white text-xs font-medium">
-            <button
-              type="button"
-              onClick={() => setViewMode("notice")}
-              aria-pressed={viewMode === "notice"}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 ${
-                viewMode === "notice"
-                  ? "bg-black text-white"
-                  : "text-black/70 hover:bg-[#f5f5f5]"
-              }`}
-            >
-              <Rows3 size={13} aria-hidden="true" />
-              <span>Notice List</span>
-            </button>
-            <button
-              type="button"
-              onClick={() => setViewMode("card")}
-              aria-pressed={viewMode === "card"}
-              className={`inline-flex items-center gap-1.5 border-l border-black/[0.08] px-3 py-1.5 ${
-                viewMode === "card"
-                  ? "bg-black text-white"
-                  : "text-black/70 hover:bg-[#f5f5f5]"
-              }`}
-            >
-              <LayoutList size={13} aria-hidden="true" />
-              <span>Detailed Cards</span>
-            </button>
-          </div>
-        </div>
+        <p className="text-xs text-[#64748b]">List</p>
       </div>
 
-      {/* Vacancy Results or Honest Empty State */}
+      {/* Vacancy Results or Empty State */}
       {result.vacancies.length > 0 ? (
         <>
-          {viewMode === "notice" ? (
-            <div className="space-y-3">
-              {result.vacancies.map((vacancy) => {
-                const pubMs = vacancy.published_at ? Date.parse(vacancy.published_at) : NaN;
-                const isNew =
-                  mountTimeMs !== null && Number.isFinite(pubMs) && mountTimeMs - pubMs < 14 * 86_400_000;
-                return (
-                  <VacancyCard
-                    key={vacancy.id}
-                    vacancy={vacancy}
-                    variant="notice"
-                    isNewNotice={isNew}
-                  />
-                );
-              })}
-            </div>
-          ) : (
-            <div className="space-y-4">
-              {result.vacancies.map((vacancy) => (
-                <VacancyCard key={vacancy.id} vacancy={vacancy} variant="card" />
-              ))}
-            </div>
-          )}
+          <div className="space-y-3">
+            {result.vacancies.map((vacancy) => {
+              const pubMs = vacancy.published_at ? Date.parse(vacancy.published_at) : NaN;
+              const isNew =
+                mountTimeMs !== null && Number.isFinite(pubMs) && mountTimeMs - pubMs < 14 * 86_400_000;
+              return <VacancyCard key={vacancy.id} vacancy={vacancy} isNewNotice={isNew} />;
+            })}
+          </div>
 
           {result.totalPages > 1 ? (
             <nav
@@ -540,34 +497,46 @@ export function JobsDirectoryClient({
           ) : null}
         </>
       ) : (
-        <div className="colourful-card rounded-[16px] px-6 py-10 sm:px-10 sm:py-12">
-          <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
-            <div className="lg:col-span-7">
-              <h2 className="gallery-h2 text-black">No active vacancies published right now</h2>
-              <p className="mt-3 max-w-xl text-sm leading-relaxed text-[#6e6e6e]">
-                <strong>akhiltj.in</strong> never scrapes third-party job boards without permission
-                or invents sample listings. Verified calls appear here as soon as they are published
-                in the Admin portal or approved from institutional submissions.
-              </p>
-            </div>
-            <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:flex-col lg:items-end">
+        <div className="colourful-card rounded-[16px] px-6 py-10 text-left sm:px-10 sm:py-12">
+          <div className="max-w-[70ch] space-y-4">
+            <h2 className="gallery-h2 text-black">
+              {activeChips.length > 0
+                ? "No jobs match these filters"
+                : "No open jobs are listed right now"}
+            </h2>
+            <p className="text-sm leading-relaxed text-[#475569]">
+              {activeChips.length > 0
+                ? "No jobs match these filters. Clear filters to see all listings."
+                : "There are currently no published open jobs. Check back later, set up job alerts, or submit a listing on the Submit a job page."}
+            </p>
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              {activeChips.length > 0 ? (
+                <button
+                  type="button"
+                  onClick={handleResetFilters}
+                  className="inline-flex min-h-[40px] items-center justify-center rounded-[10px] bg-black px-5 py-2 text-xs font-medium text-white transition hover:bg-black/80"
+                >
+                  Clear filters
+                </button>
+              ) : null}
               <Link
                 href={ROUTES.employers}
-                className="inline-flex min-h-[44px] items-center justify-center rounded-[10px] bg-black px-6 py-2.5 text-xs font-medium text-white no-underline transition hover:bg-black/80"
+                className="inline-flex min-h-[40px] items-center justify-center rounded-[10px] border border-black/15 bg-white px-5 py-2 text-xs font-medium text-black no-underline transition hover:border-black"
               >
-                Submit an Institutional Listing
+                Submit a job
               </Link>
-              <div className="flex flex-wrap gap-5 text-xs">
-                <Link
-                  href={ROUTES.careersAccount}
-                  className="font-medium text-black underline underline-offset-4"
-                >
-                  Create Email Job Alert
-                </Link>
-                <Link href={ROUTES.resources} className="text-[#6e6e6e] hover:text-black">
-                  Read Career Guides
-                </Link>
-              </div>
+              <Link
+                href={ROUTES.careersAccount}
+                className="inline-flex min-h-[40px] items-center justify-center rounded-[10px] border border-black/15 bg-white px-5 py-2 text-xs font-medium text-black no-underline transition hover:border-black"
+              >
+                Job alerts
+              </Link>
+              <Link
+                href={ROUTES.resources}
+                className="text-xs font-medium text-black underline underline-offset-4"
+              >
+                Career resources
+              </Link>
             </div>
           </div>
         </div>

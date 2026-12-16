@@ -9,9 +9,9 @@ import {
 import { ROUTES } from "@/lib/routes";
 
 export const metadata: Metadata = {
-  title: "Notifications & Vacancy Directory — Heritage Careers",
+  title: { absolute: "Heritage jobs | Akhil T J" },
   description:
-    "Chronological heritage job notifications and multi-facet search across verified museum, conservation, archaeology, archive, fellowship, and FSJ/BFD calls.",
+    "Search museum, conservation, archaeology, archive, fellowship, and volunteer placements in Europe (FSJ and BFD) on Akhil T J's heritage job board.",
 };
 
 interface JobsPageProps {
@@ -26,13 +26,11 @@ export default async function JobsDirectoryPage({ searchParams }: JobsPageProps)
   return (
     <main className="mx-auto max-w-[1440px] px-5 py-12 sm:py-16">
       <div className="mb-10 flex flex-wrap items-end justify-between gap-6">
-        <div className="max-w-3xl">
-          <h1 className="studio-statement scene-hero-text">
-            Job notifications.{" "}
-            <span className="scene-hero-sub">
-              Verified museum vacancies, conservation fellowships &amp; institutional calls.
-            </span>
-          </h1>
+        <div className="max-w-3xl text-left">
+          <h1 className="studio-statement scene-hero-text">Heritage jobs</h1>
+          <p className="scene-hero-sub mt-3 max-w-[70ch] text-base leading-relaxed">
+            Museum, conservation, archaeology, archive and fellowship listings.
+          </p>
         </div>
 
         <div className="flex flex-wrap gap-3">
@@ -40,36 +38,20 @@ export default async function JobsDirectoryPage({ searchParams }: JobsPageProps)
             href={ROUTES.careersAccount}
             className="colourful-card rounded-[10px] px-4 py-2.5 text-xs font-semibold text-black transition hover:border-black"
           >
-            Saved Jobs &amp; Alerts
+            Saved jobs and alerts
           </Link>
           <Link
             href={ROUTES.employers}
             className="heritage-accent-pill rounded-[10px] px-5 py-2.5 text-xs font-semibold transition hover:opacity-90"
           >
-            Submit Notice
+            Submit a job
           </Link>
         </div>
       </div>
 
-      <div className="mb-8">
-        <AdSlotBanner
-          placement="careers_top_banner"
-          showPreviewPlaceholder
-          mediaKind="photo"
-          placeholderTitle="Featured photo ad / partner placement"
-          placeholderHint="Optional top-of-feed sponsor photo, recruitment banner, or Google AdSense slot."
-        />
-      </div>
+      <AdSlotBanner placement="careers_top_banner" />
       <JobsDirectoryClient initialResult={initialResult} initialQuery={normalized} />
-      <div className="mt-10">
-        <AdSlotBanner
-          placement="jobs_in_feed"
-          showPreviewPlaceholder
-          mediaKind="video"
-          placeholderTitle="In-feed video ad & trending heritage news space"
-          placeholderHint="Dedicated 16:9 slot below the job list for partner videos, reels, or AdSense."
-        />
-      </div>
+      <AdSlotBanner placement="jobs_in_feed" />
     </main>
   );
 }

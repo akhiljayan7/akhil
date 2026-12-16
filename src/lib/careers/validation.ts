@@ -166,15 +166,60 @@ export interface DeadlineInfo {
   daysRemaining: number | null;
 }
 
+export function formatHumanDate(isoDate: string): string {
+  const parsed = new Date(`${isoDate}T00:00:00Z`);
+  if (Number.isNaN(parsed.getTime())) {
+    return isoDate;
+  }
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(parsed);
+}
+
+export function isSearchListingUrl(rawUrl: string): boolean {
+  const trimmed = rawUrl.trim();
+  if (!trimmed) return false;
+  try {
+    const u = new URL(trimmed);
+    const host = u.hostname.toLowerCase();
+    const pathAndQuery = `${u.pathname}${u.search}`.toLowerCase();
+    if (
+      host.includes("indeed.") &&
+      (pathAndQuery.includes("/l-") || pathAndQuery.includes("/jobs") || pathAndQuery.includes("q="))
+    ) {
+      return true;
+    }
+    if (
+      host.includes("linkedin.com") &&
+      (pathAndQuery.includes("/jobs/search") || pathAndQuery.includes("keywords="))
+    ) {
+      return true;
+    }
+    if (
+      host.includes("google.") ||
+      host.includes("naukri.") ||
+      pathAndQuery.includes("/search?")
+    ) {
+      return true;
+    }
+    return false;
+  } catch {
+    return false;
+  }
+}
+
 export function getDeadlineStatus(
   deadlineAt: string | null,
   isRolling: boolean,
   referenceDate: Date = new Date()
 ): DeadlineInfo {
-  if (isRolling || !deadlineAt) {
+  if (!deadlineAt) {
     return {
       status: "rolling",
-      label: isRolling ? "Rolling deadline" : "Deadline not specified",
+      label: isRolling ? "Deadline not listed (rolling indicated)" : "Deadline not listed",
       daysRemaining: null,
     };
   }
@@ -184,6 +229,8 @@ export function getDeadlineStatus(
     return { status: "rolling", label: deadlineAt, daysRemaining: null };
   }
 
+  const humanDate = formatHumanDate(deadlineAt);
+
   const startOfTodayUtc = Date.UTC(
     referenceDate.getUTCFullYear(),
     referenceDate.getUTCMonth(),
@@ -192,7 +239,7 @@ export function getDeadlineStatus(
   const diffDays = Math.ceil((parsed.getTime() - startOfTodayUtc) / 86_400_000) - 1;
 
   if (diffDays < 0) {
-    return { status: "expired", label: `Closed (${deadlineAt})`, daysRemaining: diffDays };
+    return { status: "expired", label: `Closed on ${humanDate}`, daysRemaining: diffDays };
   }
   if (diffDays === 0) {
     return { status: "urgent", label: "Closes today", daysRemaining: 0 };
@@ -200,13 +247,13 @@ export function getDeadlineStatus(
   if (diffDays <= 14) {
     return {
       status: "urgent",
-      label: `Closing in ${diffDays} day${diffDays === 1 ? "" : "s"}`,
+      label: `Closes in ${diffDays} day${diffDays === 1 ? "" : "s"} (${humanDate})`,
       daysRemaining: diffDays,
     };
   }
   return {
     status: "active",
-    label: `Deadline: ${deadlineAt}`,
+    label: `Closes ${humanDate}`,
     daysRemaining: diffDays,
   };
 }
