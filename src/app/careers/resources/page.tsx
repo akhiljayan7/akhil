@@ -17,22 +17,34 @@ export const metadata: Metadata = {
 
 export default function ResourcesPage() {
   return (
-    <main className="mx-auto max-w-[1440px] bg-white px-5 py-12 text-black sm:py-16">
-      <div className="max-w-3xl border-b border-[var(--border-stone)] pb-6">
-        <h1 className="gallery-display text-[var(--text-ink)]">
-          Heritage Career Resources &amp; Application Guides
-        </h1>
-        <p className="mt-3 text-base leading-relaxed text-[var(--text-muted)]">
-          Practical guidance informed by museum practice, conservation training, and MA Museology
-          research into employability pathways across the heritage sector.
-        </p>
+    <main className="mx-auto max-w-[1440px] px-5 py-12 sm:py-16">
+      <div className="colourful-card grid gap-6 rounded-[18px] p-6 sm:p-8 lg:grid-cols-12 lg:items-center">
+        <div className="lg:col-span-8">
+          <h1 className="gallery-display text-[var(--text-ink)]">
+            Heritage Career Resources &amp; Application Guides
+          </h1>
+          <p className="mt-3 text-base leading-relaxed text-[var(--text-muted)]">
+            Practical guidance informed by museum practice, conservation training, and MA Museology
+            research into employability pathways across the heritage sector.
+          </p>
+        </div>
+        <div className="overflow-hidden rounded-[12px] border border-black/[0.08] lg:col-span-4">
+          <img
+            src="/images/heritage-museum-gallery.jpg"
+            alt="Exhibition gallery hall with terracotta and sapphire architecture"
+            width={640}
+            height={360}
+            fetchPriority="high"
+            className="aspect-[16/9] w-full object-cover"
+          />
+        </div>
       </div>
 
       {/* Editorial Guides */}
       <section className="mt-10">
         <div className="flex items-center gap-2">
           <BookOpen size={20} className="text-[var(--accent-forest)]" aria-hidden="true" />
-          <h2 className="editorial-h2 font-bold">Core Application Guides</h2>
+          <h2 className="editorial-h2 scene-hero-text font-bold">Core Application Guides</h2>
         </div>
 
         <div className="mt-6 grid gap-6 md:grid-cols-2">
@@ -108,7 +120,7 @@ export default function ResourcesPage() {
       <section className="mt-12">
         <div className="flex items-center gap-2">
           <Globe size={20} className="text-[var(--accent-forest)]" aria-hidden="true" />
-          <h2 className="editorial-h2 font-bold">Official International Reference Bodies</h2>
+          <h2 className="editorial-h2 scene-hero-text font-bold">Official International Reference Bodies</h2>
         </div>
 
         <div className="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">

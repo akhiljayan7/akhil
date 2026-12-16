@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AtmosphereProvider } from "@/components/layout/AtmosphericEffects";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { AdSenseScript } from "@/components/monetisation/AdSenseScript";
@@ -32,14 +33,16 @@ export default function RootLayout({
     <html lang="en">
       <body className="flex min-h-dvh flex-col antialiased">
         <AdSenseScript />
-        <a className="skip-link" href="#main-content">
-          Skip to main content
-        </a>
-        <SiteHeader />
-        <div id="main-content" className="flex-1">
-          {children}
-        </div>
-        <SiteFooter />
+        <AtmosphereProvider>
+          <a className="skip-link" href="#main-content">
+            Skip to main content
+          </a>
+          <SiteHeader />
+          <div id="main-content" className="relative z-10 flex-1">
+            {children}
+          </div>
+          <SiteFooter />
+        </AtmosphereProvider>
       </body>
     </html>
   );

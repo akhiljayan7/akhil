@@ -40,7 +40,7 @@ export async function AdSlotBanner({
     return (
       <aside
         aria-label={directAd.disclosure_label}
-        className="no-print my-6 rounded-[12px] border border-black/[0.08] bg-[#f5f5f5] p-5"
+        className="colourful-card no-print my-6 rounded-[14px] p-5"
       >
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#6e6e6e]">
           <span className="font-medium text-black">
@@ -139,7 +139,7 @@ export async function AdSlotBanner({
   return (
     <aside
       aria-label="Reserved advertisement and media space"
-      className="no-print rounded-[12px] border border-dashed border-black/15 bg-[#fafafa] p-5"
+      className="colourful-card no-print rounded-[16px] border border-dashed border-black/20 p-5"
     >
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#6e6e6e]">
         <span className="font-medium text-black">

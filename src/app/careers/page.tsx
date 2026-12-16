@@ -14,23 +14,37 @@ export const metadata: Metadata = {
 
 export default function CareersHubPage() {
   return (
-    <main className="mx-auto max-w-[1440px] bg-white px-5 py-12 text-black sm:py-16">
+    <main className="mx-auto max-w-[1440px] px-5 py-12 sm:py-16">
       {/* Studio Statement & Minimal Search */}
-      <section className="pb-14">
-        <div className="max-w-4xl">
-          <h1 className="studio-statement text-black">
-            International heritage &amp; museum careers.{" "}
-            <span className="text-[#6e6e6e]">
-              Verified positions, fellowships, internships, and European FSJ/BFD placements.
-            </span>
-          </h1>
+      <section className="pb-12">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-8">
+            <h1 className="studio-statement scene-hero-text">
+              International heritage &amp; museum careers.{" "}
+              <span className="scene-hero-sub">
+                Verified positions, fellowships, internships, and European FSJ/BFD placements.
+              </span>
+            </h1>
+          </div>
+          <div className="lg:col-span-4">
+            <div className="colourful-card overflow-hidden rounded-[16px]">
+              <img
+                src="/images/kerala-monsoon-courtyard.jpg"
+                alt="Traditional Kerala courtyard bathed in twilight rain and brass lantern glow"
+                width={640}
+                height={360}
+                fetchPriority="high"
+                className="aspect-[16/9] w-full object-cover"
+              />
+            </div>
+          </div>
         </div>
 
         <search className="mt-10">
           <form
             action={ROUTES.jobs}
             method="GET"
-            className="grid gap-3 rounded-[12px] border border-black/[0.06] bg-[#fafafa] p-3.5 sm:grid-cols-12"
+            className="colourful-card grid gap-3 rounded-[14px] p-3.5 sm:grid-cols-12"
           >
             <div className="sm:col-span-5">
               <label htmlFor="hub-q" className="visually-hidden">
@@ -84,7 +98,7 @@ export default function CareersHubPage() {
             <div className="sm:col-span-2">
               <button
                 type="submit"
-                className="min-h-[46px] w-full rounded-[10px] bg-black px-4 py-2 text-sm font-medium text-white transition hover:bg-black/80"
+                className="heritage-accent-pill min-h-[46px] w-full rounded-[10px] px-4 py-2 text-sm font-semibold transition hover:opacity-90"
               >
                 Search
               </button>
@@ -92,13 +106,13 @@ export default function CareersHubPage() {
           </form>
         </search>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 text-xs text-[#6e6e6e]">
+        <div className="scene-hero-sub mt-4 flex flex-wrap items-center justify-between gap-3 text-xs">
           <span>Verified official links only · Zero unauthorised scraping</span>
           <div className="flex flex-wrap gap-6">
-            <Link href={ROUTES.jobs} className="font-medium text-black hover:underline">
+            <Link href={ROUTES.jobs} className="scene-hero-text font-semibold hover:underline">
               Open notifications directory →
             </Link>
-            <Link href={ROUTES.disclosures} className="hover:text-black">
+            <Link href={ROUTES.disclosures} className="hover:underline">
               Editorial policy
             </Link>
           </div>
@@ -126,10 +140,10 @@ export default function CareersHubPage() {
       </section>
 
       {/* Clean Asymmetric Lists: Formats & Disciplines */}
-      <section className="grid gap-12 border-t border-black/[0.08] py-14 lg:grid-cols-12">
-        <div className="lg:col-span-6">
+      <section className="grid gap-6 py-8 lg:grid-cols-12">
+        <div className="colourful-card rounded-[18px] p-6 sm:p-8 lg:col-span-6">
           <h2 className="gallery-h2 text-black">Opportunity formats</h2>
-          <p className="mt-2 text-sm text-[#6e6e6e]">
+          <p className="mt-2 text-sm text-[#475569]">
             Filter directly by appointment type, including FSJ Kultur and BFD roles.
           </p>
 
@@ -152,9 +166,9 @@ export default function CareersHubPage() {
           </div>
         </div>
 
-        <div className="lg:col-span-6">
+        <div className="colourful-card rounded-[18px] p-6 sm:p-8 lg:col-span-6">
           <h2 className="gallery-h2 text-black">Heritage sectors</h2>
-          <p className="mt-2 text-sm text-[#6e6e6e]">
+          <p className="mt-2 text-sm text-[#475569]">
             Explore opportunities organized across museum curation, preservation, and research.
           </p>
 
@@ -178,11 +192,11 @@ export default function CareersHubPage() {
         </div>
       </section>
 
-      {/* Minimal Monochrome Utility Pair */}
-      <section className="grid gap-[10px] pt-4 lg:grid-cols-12">
-        <div className="rounded-[12px] border border-black/[0.05] bg-[#f5f5f5] p-8 sm:p-10 lg:col-span-7">
+      {/* Colourful Utility Pair */}
+      <section className="grid gap-4 pt-4 lg:grid-cols-12">
+        <div className="colourful-card rounded-[18px] p-8 sm:p-10 lg:col-span-7">
           <h2 className="gallery-h2 text-black">CV, Letter &amp; Resource Guides</h2>
-          <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-[#6e6e6e]">
+          <p className="mt-2.5 max-w-xl text-sm leading-relaxed text-[#475569]">
             Prepare tailored Academic, Museum, Conservation, or European-style CVs alongside Cover,
             Motivation, and Statement of Purpose templates with PDF export.
           </p>
@@ -199,7 +213,7 @@ export default function CareersHubPage() {
           </div>
         </div>
 
-        <div className="flex flex-col justify-between rounded-[12px] bg-[#111111] p-8 text-white sm:p-10 lg:col-span-5">
+        <div className="flex flex-col justify-between rounded-[18px] bg-gradient-to-br from-emerald-950 via-teal-900 to-indigo-950 p-8 text-white shadow-md sm:p-10 lg:col-span-5">
           <div>
             <h2 className="gallery-h2 text-white">Institutions &amp; alerts</h2>
             <p className="mt-2 text-sm leading-relaxed text-white/60">

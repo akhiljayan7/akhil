@@ -178,7 +178,7 @@ export function JobsDirectoryClient({
         <form
           action={ROUTES.jobs}
           method="GET"
-          className="rounded-[12px] border border-black/[0.06] bg-[#fafafa] p-5"
+          className="colourful-card rounded-[16px] p-5"
           onSubmit={(e) => {
             e.preventDefault();
             void executeSearch({ page: 1 });
@@ -443,7 +443,7 @@ export function JobsDirectoryClient({
       ) : null}
 
       {/* Results Header & Layout Toggle */}
-      <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--border-stone)] pb-3">
+      <div className="colourful-card flex flex-wrap items-center justify-between gap-3 rounded-[12px] px-4 py-3">
         <p className="text-sm text-[var(--text-muted)]" role="status" aria-live="polite">
           Showing <strong className="text-[var(--text-ink)]">{result.vacancies.length}</strong> of{" "}
           <strong className="text-[var(--text-ink)]">{result.total}</strong> verified{" "}
@@ -540,7 +540,7 @@ export function JobsDirectoryClient({
           ) : null}
         </>
       ) : (
-        <div className="rounded-[12px] border border-black/[0.05] bg-[#f5f5f5] px-6 py-10 sm:px-10 sm:py-12">
+        <div className="colourful-card rounded-[16px] px-6 py-10 sm:px-10 sm:py-12">
           <div className="grid gap-8 lg:grid-cols-12 lg:items-center">
             <div className="lg:col-span-7">
               <h2 className="gallery-h2 text-black">No active vacancies published right now</h2>

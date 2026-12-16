@@ -25,8 +25,8 @@ export function SiteFooter() {
 
   return (
     <>
-      <footer className="site-footer no-print mx-auto w-full max-w-[1440px] px-5 pt-10 pb-24">
-        <div className="flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
+      <footer className="site-footer no-print relative z-10 mx-auto w-full max-w-[1440px] px-5 pt-8 pb-24">
+        <div className="colourful-card flex flex-col gap-5 rounded-[16px] px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
           <Link
             href={ROUTES.home}
             className="text-[14px] font-bold tracking-[-0.02em] text-black no-underline"
@@ -36,11 +36,11 @@ export function SiteFooter() {
 
           <nav
             aria-label="Footer"
-            className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-8 sm:gap-y-2 sm:pr-36"
+            className="flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center sm:gap-x-7 sm:gap-y-2"
           >
             <a
               href={`mailto:${VERIFIED_PORTFOLIO.contact.email}`}
-              className="text-[14px] font-bold tracking-[-0.02em] text-black/50 transition hover:text-black"
+              className="text-[14px] font-semibold tracking-[-0.02em] text-[#475569] transition hover:text-black"
             >
               Email
             </a>
@@ -48,7 +48,7 @@ export function SiteFooter() {
               <Link
                 key={item.href}
                 href={item.href}
-                className="text-[14px] font-bold tracking-[-0.02em] text-black/50 transition hover:text-black"
+                className="text-[14px] font-semibold tracking-[-0.02em] text-[#475569] transition hover:text-black"
               >
                 {item.label}
               </Link>

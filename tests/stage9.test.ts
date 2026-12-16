@@ -97,4 +97,29 @@ describe("Stage 9 Platform QA, SEO & Security Regression Audit", () => {
       expect(content.toLowerCase()).not.toContain("heritage advisor");
     }
   });
+
+  it("includes all generated heritage images and atmospheric effects cleanly", () => {
+    const expectedImages = [
+      "akhil-portrait.jpg",
+      "hero-vazhachal-rainforest.jpg",
+      "conservation-manuscripts-studio.jpg",
+      "heritage-museum-gallery.jpg",
+      "kerala-monsoon-courtyard.jpg",
+    ];
+    for (const filename of expectedImages) {
+      expect(statSync(path.resolve(process.cwd(), "public/images", filename)).size).toBeGreaterThan(
+        10_000
+      );
+    }
+
+    const atmosphereSrc = readFileSync(
+      path.resolve(process.cwd(), "src/components/layout/AtmosphericEffects.tsx"),
+      "utf8"
+    );
+    expect(atmosphereSrc).toContain('"rain"');
+    expect(atmosphereSrc).toContain('"snow"');
+    expect(atmosphereSrc).toContain('"petals"');
+    expect(atmosphereSrc).toContain('"fireflies"');
+    expect(atmosphereSrc).toContain('"off"');
+  });
 });

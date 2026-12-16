@@ -45,8 +45,8 @@ export default function PortfolioPage() {
           <PortfolioScrollSpyNav sections={PORTFOLIO_SECTIONS} />
         </aside>
 
-        {/* Main Unboxed Editorial Monograph */}
-        <div className="space-y-16 lg:col-span-9">
+        {/* Main Frosted Editorial Monograph */}
+        <div className="colourful-card space-y-16 rounded-[20px] p-6 sm:p-10 lg:col-span-9">
           {/* 01. Biography & Compact Name Tag Header */}
           <section id="biography" tabIndex={-1}>
             <div className="max-w-3xl">
@@ -260,7 +260,20 @@ export default function PortfolioPage() {
               <strong>Verified Role:</strong>{" "}
               {VERIFIED_PORTFOLIO.assfManuscriptPlaceholder.verifiedRoleSummary}
             </p>
-            <div className="mt-4 border-l-2 border-[var(--accent-bronze)] bg-[var(--accent-amber-bg)] px-5 py-4 text-sm text-[var(--text-ink)]">
+            <figure className="mt-5 overflow-hidden rounded-[12px] border border-amber-600/20 bg-amber-50/40">
+              <img
+                src="/images/conservation-manuscripts-studio.jpg"
+                alt="Editorial conservation studio setup with palm-leaf manuscript bundles, natural mineral pigments, brushes, and brass magnifying lens"
+                width={960}
+                height={540}
+                loading="lazy"
+                className="aspect-[16/9] max-h-[280px] w-full object-cover"
+              />
+              <figcaption className="px-4 py-2 text-xs text-[var(--text-muted)]">
+                Illustrative studio view representing manuscript care, pigments, and archival documentation practice.
+              </figcaption>
+            </figure>
+            <div className="mt-4 rounded-r-lg border-l-4 border-[var(--accent-bronze)] bg-[var(--accent-amber-bg)] px-5 py-4 text-sm text-[var(--text-ink)]">
               {VERIFIED_PORTFOLIO.assfManuscriptPlaceholder.confirmationNote}
             </div>
           </section>
@@ -269,11 +282,11 @@ export default function PortfolioPage() {
           <section
             id="vazhachal"
             tabIndex={-1}
-            className="rounded-[12px] border border-black/[0.05] bg-[#f5f5f5] px-6 py-8 sm:px-10 sm:py-10"
+            className="rounded-[14px] border border-emerald-600/20 bg-emerald-50/65 px-6 py-8 sm:px-10 sm:py-10"
           >
-            <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-black/[0.08] pb-4">
+            <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-emerald-900/10 pb-4">
               <div>
-                <p className="text-xs font-medium text-[#6e6e6e]">
+                <p className="text-xs font-semibold text-emerald-800">
                   Flagship institutional planning project
                 </p>
                 <h2 className="gallery-h2 mt-1 text-black">
@@ -281,6 +294,17 @@ export default function PortfolioPage() {
                 </h2>
               </div>
               <VerificationBadge status="verified" />
+            </div>
+
+            <div className="mt-5 overflow-hidden rounded-[12px] border border-emerald-900/15">
+              <img
+                src="/images/hero-vazhachal-rainforest.jpg"
+                alt="Western Ghats monsoon forest interpretation context featuring rainforest canopy, misty waterfall, and wooden walkway"
+                width={960}
+                height={540}
+                loading="lazy"
+                className="aspect-[16/9] max-h-[300px] w-full object-cover"
+              />
             </div>
 
             {VERIFIED_PORTFOLIO.projects
@@ -313,6 +337,17 @@ export default function PortfolioPage() {
                 Exhibition Projects, Workshops &amp; Outreach
               </h2>
               <VerificationBadge status="verified" />
+            </div>
+
+            <div className="mt-5 overflow-hidden rounded-[12px] border border-black/[0.08]">
+              <img
+                src="/images/heritage-museum-gallery.jpg"
+                alt="Illuminated museum exhibition gallery with terracotta and sapphire walls and artefact vitrines"
+                width={960}
+                height={540}
+                loading="lazy"
+                className="aspect-[16/9] max-h-[260px] w-full object-cover"
+              />
             </div>
 
             <div className="mt-7 grid gap-8 md:grid-cols-2">
@@ -399,10 +434,22 @@ export default function PortfolioPage() {
                       className="aspect-[4/3] w-full rounded-[10px] border border-black/[0.05] object-cover"
                     />
                   ) : (
-                    <div className="flex aspect-[4/3] items-center justify-center rounded-[10px] border border-black/[0.08] bg-[#f5f5f5] p-6 text-center">
-                      <p className="text-xs leading-relaxed text-[#6e6e6e]">
-                        {item.subject}
-                      </p>
+                    <div className="overflow-hidden rounded-[10px] border border-black/[0.08] bg-slate-950">
+                      <div className="relative aspect-[4/3] w-full">
+                        <img
+                          src="/images/kerala-monsoon-courtyard.jpg"
+                          alt="Atmospheric Kerala heritage courtyard study during twilight rain"
+                          width={520}
+                          height={380}
+                          loading="lazy"
+                          className="h-full w-full object-cover opacity-55"
+                        />
+                        <div className="absolute inset-0 flex items-center justify-center bg-black/45 p-5 text-center">
+                          <p className="rounded-lg bg-white/90 px-4 py-3 text-xs leading-relaxed font-medium text-slate-900 shadow-sm">
+                            {item.subject}
+                          </p>
+                        </div>
+                      </div>
                     </div>
                   )}
                   <div className="mt-3 border-b border-[var(--border-stone)] pb-3">

@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 export default function DisclosuresPage() {
   return (
     <main className="mx-auto max-w-4xl px-5 py-10 sm:px-10 sm:py-14">
-      <header className="border-b border-[var(--border-stone)] pb-6">
+      <header className="colourful-card rounded-[16px] p-6 sm:p-8">
         <h1 className="gallery-display text-[var(--text-ink)]">
           Editorial &amp; Monetisation Disclosures
         </h1>
