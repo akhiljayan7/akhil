@@ -3,6 +3,17 @@ import { NextResponse, type NextRequest } from "next/server";
 import { ROUTES } from "@/lib/routes";
 
 export async function middleware(request: NextRequest) {
+  const host = request.headers.get("host") ?? request.nextUrl.hostname;
+  const forwardedProto = request.headers.get("x-forwarded-proto");
+  const isLocalHost =
+    host.startsWith("localhost") || host.startsWith("127.0.0.1") || host.startsWith("[::1]");
+
+  if (!isLocalHost && (forwardedProto === "http" || request.nextUrl.protocol === "http:")) {
+    const httpsUrl = request.nextUrl.clone();
+    httpsUrl.protocol = "https:";
+    return NextResponse.redirect(httpsUrl, 301);
+  }
+
   let response = NextResponse.next({ request });
 
   const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;

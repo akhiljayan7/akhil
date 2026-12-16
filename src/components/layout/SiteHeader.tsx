@@ -4,7 +4,6 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
-import { VERIFIED_PORTFOLIO } from "@/data/verified-profile";
 import { ROUTES } from "@/lib/routes";
 import { BrandMark } from "./BrandLogo";
 
@@ -42,27 +41,18 @@ export function SiteHeader() {
   return (
     <header className="site-header pointer-events-none no-print px-5 pt-5">
       <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4">
-        {/* Top-Left: Domain Emblem + Circular Avatar + Stacked Name & Title */}
+        {/* Top-Left: ATJ Emblem + Larger Name & Headline */}
         <Link
           href={ROUTES.home}
           onClick={() => setMobileOpen(false)}
-          className="frosted-pill pointer-events-auto flex shrink-0 items-center gap-2.5 rounded-[12px] p-1 text-black no-underline md:pr-3.5"
+          className="frosted-pill pointer-events-auto flex shrink-0 items-center gap-3 rounded-[12px] p-1.5 text-black no-underline md:pr-4"
         >
-          <span className="flex shrink-0 items-center gap-1.5">
-            <BrandMark size={38} />
-            <img
-              src={VERIFIED_PORTFOLIO.portraitImage}
-              alt="Akhil Thattaruparambil Jayan"
-              width={38}
-              height={38}
-              className="h-[38px] w-[38px] shrink-0 rounded-full border border-black/[0.08] object-cover shadow-xs"
-            />
-          </span>
+          <BrandMark size={42} />
           <span className="hidden md:block">
-            <span className="block text-[14px] leading-tight font-bold tracking-[-0.02em] text-black">
-              Akhil TJ <span className="font-medium text-black/45">· akhiltj.in</span>
+            <span className="block text-[18px] leading-tight font-bold tracking-[-0.02em] text-black">
+              Akhil T J
             </span>
-            <span className="block text-[13px] leading-tight font-medium tracking-[-0.02em] text-black/55">
+            <span className="block text-[14px] leading-tight font-medium tracking-[-0.015em] text-black/65">
               Museologist &amp; Heritage Professional
             </span>
           </span>
