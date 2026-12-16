@@ -204,7 +204,7 @@ export function JobsDirectoryClient({
                   type="search"
                   value={q}
                   onChange={(e) => setQ(e.target.value)}
-                  placeholder="e.g. conservation, registrar, FSJ, provenance..."
+                  placeholder="Role, material, or museum..."
                   enterKeyHint="search"
                   autoCorrect="off"
                   spellCheck={false}
@@ -251,7 +251,7 @@ export function JobsDirectoryClient({
                 onChange={(e) => setCategory(e.target.value)}
                 className="field-control mt-1.5"
               >
-                <option value="all">All 8 Heritage Sectors</option>
+                <option value="all">All Sectors</option>
                 {HERITAGE_CAREER_CATEGORIES.map((cat) => (
                   <option key={cat.slug} value={cat.slug}>
                     {cat.name}
