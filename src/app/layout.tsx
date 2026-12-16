@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { AuthHashRedirector } from "@/components/auth/AuthHashRedirector";
 import { AtmosphereProvider } from "@/components/layout/AtmosphericEffects";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -34,6 +35,7 @@ export default function RootLayout({
       <body className="flex min-h-dvh flex-col antialiased">
         <AdSenseScript />
         <AtmosphereProvider>
+          <AuthHashRedirector />
           <a className="skip-link" href="#main-content">
             Skip to main content
           </a>
