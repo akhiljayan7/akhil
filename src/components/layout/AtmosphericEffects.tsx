@@ -2,6 +2,7 @@
 
 import {
   createContext,
+  useCallback,
   useContext,
   useEffect,
   useMemo,
@@ -154,13 +155,23 @@ function WeatherIcon({ mode, size = 14 }: { mode: WeatherEffectMode; size?: numb
   }
 }
 
-export function AtmosphereProvider({ children }: { children: ReactNode }) {
+export function AtmosphereProvider({
+  children,
+  defaultPalette = "monsoon",
+  defaultEffect = "rain",
+}: {
+  children: ReactNode;
+  defaultPalette?: ScenePaletteMode;
+  defaultEffect?: WeatherEffectMode;
+}) {
   const pathname = usePathname() || "/";
   const isAdminRoute = pathname.startsWith("/admin");
 
-  const [effect, setEffectState] = useState<WeatherEffectMode>("rain");
-  const [palette, setPaletteState] = useState<ScenePaletteMode>("monsoon");
-  const [lastActiveEffect, setLastActiveEffect] = useState<Exclude<WeatherEffectMode, "off">>("rain");
+  const [effect, setEffectState] = useState<WeatherEffectMode>(defaultEffect);
+  const [palette, setPaletteState] = useState<ScenePaletteMode>(defaultPalette);
+  const [lastActiveEffect, setLastActiveEffect] = useState<Exclude<WeatherEffectMode, "off">>(
+    defaultEffect === "off" ? "rain" : defaultEffect
+  );
   const [hydrated, setHydrated] = useState(false);
 
   useEffect(() => {
@@ -196,8 +207,8 @@ export function AtmosphereProvider({ children }: { children: ReactNode }) {
       typeof window !== "undefined" &&
       window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const resolvedEffect = savedEffect ?? (prefersReduced ? "off" : "rain");
-    const resolvedPalette = savedPalette ?? "monsoon";
+    const resolvedEffect = savedEffect ?? (prefersReduced ? "off" : defaultEffect);
+    const resolvedPalette = savedPalette ?? defaultPalette;
 
     setEffectState(resolvedEffect);
     setPaletteState(resolvedPalette);
@@ -205,7 +216,7 @@ export function AtmosphereProvider({ children }: { children: ReactNode }) {
       setLastActiveEffect(resolvedEffect);
     }
     setHydrated(true);
-  }, []);
+  }, [defaultEffect, defaultPalette]);
 
   useEffect(() => {
     if (!hydrated || typeof document === "undefined") return;
@@ -214,27 +225,44 @@ export function AtmosphereProvider({ children }: { children: ReactNode }) {
       return;
     }
     document.documentElement.dataset.scenePalette = palette;
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({ effect, palette }));
-    } catch {
-      // Ignore storage access errors
-    }
-  }, [effect, palette, hydrated, isAdminRoute]);
+  }, [palette, hydrated, isAdminRoute]);
 
-  const setEffect = (next: WeatherEffectMode) => {
-    setEffectState(next);
-    if (next !== "off") {
-      setLastActiveEffect(next);
-    }
-  };
+  const persistUserChoice = useCallback(
+    (nextEffect: WeatherEffectMode, nextPalette: ScenePaletteMode) => {
+      try {
+        window.localStorage.setItem(
+          STORAGE_KEY,
+          JSON.stringify({ effect: nextEffect, palette: nextPalette })
+        );
+      } catch {
+        // Ignore storage access errors
+      }
+    },
+    []
+  );
 
-  const setPalette = (next: ScenePaletteMode) => {
-    setPaletteState(next);
-  };
+  const setEffect = useCallback(
+    (next: WeatherEffectMode) => {
+      setEffectState(next);
+      if (next !== "off") {
+        setLastActiveEffect(next);
+      }
+      persistUserChoice(next, palette);
+    },
+    [palette, persistUserChoice]
+  );
+
+  const setPalette = useCallback(
+    (next: ScenePaletteMode) => {
+      setPaletteState(next);
+      persistUserChoice(effect, next);
+    },
+    [effect, persistUserChoice]
+  );
 
   const value = useMemo(
     () => ({ effect, palette, setEffect, setPalette }),
-    [effect, palette]
+    [effect, palette, setEffect, setPalette]
   );
 
   return (

@@ -598,7 +598,7 @@ export async function POST(
       if (!parsed.success) {
         return NextResponse.json({ error: parsed.error.issues[0]?.message }, { status: 400 });
       }
-      await Promise.all([
+      const tasks = [
         supabase
           .from("site_settings")
           .upsert(
@@ -630,7 +630,27 @@ export async function POST(
             },
             { onConflict: "key" }
           ),
-      ]);
+      ];
+      if (parsed.data.defaultPalette && parsed.data.defaultEffect) {
+        tasks.push(
+          supabase
+            .from("site_settings")
+            .upsert(
+              {
+                key: "atmosphere_defaults",
+                is_public: true,
+                description: "Default site theme palette and atmospheric animation",
+                value_json: {
+                  defaultPalette: parsed.data.defaultPalette,
+                  defaultEffect: parsed.data.defaultEffect,
+                },
+                updated_by: ctx.userId,
+              },
+              { onConflict: "key" }
+            )
+        );
+      }
+      await Promise.all(tasks);
       await logAdminActivity(supabase, ctx, {
         action: "settings.update",
         entityType: "site_settings",

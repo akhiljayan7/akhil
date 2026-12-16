@@ -139,3 +139,77 @@ export async function getActiveAffiliateLinks(): Promise<PublicAffiliateLink[]> 
     isSafeHttpUrl(item.destination_url)
   );
 }
+
+export interface AtmosphereDefaults {
+  defaultPalette: "monsoon" | "terracotta" | "winter" | "festival";
+  defaultEffect: "rain" | "snow" | "petals" | "fireflies" | "off";
+}
+
+export const DEFAULT_ATMOSPHERE: AtmosphereDefaults = {
+  defaultPalette: "monsoon",
+  defaultEffect: "rain",
+};
+
+export async function getAtmosphereDefaults(): Promise<AtmosphereDefaults> {
+  if (!isSupabaseConfigured()) return DEFAULT_ATMOSPHERE;
+  try {
+    const supabase = getAnonClient();
+    if (!supabase) return DEFAULT_ATMOSPHERE;
+
+    const { data } = await supabase
+      .from("site_settings")
+      .select("value_json")
+      .eq("key", "atmosphere_defaults")
+      .eq("is_public", true)
+      .maybeSingle();
+
+    const raw = (data?.value_json ?? {}) as Partial<AtmosphereDefaults>;
+    const validPalette =
+      raw.defaultPalette === "monsoon" ||
+      raw.defaultPalette === "terracotta" ||
+      raw.defaultPalette === "winter" ||
+      raw.defaultPalette === "festival"
+        ? raw.defaultPalette
+        : DEFAULT_ATMOSPHERE.defaultPalette;
+
+    const validEffect =
+      raw.defaultEffect === "rain" ||
+      raw.defaultEffect === "snow" ||
+      raw.defaultEffect === "petals" ||
+      raw.defaultEffect === "fireflies" ||
+      raw.defaultEffect === "off"
+        ? raw.defaultEffect
+        : DEFAULT_ATMOSPHERE.defaultEffect;
+
+    return { defaultPalette: validPalette, defaultEffect: validEffect };
+  } catch {
+    return DEFAULT_ATMOSPHERE;
+  }
+}
+
+export async function getSitePageContent(slug: string): Promise<{
+  title: string | null;
+  subtitle: string | null;
+}> {
+  if (!isSupabaseConfigured()) return { title: null, subtitle: null };
+  try {
+    const supabase = getAnonClient();
+    if (!supabase) return { title: null, subtitle: null };
+
+    const { data } = await supabase
+      .from("site_pages")
+      .select("title, subtitle, is_published")
+      .eq("slug", slug)
+      .eq("is_published", true)
+      .maybeSingle();
+
+    if (!data) return { title: null, subtitle: null };
+    return {
+      title: typeof data.title === "string" && data.title.trim() ? data.title.trim() : null,
+      subtitle:
+        typeof data.subtitle === "string" && data.subtitle.trim() ? data.subtitle.trim() : null,
+    };
+  } catch {
+    return { title: null, subtitle: null };
+  }
+}

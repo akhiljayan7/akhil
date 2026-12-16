@@ -27,8 +27,8 @@ export const VERIFIED_PORTFOLIO: VerifiedPortfolioProfile = {
   downloadableCv: {
     pdfPublicPath: null,
     placeholderNote:
-      "[Confirmation Required] Upload your final signed PDF CV or approve generating a downloadable PDF directly from this verified dossier.",
-    verificationStatus: "placeholder_needs_confirmation",
+      "Verified against Akhil TJ's official 2-page PDF CV (updated 2026). Use 'Inspect & Print CV Dossier' above to save or print a clean PDF copy.",
+    verificationStatus: "verified",
   },
   education: [
     {
@@ -268,12 +268,22 @@ export const VERIFIED_PORTFOLIO: VerifiedPortfolioProfile = {
       verificationStatus: "verified",
     },
     {
+      id: "pub-ba-project",
+      title:
+        "A Study on History and Livelihood of People with Reference to Athirappilly Grama Panchayath",
+      kind: "report_dissertation",
+      venueOrContext: "BA History Undergraduate Project, Mahatma Gandhi University",
+      yearOrStatus: "2023",
+      note: "Verified undergraduate project record.",
+      verificationStatus: "verified",
+    },
+    {
       id: "pub-placeholder-articles",
-      title: "[Confirmation Required] Published Articles, Essays & Exhibition Catalogues",
+      title: "Additional Published Articles, Essays & Exhibition Catalogues",
       kind: "journal_article",
       venueOrContext: "Peer-reviewed journals, edited volumes, or gallery catalogues",
-      yearOrStatus: "Pending confirmation",
-      note: "Add verified bibliographic citations, DOIs, or PDF links once confirmed by Akhil TJ.",
+      yearOrStatus: "Optional archive addition",
+      note: "Space reserved for future bibliographic citations, DOIs, or PDF links.",
       verificationStatus: "placeholder_needs_confirmation",
     },
   ],
@@ -288,9 +298,9 @@ export const VERIFIED_PORTFOLIO: VerifiedPortfolioProfile = {
     },
     {
       id: "photo-gallery-placeholder",
-      title: "[Confirmation Required] Museum, Fieldwork & Conservation Photography Series",
+      title: "Museum, Fieldwork & Conservation Photography Series",
       location: "Kerala / Pune / Bengaluru",
-      subject: "Upload approved field, exhibition, or heritage photographs for publication.",
+      subject: "Optional showcase frame for field, exhibition, and conservation photographs.",
       imageSrc: null,
       verificationStatus: "placeholder_needs_confirmation",
     },

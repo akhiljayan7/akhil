@@ -2,7 +2,10 @@ import Link from "next/link";
 import { AtmosphereQuickStrip } from "@/components/layout/AtmosphericEffects";
 import { AdSlotBanner } from "@/components/monetisation/AdSlotBanner";
 import { VERIFIED_PORTFOLIO } from "@/data/verified-profile";
+import { getSitePageContent } from "@/lib/monetisation/repository";
 import { ROUTES } from "@/lib/routes";
+
+export const dynamic = "force-dynamic";
 
 const SMALL_FOCUS_AREAS = [
   {
@@ -67,7 +70,16 @@ const HERITAGE_VISUAL_PLATES = [
   },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
+  const homeCopy = await getSitePageContent("home");
+  const heroHeadline =
+    homeCopy.title && !homeCopy.title.includes("—")
+      ? homeCopy.title
+      : "I am Akhil TJ, a museologist and heritage professional.";
+  const heroSubtitle =
+    homeCopy.subtitle ??
+    "Inside this website: my verified portfolio, international heritage job notifications, and free CV and application letter builders.";
+
   return (
     <main className="relative">
       {/* 1. Colorful Hero: Brief Intro, Atmosphere Controls & Compact Name Tag */}
@@ -75,11 +87,8 @@ export default function HomePage() {
         <div className="grid gap-8 lg:grid-cols-12 lg:items-start">
           <div className="lg:col-span-8">
             <h1 className="studio-statement scene-hero-text">
-              I am Akhil TJ, a museologist and heritage professional.{" "}
-              <span className="scene-hero-sub">
-                Inside this website: my verified portfolio, international heritage job
-                notifications, and free CV and application letter builders.
-              </span>
+              {heroHeadline}{" "}
+              <span className="scene-hero-sub">{heroSubtitle}</span>
             </h1>
 
             <div className="mt-6 flex flex-wrap items-center gap-3">

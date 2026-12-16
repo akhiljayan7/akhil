@@ -1048,41 +1048,151 @@ export function AdminDashboardClient({
             </AdminTable>
           ) : null}
 
-          {/* 11. WEBSITE PAGES */}
+          {/* 11. WEBSITE PAGES & HOMEPAGE COPY EDITOR */}
           {activeModule === "pages" ? (
-            <AdminTable id="pages-table" caption="CMS site pages" headers={["Slug", "Title", "Published", "Quick Action"]}>
-              {pages.map((p) => (
-                <tr key={String(p.id)}>
-                  <th scope="row" className="font-mono-meta text-xs">{String(p.slug)}</th>
-                  <td data-label="Title">{String(p.title)}</td>
-                  <td data-label="Published">{p.is_published ? "Published" : "Hidden"}</td>
-                  <td data-label="Quick Action">
-                    <button
-                      type="button"
-                      onClick={() =>
-                        void mutateResource(
-                          "pages",
-                          "POST",
-                          {
-                            id: p.id,
-                            slug: p.slug,
-                            title: p.title,
-                            subtitle: p.subtitle,
-                            seo_title: p.seo_title,
-                            seo_description: p.seo_description,
-                            is_published: !Boolean(p.is_published),
-                          },
-                          "Page status updated."
-                        )
-                      }
-                      className="text-xs font-semibold text-[var(--accent-forest)] underline"
-                    >
-                      Toggle Publish
-                    </button>
-                  </td>
-                </tr>
-              ))}
-            </AdminTable>
+            <div className="space-y-6">
+              <form
+                key={JSON.stringify(pages.find((p) => p.slug === "home") ?? {})}
+                className="space-y-4 rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] p-5"
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  const fd = new FormData(e.currentTarget);
+                  await mutateResource(
+                    "pages",
+                    "POST",
+                    {
+                      slug: String(fd.get("slug") || "home"),
+                      title: String(fd.get("title")),
+                      subtitle: String(fd.get("subtitle") || "") || null,
+                      seo_title: String(fd.get("seo_title") || "") || null,
+                      seo_description: String(fd.get("seo_description") || "") || null,
+                      is_published: fd.get("is_published") === "on",
+                    },
+                    "Page text & SEO updated live."
+                  );
+                }}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div>
+                    <h3 className="font-editorial text-lg font-bold">Edit Homepage &amp; Page Copy</h3>
+                    <p className="text-xs text-[var(--text-muted)]">
+                      Update your Homepage headline, intro subtitle, and SEO metadata live without editing code.
+                    </p>
+                  </div>
+                </div>
+
+                {(() => {
+                  const homeRow = pages.find((p) => p.slug === "home");
+                  return (
+                    <div className="grid gap-3 sm:grid-cols-2">
+                      <div>
+                        <label className="block text-xs font-semibold">Page Slug</label>
+                        <select name="slug" defaultValue="home" className="field-control mt-1">
+                          <option value="home">home (Homepage /)</option>
+                          <option value="portfolio">portfolio</option>
+                          <option value="careers">careers</option>
+                          <option value="disclosures">disclosures</option>
+                        </select>
+                      </div>
+                      <div className="flex items-end pb-2">
+                        <label className="flex items-center gap-2 text-sm font-medium">
+                          <input
+                            type="checkbox"
+                            name="is_published"
+                            defaultChecked={homeRow ? Boolean(homeRow.is_published) : true}
+                            className="h-4 w-4"
+                          />
+                          <span>Published on Live Website</span>
+                        </label>
+                      </div>
+                      <div className="sm:col-span-2">
+                        <label className="block text-xs font-semibold">Headline / Title</label>
+                        <input
+                          name="title"
+                          required
+                          defaultValue={
+                            typeof homeRow?.title === "string" && !homeRow.title.includes("—")
+                              ? homeRow.title
+                              : "I am Akhil TJ, a museologist and heritage professional."
+                          }
+                          className="field-control mt-1"
+                        />
+                      </div>
+                      <div className="sm:col-span-2">
+                        <label className="block text-xs font-semibold">Intro Subtitle / Description</label>
+                        <textarea
+                          name="subtitle"
+                          rows={2}
+                          defaultValue={
+                            typeof homeRow?.subtitle === "string"
+                              ? homeRow.subtitle
+                              : "Inside this website: my verified portfolio, international heritage job notifications, and free CV and application letter builders."
+                          }
+                          className="field-control mt-1"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-semibold">SEO Title (optional)</label>
+                        <input
+                          name="seo_title"
+                          defaultValue={String(homeRow?.seo_title ?? "")}
+                          className="field-control mt-1"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-semibold">SEO Description (optional)</label>
+                        <input
+                          name="seo_description"
+                          defaultValue={String(homeRow?.seo_description ?? "")}
+                          className="field-control mt-1"
+                        />
+                      </div>
+                    </div>
+                  );
+                })()}
+
+                <button
+                  type="submit"
+                  className="rounded-md bg-[var(--accent-forest)] px-5 py-2 text-xs font-semibold text-white"
+                >
+                  Save Page Text Live
+                </button>
+              </form>
+
+              <AdminTable id="pages-table" caption="CMS site pages" headers={["Slug", "Title", "Published", "Quick Action"]}>
+                {pages.map((p) => (
+                  <tr key={String(p.id)}>
+                    <th scope="row" className="font-mono-meta text-xs">{String(p.slug)}</th>
+                    <td data-label="Title">{String(p.title)}</td>
+                    <td data-label="Published">{p.is_published ? "Published" : "Hidden"}</td>
+                    <td data-label="Quick Action">
+                      <button
+                        type="button"
+                        onClick={() =>
+                          void mutateResource(
+                            "pages",
+                            "POST",
+                            {
+                              id: p.id,
+                              slug: p.slug,
+                              title: p.title,
+                              subtitle: p.subtitle,
+                              seo_title: p.seo_title,
+                              seo_description: p.seo_description,
+                              is_published: !Boolean(p.is_published),
+                            },
+                            "Page status updated."
+                          )
+                        }
+                        className="text-xs font-semibold text-[var(--accent-forest)] underline"
+                      >
+                        Toggle Publish
+                      </button>
+                    </td>
+                  </tr>
+                ))}
+              </AdminTable>
+            </div>
           ) : null}
 
           {/* 12. ANALYTICS & REVENUE */}
@@ -1170,13 +1280,16 @@ export function AdminDashboardClient({
             const secRow = settingsRows.find((r) => r.key === "admin_security_policy")?.value_json as
               | Record<string, unknown>
               | undefined;
+            const atmoRow = settingsRows.find((r) => r.key === "atmosphere_defaults")?.value_json as
+              | Record<string, unknown>
+              | undefined;
             return (
               <div className="space-y-6">
                 <AdminMfaPanel />
 
                 <form
                   key={JSON.stringify(settingsRows)}
-                  className="space-y-4 rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] p-6"
+                  className="space-y-5 rounded-xl border border-[var(--border-stone)] bg-[var(--bg-surface)] p-6"
                   onSubmit={async (e) => {
                     e.preventDefault();
                     const fd = new FormData(e.currentTarget);
@@ -1189,15 +1302,52 @@ export function AdminDashboardClient({
                         sponsoredListingsEnabled: fd.get("sponsoredListingsEnabled") === "on",
                         paidCvReviewEnabled: fd.get("paidCvReviewEnabled") === "on",
                         requireMfaForSuperAdmin: fd.get("requireMfaForSuperAdmin") === "on",
+                        defaultPalette: String(fd.get("defaultPalette") || "monsoon"),
+                        defaultEffect: String(fd.get("defaultEffect") || "rain"),
                       },
-                      "Platform settings updated."
+                      "Website design, effects & settings updated."
                     );
                   }}
                 >
-                  <h3 className="font-editorial text-lg font-bold">Monetisation &amp; Security Policy</h3>
-                  <p className="text-xs text-[var(--text-muted)]">
-                    Loaded setting keys: {settingsRows.length}. Public admin signup remains permanently disabled.
-                  </p>
+                  <div>
+                    <h3 className="font-editorial text-lg font-bold">
+                      Design Theme, Effects, Monetisation &amp; Security Policy
+                    </h3>
+                    <p className="mt-1 text-xs text-[var(--text-muted)]">
+                      Loaded setting keys: {settingsRows.length}. Set the default colourful backdrop and weather animation visitors see first.
+                    </p>
+                  </div>
+
+                  <div className="grid gap-4 rounded-lg border border-[var(--border-stone)] bg-[var(--bg-stone)] p-4 sm:grid-cols-2">
+                    <div>
+                      <label className="block text-xs font-semibold">Default Colourful Background</label>
+                      <select
+                        name="defaultPalette"
+                        defaultValue={String(atmoRow?.defaultPalette ?? "monsoon")}
+                        className="field-control mt-1.5"
+                      >
+                        <option value="monsoon">Monsoon Emerald &amp; Gold</option>
+                        <option value="terracotta">Terracotta Gallery</option>
+                        <option value="winter">Winter Archive Blue</option>
+                        <option value="festival">Kerala Twilight Indigo</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label className="block text-xs font-semibold">Default Weather Animation</label>
+                      <select
+                        name="defaultEffect"
+                        defaultValue={String(atmoRow?.defaultEffect ?? "rain")}
+                        className="field-control mt-1.5"
+                      >
+                        <option value="rain">Monsoon Rain</option>
+                        <option value="snow">Winter Snow</option>
+                        <option value="petals">Blossoms &amp; Leaves</option>
+                        <option value="fireflies">Festival Fireflies</option>
+                        <option value="off">Off (Calm Static)</option>
+                      </select>
+                    </div>
+                  </div>
+
                   <div className="grid gap-3 text-sm sm:grid-cols-2">
                     <label className="flex items-center gap-2">
                       <input type="checkbox" name="adsenseEnabled" defaultChecked={Boolean(monRow?.adsenseEnabled)} className="h-4 w-4" />

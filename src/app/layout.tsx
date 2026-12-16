@@ -4,6 +4,7 @@ import { AtmosphereProvider } from "@/components/layout/AtmosphericEffects";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { AdSenseScript } from "@/components/monetisation/AdSenseScript";
+import { getAtmosphereDefaults } from "@/lib/monetisation/repository";
 import { SITE_URL } from "@/lib/routes";
 import "./globals.css";
 
@@ -25,16 +26,21 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const atmosphere = await getAtmosphereDefaults();
+
   return (
-    <html lang="en">
+    <html lang="en" data-scene-palette={atmosphere.defaultPalette}>
       <body className="flex min-h-dvh flex-col antialiased">
         <AdSenseScript />
-        <AtmosphereProvider>
+        <AtmosphereProvider
+          defaultPalette={atmosphere.defaultPalette}
+          defaultEffect={atmosphere.defaultEffect}
+        >
           <AuthHashRedirector />
           <a className="skip-link" href="#main-content">
             Skip to main content

@@ -57,13 +57,14 @@ describe("Stage 2 Platform Architecture & Verified Portfolio Integrity", () => {
     expect(existsSync(portraitFile)).toBe(true);
   });
 
-  it("explicitly marks unconfirmed sections as placeholders instead of fabricating data", () => {
+  it("verifies core CV dossier and preserves optional archive placeholders safely", () => {
+    expect(VERIFIED_PORTFOLIO.downloadableCv.verificationStatus).toBe("verified");
     expect(VERIFIED_PORTFOLIO.assfManuscriptPlaceholder.verificationStatus).toBe(
       "placeholder_needs_confirmation"
     );
-    expect(VERIFIED_PORTFOLIO.downloadableCv.verificationStatus).toBe(
-      "placeholder_needs_confirmation"
-    );
+    expect(
+      VERIFIED_PORTFOLIO.publications.some((p) => p.verificationStatus === "verified")
+    ).toBe(true);
     expect(
       VERIFIED_PORTFOLIO.publications.some(
         (p) => p.verificationStatus === "placeholder_needs_confirmation"
