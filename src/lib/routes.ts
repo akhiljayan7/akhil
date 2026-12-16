@@ -13,6 +13,7 @@ export const ROUTES = {
   adminLogin: "/admin/login",
   adminDashboard: "/admin/dashboard",
   disclosures: "/disclosures",
+  acknowledgements: "/acknowledgements",
   privacy: "/privacy",
   terms: "/terms",
 } as const;

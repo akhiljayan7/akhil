@@ -43,13 +43,13 @@ describe("Stage 9 Platform QA, SEO & Security Regression Audit", () => {
       expect.arrayContaining([
         "https://akhiltj.in",
         "https://akhiltj.in/portfolio",
-        "https://akhiltj.in/careers",
         "https://akhiltj.in/careers/jobs",
         "https://akhiltj.in/careers/cv-builder",
         "https://akhiltj.in/careers/letter-builder",
         "https://akhiltj.in/careers/resources",
         "https://akhiltj.in/careers/employers",
         "https://akhiltj.in/disclosures",
+        "https://akhiltj.in/acknowledgements",
         "https://akhiltj.in/privacy",
         "https://akhiltj.in/terms",
       ])

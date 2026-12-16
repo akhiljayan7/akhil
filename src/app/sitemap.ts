@@ -7,13 +7,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const staticPaths = [
     { path: ROUTES.home, priority: 1.0, changeFrequency: "weekly" as const },
     { path: ROUTES.portfolio, priority: 0.9, changeFrequency: "monthly" as const },
-    { path: ROUTES.careers, priority: 0.9, changeFrequency: "daily" as const },
     { path: ROUTES.jobs, priority: 0.9, changeFrequency: "daily" as const },
     { path: ROUTES.cvBuilder, priority: 0.8, changeFrequency: "monthly" as const },
     { path: ROUTES.letterBuilder, priority: 0.8, changeFrequency: "monthly" as const },
     { path: ROUTES.resources, priority: 0.8, changeFrequency: "weekly" as const },
     { path: ROUTES.employers, priority: 0.7, changeFrequency: "monthly" as const },
     { path: ROUTES.disclosures, priority: 0.5, changeFrequency: "monthly" as const },
+    { path: ROUTES.acknowledgements, priority: 0.4, changeFrequency: "monthly" as const },
     { path: ROUTES.privacy, priority: 0.4, changeFrequency: "yearly" as const },
     { path: ROUTES.terms, priority: 0.4, changeFrequency: "yearly" as const },
   ];

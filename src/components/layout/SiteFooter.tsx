@@ -8,8 +8,6 @@ import { PUBLIC_FEATURE_FLAGS } from "@/lib/feature-flags";
 import { ROUTES } from "@/lib/routes";
 import { HeritageAudioPlayer } from "./HeritageAudioPlayer";
 
-const LAST_UPDATED_LABEL = "16 December 2026";
-
 const BASE_FOOTER_LINKS = [
   { href: ROUTES.portfolio, label: "Portfolio" },
   { href: ROUTES.jobs, label: "Jobs" },
@@ -17,7 +15,7 @@ const BASE_FOOTER_LINKS = [
   { href: ROUTES.resources, label: "Career resources" },
   { href: ROUTES.employers, label: "Submit a job" },
   { href: ROUTES.careersAccount, label: "Job alerts" },
-  { href: "/acknowledgements", label: "Acknowledgements" },
+  { href: ROUTES.acknowledgements, label: "Acknowledgements" },
   { href: ROUTES.privacy, label: "Privacy" },
   { href: ROUTES.terms, label: "Terms" },
   { href: ROUTES.disclosures, label: "Disclosures" },
@@ -28,7 +26,7 @@ const FOOTER_LINKS = PUBLIC_FEATURE_FLAGS.showAdminFooterLink
   ? [...BASE_FOOTER_LINKS, { href: ROUTES.adminLogin, label: "Admin" }]
   : BASE_FOOTER_LINKS;
 
-export function SiteFooter() {
+export function SiteFooter({ lastUpdatedLabel = "16 December 2026" }: { lastUpdatedLabel?: string }) {
   const pathname = usePathname() || "/";
   const isAdminRoute = pathname.startsWith("/admin");
 
@@ -64,7 +62,7 @@ export function SiteFooter() {
                 {VERIFIED_PORTFOLIO.contact.email}
               </a>
             </p>
-            <p>Last updated: {LAST_UPDATED_LABEL}</p>
+            <p>Last updated: {lastUpdatedLabel}</p>
           </div>
         </div>
       </footer>

@@ -57,13 +57,20 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  const lastUpdatedLabel = new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date());
+
   const atmosphere = await getAtmosphereDefaults();
   const structuredData = [
     {
       "@context": "https://schema.org",
       "@type": "WebSite",
       name: "Akhil T J",
-      alternateName: "Akhil T J Digital Platform",
+      alternateName: "Akhil Thattaruparambil Jayan",
       url: SITE_URL,
       potentialAction: {
         "@type": "SearchAction",
@@ -78,7 +85,11 @@ export default async function RootLayout({
       alternateName: VERIFIED_PORTFOLIO.shortName,
       url: `${SITE_URL}${ROUTES.portfolio}`,
       image: `${SITE_URL}${VERIFIED_PORTFOLIO.portraitImage}`,
-      jobTitle: "Museologist & Heritage Professional",
+      jobTitle: "Museologist and heritage professional",
+      alumniOf: VERIFIED_PORTFOLIO.education.map((edu) => ({
+        "@type": "CollegeOrUniversity",
+        name: edu.institution,
+      })),
       memberOf: {
         "@type": "Organization",
         name: "International Council of Museums (ICOM)",
@@ -108,7 +119,7 @@ export default async function RootLayout({
           <div id="main-content" className="relative z-10 flex-1">
             {children}
           </div>
-          <SiteFooter />
+          <SiteFooter lastUpdatedLabel={lastUpdatedLabel} />
         </AtmosphereProvider>
       </body>
     </html>
