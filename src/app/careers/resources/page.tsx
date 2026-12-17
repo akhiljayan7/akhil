@@ -12,7 +12,7 @@ import { ROUTES } from "@/lib/routes";
 export const metadata: Metadata = {
   title: { absolute: "Career resources | Akhil T J" },
   description:
-    "Museum and conservation application guides, volunteer placements in Europe (FSJ and BFD), and international heritage reference bodies.",
+    "Guides for museum and curatorial applications, international conferences and symposia, conservation documentation, fellowships, and scholarships.",
 };
 
 export default function ResourcesPage() {

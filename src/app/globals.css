@@ -156,11 +156,19 @@
   color: #f8fafc;
 }
 
+:root[data-scene-palette="festival"] body .scene-hero-strong {
+  color: #ffffff;
+}
+
 :root[data-scene-palette="festival"] body .scene-hero-sub {
   color: #e2e8f0;
 }
 
 .scene-hero-text {
+  color: var(--text-ink);
+}
+
+.scene-hero-strong {
   color: var(--text-ink);
 }
 

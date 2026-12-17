@@ -19,12 +19,47 @@ interface AdSlotBannerProps {
   placeholderHint?: string;
 }
 
+function getEmbedVideoUrl(rawUrl: string): string | null {
+  try {
+    const parsed = new URL(rawUrl);
+    const host = parsed.hostname.replace(/^www\./, "").toLowerCase();
+
+    if (host === "youtu.be") {
+      const id = parsed.pathname.split("/").filter(Boolean)[0];
+      return id ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}` : null;
+    }
+
+    if (host === "youtube.com" || host === "m.youtube.com" || host === "youtube-nocookie.com") {
+      if (parsed.pathname.startsWith("/watch")) {
+        const id = parsed.searchParams.get("v");
+        return id ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}` : null;
+      }
+      const parts = parsed.pathname.split("/").filter(Boolean);
+      if ((parts[0] === "shorts" || parts[0] === "embed" || parts[0] === "live") && parts[1]) {
+        return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(parts[1])}`;
+      }
+    }
+
+    if (host === "vimeo.com" || host === "player.vimeo.com") {
+      const parts = parsed.pathname.split("/").filter(Boolean);
+      const id = parts[parts.length - 1];
+      if (id && /^\d+$/.test(id)) {
+        return `https://player.vimeo.com/video/${id}`;
+      }
+    }
+  } catch {
+    return null;
+  }
+
+  return null;
+}
+
 export async function AdSlotBanner({
   placement,
   showPreviewPlaceholder = false,
   mediaKind = "any",
   placeholderTitle = "Sponsored photo or video space",
-  placeholderHint = "Reserved inline placement for partner photos, Google AdSense, or trending video features. Configured under Admin → Advertisements.",
+  placeholderHint = "Reserved inline placement for partner photos, Google AdSense, YouTube videos, or trending clips. Configured in Admin under Advertisements.",
 }: AdSlotBannerProps) {
   if (!PUBLIC_FEATURE_FLAGS.showAdsAndSponsors) {
     return null;
@@ -38,6 +73,7 @@ export async function AdSlotBanner({
   const directAd = ads.find((ad) => ad.network !== "adsense");
   if (directAd) {
     const safeVideoUrl = directAd.video_url && isSafeHttpUrl(directAd.video_url) ? directAd.video_url : null;
+    const embedVideoUrl = safeVideoUrl ? getEmbedVideoUrl(safeVideoUrl) : null;
     const safeImageUrl = directAd.image_url && isSafeHttpUrl(directAd.image_url) ? directAd.image_url : null;
     const safeTargetUrl =
       directAd.target_url && isSafeHttpUrl(directAd.target_url) ? directAd.target_url : null;
@@ -50,14 +86,25 @@ export async function AdSlotBanner({
         <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#6e6e6e]">
           <span className="font-medium text-black">
             {directAd.disclosure_label}
-            {directAd.sponsor_name ? ` · ${directAd.sponsor_name}` : ""}
+            {directAd.sponsor_name ? ` - ${directAd.sponsor_name}` : ""}
           </span>
           <Link href={ROUTES.disclosures} className="underline hover:text-black">
             Disclosure
           </Link>
         </div>
 
-        {safeVideoUrl ? (
+        {embedVideoUrl ? (
+          <div className="mt-3 overflow-hidden rounded-[10px] border border-black/[0.06] bg-black">
+            <iframe
+              src={embedVideoUrl}
+              title={directAd.title}
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              allowFullScreen
+              className="aspect-video w-full border-0"
+            />
+          </div>
+        ) : safeVideoUrl ? (
           <div className="mt-3 overflow-hidden rounded-[10px] border border-black/[0.06] bg-black">
             <video
               controls
@@ -95,7 +142,16 @@ export async function AdSlotBanner({
         ) : null}
 
         <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-          <p className="text-sm font-medium text-black">{directAd.title}</p>
+          <div className="flex items-center gap-3">
+            {safeVideoUrl && safeImageUrl ? (
+              <img
+                src={safeImageUrl}
+                alt={`${directAd.title} thumbnail`}
+                className="h-11 w-16 shrink-0 rounded-[6px] border border-black/[0.08] object-cover"
+              />
+            ) : null}
+            <p className="text-sm font-medium text-black">{directAd.title}</p>
+          </div>
           {safeTargetUrl ? (
             <a
               href={safeTargetUrl}
@@ -103,7 +159,7 @@ export async function AdSlotBanner({
               rel="noopener noreferrer sponsored"
               className="inline-flex items-center gap-1.5 rounded-[8px] bg-black px-3.5 py-1.5 text-xs font-medium text-white no-underline hover:bg-black/80"
             >
-              <span>Visit Sponsor</span>
+              <span>Visit sponsor</span>
               <ExternalLink size={12} aria-hidden="true" />
             </a>
           ) : null}
@@ -173,10 +229,10 @@ export async function AdSlotBanner({
         </p>
         <div className="mt-4 flex flex-wrap justify-center gap-4 text-xs">
           <Link href={ROUTES.employers} className="font-medium text-black underline underline-offset-4">
-            Sponsor / Partner Inquiry →
+            Sponsor and partner inquiry
           </Link>
           <Link href={ROUTES.adminLogin} className="text-[#6e6e6e] hover:text-black">
-            Manage in Admin
+            Manage in admin
           </Link>
         </div>
       </div>

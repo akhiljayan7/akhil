@@ -178,6 +178,8 @@ export function AdminDashboardClient({
   const [portfolioMedia, setPortfolioMedia] = useState<PortfolioMediaItem[]>([]);
   const [photoUrlInput, setPhotoUrlInput] = useState("");
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
+  const [adImageUrlInput, setAdImageUrlInput] = useState("");
+  const [uploadingAdImage, setUploadingAdImage] = useState(false);
   const [analytics, setAnalytics] = useState<{
     events: Array<{ event_type: string }>;
     revenue: Array<Record<string, unknown>>;
@@ -484,10 +486,18 @@ export function AdminDashboardClient({
                     <button
                       type="button"
                       onClick={() => setActiveModule("pages")}
-                      className="inline-flex items-center gap-1 rounded-md border border-[var(--border-strong)] bg-white px-3 py-1.5 text-xs font-semibold text-[var(--text-ink)] hover:border-black"
+                      className="inline-flex items-center gap-1 rounded-md bg-[var(--accent-forest)] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90"
                     >
                       <ImagePlus size={13} aria-hidden="true" />
-                      <span>Portfolio photos</span>
+                      <span>Upload portfolio photos</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveModule("ads")}
+                      className="inline-flex items-center gap-1 rounded-md border border-[var(--border-strong)] bg-white px-3 py-1.5 text-xs font-semibold text-[var(--text-ink)] hover:border-black"
+                    >
+                      <Plus size={13} aria-hidden="true" />
+                      <span>Ads &amp; YouTube videos</span>
                     </button>
                     <button
                       type="button"
@@ -1326,16 +1336,19 @@ export function AdminDashboardClient({
                       placement: String(fd.get("placement")),
                       network: String(fd.get("network")),
                       sponsor_name: String(fd.get("sponsor_name") || "") || null,
-                      image_url: String(fd.get("image_url") || "") || null,
+                      image_url: adImageUrlInput.trim() || String(fd.get("image_url") || "") || null,
                       video_url: String(fd.get("video_url") || "") || null,
                       target_url: String(fd.get("target_url") || "") || null,
-                      adsense_slot_id: String(fd.get("adsense_slot_id")) || null,
+                      adsense_slot_id: String(fd.get("adsense_slot_id") || "") || null,
                       disclosure_label: "Sponsored Advertisement",
                       is_active: true,
                     },
                     "Advertisement saved."
                   );
-                  if (ok) e.currentTarget.reset();
+                  if (ok) {
+                    setAdImageUrlInput("");
+                    e.currentTarget.reset();
+                  }
                 }}
               >
                 <div>
@@ -1367,16 +1380,79 @@ export function AdminDashboardClient({
                   <input name="target_url" type="url" placeholder="https://partner.org" className="field-control mt-1" />
                 </div>
 
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700">
+                    Upload banner image or thumbnail (JPG/PNG/WebP)
+                  </label>
+                  <input
+                    type="file"
+                    accept="image/jpeg,image/png,image/webp,image/avif"
+                    disabled={uploadingAdImage}
+                    onChange={async (e) => {
+                      const file = e.target.files?.[0];
+                      if (!file) return;
+                      setUploadingAdImage(true);
+                      startTopLoading();
+                      try {
+                        const uploadBody = new FormData();
+                        uploadBody.append("file", file);
+                        const res = await fetch("/api/admin/upload", {
+                          method: "POST",
+                          body: uploadBody,
+                        });
+                        const json = await res.json();
+                        if (!res.ok) {
+                          const msg = json.error || "Ad image upload failed.";
+                          setFeedback(msg);
+                          notifyFeedback(msg, "error");
+                          return;
+                        }
+                        setAdImageUrlInput(json.publicUrl);
+                        notifyFeedback("Banner thumbnail uploaded.", "success");
+                      } catch {
+                        notifyFeedback("Network error uploading banner image.", "error");
+                      } finally {
+                        setUploadingAdImage(false);
+                      }
+                    }}
+                    className="field-control mt-1 text-xs"
+                  />
+                </div>
+
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700">
+                    Banner / Thumbnail image URL
+                  </label>
+                  <input
+                    name="image_url"
+                    type="url"
+                    value={adImageUrlInput}
+                    onChange={(e) => setAdImageUrlInput(e.target.value)}
+                    placeholder="https://... (auto-filled after upload)"
+                    className="field-control mt-1"
+                  />
+                </div>
+
+                <div className="sm:col-span-2">
+                  <label className="block text-xs font-semibold text-slate-700">
+                    Video URL (YouTube, YouTube Shorts, Vimeo, or MP4)
+                  </label>
+                  <input
+                    name="video_url"
+                    type="url"
+                    placeholder="https://www.youtube.com/watch?v=... or https://.../clip.mp4"
+                    className="field-control mt-1"
+                  />
+                </div>
+
                 <details className="rounded-lg border border-black/[0.08] bg-slate-50 px-3.5 py-2.5 sm:col-span-2">
                   <summary className="flex cursor-pointer items-center justify-between text-xs font-semibold text-slate-700">
-                    <span>Optional media &amp; AdSense fields</span>
+                    <span>Optional sponsor name &amp; Google AdSense slot ID</span>
                     <ChevronDown size={14} aria-hidden="true" />
                   </summary>
                   <div className="mt-3 grid gap-3 sm:grid-cols-2">
                     <input name="sponsor_name" placeholder="Sponsor name" className="field-control" />
                     <input name="adsense_slot_id" placeholder="AdSense slot ID" className="field-control" />
-                    <input name="image_url" type="url" placeholder="Image URL (https://...)" className="field-control" />
-                    <input name="video_url" type="url" placeholder="Video MP4 URL (https://...)" className="field-control" />
                   </div>
                 </details>
 

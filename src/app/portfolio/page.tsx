@@ -80,7 +80,9 @@ export default async function PortfolioPage() {
                 </div>
               </div>
 
-              <h1 className="gallery-display text-[var(--text-ink)]">Akhil T J</h1>
+              <h1 className="gallery-display text-[var(--text-ink)]">
+                {VERIFIED_PORTFOLIO.fullName}
+              </h1>
               <p className="mt-3 text-base font-medium text-[var(--accent-forest)]">
                 Museologist and heritage professional
               </p>

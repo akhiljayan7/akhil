@@ -16,7 +16,6 @@ import { HeritageQuizCard } from "@/components/heritage/HeritageQuizCard";
 import { AtmosphereQuickStrip } from "@/components/layout/AtmosphericEffects";
 import { AdSlotBanner } from "@/components/monetisation/AdSlotBanner";
 import { VERIFIED_PORTFOLIO } from "@/data/verified-profile";
-import { PUBLIC_FEATURE_FLAGS } from "@/lib/feature-flags";
 import { ROUTES } from "@/lib/routes";
 
 export const dynamic = "force-dynamic";
@@ -60,41 +59,33 @@ const BENTO_TOP_CARDS = [
 export default function HomePage() {
   return (
     <main className="relative">
-      {/* 1. Grok-Inspired Asymmetric Editorial Hero + Full-Pill CTAs */}
+      {/* 1. Asymmetric Editorial Hero + Big Portrait & Name Tag */}
       <section aria-labelledby="hero-main-heading" className="relative overflow-hidden">
         <div className="mx-auto max-w-[1200px] px-5 pt-10 pb-12 sm:px-8 sm:pt-14 sm:pb-16">
           {/* Eyebrow Pill with vertical divider */}
-          <div className="inline-flex flex-wrap items-center gap-3 rounded-full border border-black/10 bg-white/85 px-4 py-1.5 text-xs shadow-xs">
+          <div className="inline-flex flex-wrap items-center gap-3 rounded-full border border-black/10 bg-white/90 px-4 py-1.5 text-xs shadow-xs">
             <span className="font-bold tracking-wide text-[var(--accent-forest)]">AKHIL T J</span>
             <span aria-hidden="true" className="h-3.5 w-px bg-black/20" />
-            <span className="font-medium text-slate-600">Museologist and heritage professional</span>
+            <span className="font-medium text-slate-700">Museologist and heritage professional</span>
           </div>
 
-          <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:items-end">
-            <div className="text-left lg:col-span-7">
+          <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:items-center">
+            <div className="text-left lg:col-span-6">
               <h1
                 id="hero-main-heading"
-                className="studio-statement scene-hero-text max-w-[16ch] text-[2.75rem] leading-[1.02] font-bold tracking-[-0.03em] sm:text-[3.75rem] lg:text-[4.25rem]"
+                className="studio-statement scene-hero-text max-w-[14ch] text-[2.75rem] leading-[1.02] font-bold tracking-[-0.03em] sm:text-[3.75rem] lg:text-[4.25rem]"
               >
-                Museology, heritage research and curation.
+                Akhil T J
               </h1>
 
-              {/* Compact Symbol-Only Weather & Colour Bar */}
-              <div className="mt-6">
-                <AtmosphereQuickStrip />
-              </div>
-            </div>
-
-            {/* Right Asymmetric Lead Description + Full-Pill CTA Pair (Grok Format) */}
-            <div className="space-y-5 text-left lg:col-span-5">
-              <p className="max-w-[46ch] text-base leading-relaxed text-slate-600 sm:text-lg">
-                <strong className="font-semibold text-black">
+              <p className="scene-hero-sub mt-4 max-w-[44ch] text-base leading-relaxed sm:text-lg">
+                <strong className="scene-hero-strong font-semibold">
                   Museologist and heritage professional.
                 </strong>{" "}
                 Portfolio, heritage job listings, and free CV and cover-letter tools.
               </p>
 
-              <div className="flex flex-wrap items-center gap-3">
+              <div className="mt-5 flex flex-wrap items-center gap-3">
                 <Link
                   href={ROUTES.portfolio}
                   className="heritage-accent-pill inline-flex h-11 items-center justify-center rounded-full px-6 text-sm font-semibold no-underline transition hover:opacity-90"
@@ -108,6 +99,46 @@ export default function HomePage() {
                   CV and letter tools
                 </Link>
               </div>
+
+              {/* Compact Symbol-Only Weather & Colour Bar */}
+              <div className="mt-6">
+                <AtmosphereQuickStrip />
+              </div>
+            </div>
+
+            {/* Right Prominent Big Portrait & Name Tag Card */}
+            <div className="lg:col-span-6">
+              <article className="grok-bento-card overflow-hidden bg-white p-5 text-left shadow-sm sm:p-6">
+                <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+                  <img
+                    src={VERIFIED_PORTFOLIO.portraitImage}
+                    alt="Portrait of Akhil T J at an international museum conference"
+                    width={160}
+                    height={160}
+                    fetchPriority="high"
+                    className="h-32 w-32 shrink-0 rounded-[20px] border-2 border-black/10 object-cover shadow-sm sm:h-36 sm:w-36"
+                  />
+                  <div className="min-w-0 flex-1 space-y-2">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span className="rounded-full bg-emerald-600 px-3 py-0.5 text-[11px] font-bold text-white">
+                        ICOM member
+                      </span>
+                      <span className="text-xs font-medium text-slate-600">
+                        {VERIFIED_PORTFOLIO.location}
+                      </span>
+                    </div>
+                    <p className="text-2xl leading-tight font-bold tracking-[-0.02em] text-black">
+                      {VERIFIED_PORTFOLIO.fullName}
+                    </p>
+                    <p className="text-sm font-medium text-[var(--accent-forest)]">
+                      Museologist and heritage professional
+                    </p>
+                    <p className="text-xs leading-relaxed text-slate-600">
+                      MA Museology graduate. Attended the 27th ICOM General Conference in Dubai alongside work across museums, manuscripts, and heritage documentation.
+                    </p>
+                  </div>
+                </div>
+              </article>
             </div>
           </div>
         </div>
@@ -287,6 +318,22 @@ export default function HomePage() {
           </div>
         </section>
 
+        <div className="grid gap-6 lg:grid-cols-2">
+          <AdSlotBanner
+            placement="home_inline"
+            showPreviewPlaceholder
+            mediaKind="photo"
+            placeholderTitle="Sponsored photo and display banner"
+            placeholderHint="Add a partner image banner or Google AdSense slot from Admin under Advertisements."
+          />
+          <AdSlotBanner
+            placement="trending_video"
+            showPreviewPlaceholder
+            mediaKind="video"
+            placeholderTitle="Trending video and YouTube spotlight"
+            placeholderHint="Supports YouTube URLs, YouTube Shorts, Vimeo, MP4 streams, and custom thumbnails."
+          />
+        </div>
         <AdSlotBanner placement="careers_top_banner" />
 
         {/* 3. Interactive Museum Quiz & Future Games Modular Row */}
@@ -408,12 +455,6 @@ export default function HomePage() {
           </div>
         </section>
       </div>
-
-      {PUBLIC_FEATURE_FLAGS.showHomepageJobsAndSearch ? (
-        <section className="mx-auto max-w-[1200px] px-5 pt-4 pb-8 sm:px-8">
-          <AdSlotBanner placement="home_inline" />
-        </section>
-      ) : null}
     </main>
   );
 }

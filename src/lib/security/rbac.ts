@@ -41,7 +41,7 @@ export const ADMIN_MODULES: AdminNavItem[] = [
   { slug: "ads", label: "Advertisements", description: "Manage AdSense slots and direct partner banners.", minRole: "admin" },
   { slug: "affiliates", label: "Affiliate Links", description: "Manage affiliate books, conservation kits, and disclosures.", minRole: "admin" },
   { slug: "sponsored", label: "Sponsored Vacancies", description: "Manage sponsored opportunity placements and billing.", minRole: "admin" },
-  { slug: "pages", label: "Pages & Content", description: "Edit homepage, portfolio, resources, and disclosure copy.", minRole: "admin" },
+  { slug: "pages", label: "Portfolio Photos & Pages", description: "Upload portfolio photos and edit homepage, resources, and disclosure copy.", minRole: "admin" },
   { slug: "analytics", label: "Analytics & Revenue", description: "Traffic, outbound clicks, and multi-stream revenue.", minRole: "admin" },
   { slug: "logs", label: "Activity Logs", description: "Immutable audit trail of admin and moderator actions.", minRole: "admin" },
   { slug: "settings", label: "Website Settings", description: "Security policies, MFA enforcement, and feature flags.", minRole: "super_admin" },

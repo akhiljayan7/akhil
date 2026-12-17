@@ -4,7 +4,7 @@
  */
 export const PUBLIC_FEATURE_FLAGS = {
   /** Advertisements, sponsor panels, affiliate cards, trending video blocks, paid review forms, and AdSense */
-  showAdsAndSponsors: false,
+  showAdsAndSponsors: true,
   /** Job search and vacancy sections on the homepage (job board now lives solely on /careers/jobs) */
   showHomepageJobsAndSearch: false,
   /** Public /admin link in site footer */

@@ -29,16 +29,16 @@ export const HERITAGE_CAREER_GUIDES: CareerGuideArticle[] = [
     ],
   },
   {
-    id: "fsj-bfd-heritage-pathways",
-    title: "Understanding FSJ Kultur & BFD Placements in Cultural Heritage",
-    category: "FSJ & BFD",
+    id: "conferences-and-symposia",
+    title: "Submitting Abstracts for International Conferences, Workshops & Symposia",
+    category: "Conferences & Symposia",
     readingTime: "5 min guide",
     summary:
-      "A practical introduction to Germany's Freiwilliges Soziales Jahr (FSJ Kultur) and Bundesfreiwilligendienst (BFD) opportunities across museums, memorial sites, archives, and heritage trusts.",
+      "A global guide to preparing conference paper abstracts, poster pitches, travel bursary requests, and colloquium proposals for ICOM, IIC, ICOMOS, and university heritage meetings.",
     keyTakeaways: [
-      "FSJ Kultur generally serves applicants under 27, while BFD welcomes participants across age groups.",
-      "Most cultural placements include monthly pocket money, social insurance, and educational seminar days.",
-      "Highlight language readiness (often A2–B1 German), visitor engagement interest, and conservation curiosity in your Motivation Letter.",
+      "State your research question, primary object or site corpus, and clear museum or conservation takeaway inside 250–300 words.",
+      "Apply early for student and early-career travel scholarships or conference fee waivers offered by organizing committees.",
+      "Align keywords with the host theme (collections care, intangible heritage, participatory exhibitions, or digital documentation).",
     ],
   },
   {
