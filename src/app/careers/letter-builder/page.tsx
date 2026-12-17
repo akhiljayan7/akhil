@@ -11,10 +11,19 @@ export const metadata: Metadata = {
     canonical: `${SITE_URL}${ROUTES.letterBuilder}`,
   },
   openGraph: {
+    type: "website",
     url: `${SITE_URL}${ROUTES.letterBuilder}`,
     title: "Cover & Motivation Letter Builder | Akhil T J",
     description:
       "Free templates for museum cover letters, motivation letters, fellowship statements of purpose, and application emails.",
+    images: [
+      {
+        url: "/images/heritage-museum-gallery.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Cover and motivation letter builder on Akhil T J",
+      },
+    ],
   },
 };
 

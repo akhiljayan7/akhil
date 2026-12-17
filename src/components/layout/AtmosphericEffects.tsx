@@ -904,7 +904,7 @@ export function AtmosphereQuickStrip() {
   return (
     <div
       aria-label="Weather symbols and colour themes"
-      className="colourful-card no-scrollbar inline-flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto rounded-[12px] p-1.5 sm:flex-wrap"
+      className="colourful-card inline-flex max-w-full flex-wrap items-center gap-1 rounded-[12px] p-1.5"
     >
       {WEATHER_OPTIONS.map((item) => {
         const active = effect === item.id;

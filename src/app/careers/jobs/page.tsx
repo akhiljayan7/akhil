@@ -16,10 +16,19 @@ export const metadata: Metadata = {
     canonical: `${SITE_URL}${ROUTES.jobs}`,
   },
   openGraph: {
+    type: "website",
     url: `${SITE_URL}${ROUTES.jobs}`,
     title: "Heritage jobs | Akhil T J",
     description:
       "Search international museum, conservation, archaeology, archive, library, fellowship, and scholarship listings.",
+    images: [
+      {
+        url: "/images/heritage-museum-gallery.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Heritage jobs directory on Akhil T J",
+      },
+    ],
   },
 };
 

@@ -17,10 +17,19 @@ export const metadata: Metadata = {
     canonical: `${SITE_URL}${ROUTES.resources}`,
   },
   openGraph: {
+    type: "website",
     url: `${SITE_URL}${ROUTES.resources}`,
     title: "Career resources | Akhil T J",
     description:
       "Guides for museum applications, international conferences and symposia, conservation portfolios, fellowships, and scholarships.",
+    images: [
+      {
+        url: "/images/heritage-museum-gallery.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Career resources and guides on Akhil T J",
+      },
+    ],
   },
 };
 

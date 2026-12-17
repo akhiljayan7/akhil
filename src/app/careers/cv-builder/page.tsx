@@ -14,10 +14,19 @@ export const metadata: Metadata = {
     canonical: `${SITE_URL}${ROUTES.cvBuilder}`,
   },
   openGraph: {
+    type: "website",
     url: `${SITE_URL}${ROUTES.cvBuilder}`,
     title: "Free Heritage & Museum CV Builder | Akhil T J",
     description:
       "Academic, museum, conservation, and European-style CV templates with instant browser PDF export.",
+    images: [
+      {
+        url: "/images/heritage-museum-gallery.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Free heritage and museum CV builder on Akhil T J",
+      },
+    ],
   },
 };
 

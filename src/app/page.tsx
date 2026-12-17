@@ -27,10 +27,19 @@ export const metadata: Metadata = {
     canonical: SITE_URL,
   },
   openGraph: {
+    type: "website",
     url: SITE_URL,
     title: "Akhil T J — Museologist, Portfolio & Heritage Jobs",
     description:
       "Portfolio of Akhil Thattaruparambil Jayan (Akhil T J), international heritage job board, and free museum & academic CV builders.",
+    images: [
+      {
+        url: "/images/heritage-museum-gallery.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Museology portfolio and heritage career platform by Akhil T J",
+      },
+    ],
   },
 };
 
@@ -85,8 +94,8 @@ export default function HomePage() {
             <span className="font-medium text-slate-700">Museologist and heritage professional</span>
           </div>
 
-          <div className="mt-4 grid gap-6 sm:mt-6 lg:grid-cols-12 lg:items-center lg:gap-8">
-            <div className="text-left lg:col-span-6">
+          <div className="mt-4 grid gap-5 sm:mt-6 lg:grid-cols-12 lg:items-center lg:gap-8">
+            <div className="min-w-0 text-left lg:col-span-6">
               <h1
                 id="hero-main-heading"
                 className="studio-statement scene-hero-text max-w-[14ch] text-[2.25rem] leading-[1.02] font-bold tracking-[-0.03em] sm:text-[3.75rem] lg:text-[4.25rem]"
@@ -101,16 +110,16 @@ export default function HomePage() {
                 Portfolio, heritage job listings, and free CV and cover-letter tools.
               </p>
 
-              <div className="mt-4 grid grid-cols-2 gap-2.5 sm:mt-5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
+              <div className="mt-4 flex flex-wrap items-center gap-2.5 sm:mt-5 sm:gap-3">
                 <Link
                   href={ROUTES.portfolio}
-                  className="heritage-accent-pill inline-flex min-h-[44px] items-center justify-center rounded-full px-4 text-center text-xs font-semibold no-underline transition hover:opacity-90 sm:h-11 sm:px-6 sm:text-sm"
+                  className="heritage-accent-pill inline-flex min-h-[44px] items-center justify-center rounded-full px-5 text-xs font-semibold whitespace-nowrap no-underline transition hover:opacity-90 sm:h-11 sm:px-6 sm:text-sm"
                 >
                   See portfolio
                 </Link>
                 <Link
                   href={ROUTES.cvBuilder}
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-black/15 bg-white px-4 text-center text-xs font-semibold text-black no-underline transition hover:border-black sm:h-11 sm:px-6 sm:text-sm"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-black/15 bg-white px-5 text-xs font-semibold whitespace-nowrap text-black no-underline transition hover:border-black sm:h-11 sm:px-6 sm:text-sm"
                 >
                   CV and letter tools
                 </Link>
@@ -123,7 +132,7 @@ export default function HomePage() {
             </div>
 
             {/* Right Prominent Big Portrait & Name Tag Card */}
-            <div className="lg:col-span-6">
+            <div className="min-w-0 lg:col-span-6">
               <article className="grok-bento-card overflow-hidden bg-white p-4 text-left shadow-sm sm:p-6">
                 <div className="flex flex-row items-start gap-3.5 sm:items-center sm:gap-5">
                   <img
