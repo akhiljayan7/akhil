@@ -25,6 +25,12 @@ import {
   X,
 } from "lucide-react";
 import { notifyFeedback } from "@/lib/feedback";
+import { playVinylCrackSound, playVinylDropSound } from "@/lib/audio/kerala-heritage-tracks";
+import {
+  getWeatherDefaultPresetId,
+  HERITAGE_SOUND_PRESETS,
+  weatherSoundEngine,
+} from "@/lib/audio/weather-sound-engine";
 
 export type WeatherEffectMode =
   | "rain"
@@ -40,11 +46,21 @@ export type ScenePaletteMode = "monsoon" | "terracotta" | "winter" | "festival";
 interface AtmosphereState {
   effect: WeatherEffectMode;
   palette: ScenePaletteMode;
+  soundPlaying: boolean;
+  soundPresetId: number | null;
+  activeSoundTitle: string;
   setEffect: (effect: WeatherEffectMode, silent?: boolean) => void;
   setPalette: (palette: ScenePaletteMode) => void;
+  toggleSound: () => void;
+  selectSoundPreset: (presetId: number | null) => void;
+  nextSoundPreset: () => void;
+  prevSoundPreset: () => void;
+  shuffleSoundPreset: () => void;
 }
 
 const STORAGE_KEY = "akhiltj_atmosphere_v1";
+const SOUND_OFF_PREF_KEY = "akhiltj:weather_sound_off:v2";
+const SOUND_PRESET_KEY = "akhiltj:sound_preset_id:v1";
 
 export const WEATHER_OPTIONS: ReadonlyArray<{
   id: WeatherEffectMode;
@@ -96,8 +112,16 @@ export const PALETTE_OPTIONS: ReadonlyArray<{
 const AtmosphereContext = createContext<AtmosphereState>({
   effect: "rain",
   palette: "monsoon",
+  soundPlaying: false,
+  soundPresetId: null,
+  activeSoundTitle: "Kerala Monsoon Rain",
   setEffect: () => {},
   setPalette: () => {},
+  toggleSound: () => {},
+  selectSoundPreset: () => {},
+  nextSoundPreset: () => {},
+  prevSoundPreset: () => {},
+  shuffleSoundPreset: () => {},
 });
 
 export function useAtmosphere() {
@@ -193,7 +217,15 @@ export function AtmosphereProvider({
   const [lastActiveEffect, setLastActiveEffect] = useState<Exclude<WeatherEffectMode, "off">>(
     defaultEffect === "off" ? "rain" : defaultEffect
   );
+  const [soundPlaying, setSoundPlaying] = useState(false);
+  const [soundPresetId, setSoundPresetId] = useState<number | null>(null);
+  const userAudioEnabledRef = useRef(false);
   const [hydrated, setHydrated] = useState(false);
+
+  const resolvedPresetId = soundPresetId ?? getWeatherDefaultPresetId(effect);
+  const activeSoundTitle =
+    HERITAGE_SOUND_PRESETS.find((item) => item.id === resolvedPresetId)?.title ??
+    "Kerala Monsoon Rain";
 
   useEffect(() => {
     let savedEffect: WeatherEffectMode | null = null;
@@ -223,6 +255,17 @@ export function AtmosphereProvider({
           savedPalette = parsed.palette;
         }
       }
+      const savedSoundOff = window.localStorage.getItem(SOUND_OFF_PREF_KEY);
+      if (savedSoundOff === "false") {
+        userAudioEnabledRef.current = true;
+      }
+      const rawPreset = window.localStorage.getItem(SOUND_PRESET_KEY);
+      if (rawPreset) {
+        const num = Number.parseInt(rawPreset, 10);
+        if (Number.isInteger(num) && num >= 1 && num <= HERITAGE_SOUND_PRESETS.length) {
+          setSoundPresetId(num);
+        }
+      }
     } catch {
       // Ignore storage access restriction errors gracefully
     }
@@ -240,7 +283,38 @@ export function AtmosphereProvider({
       setLastActiveEffect(resolvedEffect);
     }
     setHydrated(true);
+
+    return () => {
+      weatherSoundEngine.stop();
+    };
   }, [defaultEffect, defaultPalette]);
+
+  useEffect(() => {
+    if (!soundPlaying || isAdminRoute) {
+      weatherSoundEngine.stop();
+      return;
+    }
+    if (effect === "off" && soundPresetId === null) {
+      weatherSoundEngine.stop();
+      return;
+    }
+    weatherSoundEngine.start(effect, soundPresetId);
+  }, [effect, soundPlaying, soundPresetId, isAdminRoute]);
+
+  useEffect(() => {
+    if (!userAudioEnabledRef.current || soundPlaying || isAdminRoute) return;
+    const onFirstGesture = () => {
+      if (!userAudioEnabledRef.current) return;
+      if (effect !== "off" || soundPresetId !== null) {
+        weatherSoundEngine.start(effect, soundPresetId);
+      }
+      setSoundPlaying(true);
+    };
+    window.addEventListener("pointerdown", onFirstGesture, { once: true, passive: true });
+    return () => {
+      window.removeEventListener("pointerdown", onFirstGesture);
+    };
+  }, [effect, soundPlaying, soundPresetId, isAdminRoute]);
 
   useEffect(() => {
     if (!hydrated || typeof document === "undefined") return;
@@ -290,9 +364,113 @@ export function AtmosphereProvider({
     [effect, persistUserChoice]
   );
 
+  const toggleSound = useCallback(() => {
+    if (soundPlaying) {
+      userAudioEnabledRef.current = false;
+      playVinylCrackSound();
+      weatherSoundEngine.stop();
+      setSoundPlaying(false);
+      notifyFeedback("Sound muted.", "info");
+      try {
+        window.localStorage.setItem(SOUND_OFF_PREF_KEY, "true");
+      } catch {
+        // Ignore
+      }
+      return;
+    }
+
+    userAudioEnabledRef.current = true;
+    playVinylDropSound();
+    setSoundPlaying(true);
+    weatherSoundEngine.start(effect, soundPresetId);
+    notifyFeedback(`Playing: ${activeSoundTitle}.`, "success");
+    try {
+      window.localStorage.setItem(SOUND_OFF_PREF_KEY, "false");
+    } catch {
+      // Ignore
+    }
+  }, [soundPlaying, effect, soundPresetId, activeSoundTitle]);
+
+  const selectSoundPreset = useCallback(
+    (presetId: number | null) => {
+      setSoundPresetId(presetId);
+      try {
+        if (presetId === null) {
+          window.localStorage.removeItem(SOUND_PRESET_KEY);
+        } else {
+          window.localStorage.setItem(SOUND_PRESET_KEY, String(presetId));
+        }
+      } catch {
+        // Ignore
+      }
+      const nextId = presetId ?? getWeatherDefaultPresetId(effect);
+      const found = HERITAGE_SOUND_PRESETS.find((item) => item.id === nextId);
+      if (!soundPlaying) {
+        userAudioEnabledRef.current = true;
+        playVinylDropSound();
+        setSoundPlaying(true);
+        try {
+          window.localStorage.setItem(SOUND_OFF_PREF_KEY, "false");
+        } catch {
+          // Ignore
+        }
+      }
+      weatherSoundEngine.start(effect, presetId);
+      notifyFeedback(`Sound track: ${found?.title ?? "Weather Ambience"}.`, "success");
+    },
+    [effect, soundPlaying]
+  );
+
+  const nextSoundPreset = useCallback(() => {
+    const current = soundPresetId ?? getWeatherDefaultPresetId(effect);
+    const next = current >= HERITAGE_SOUND_PRESETS.length ? 1 : current + 1;
+    selectSoundPreset(next);
+  }, [soundPresetId, effect, selectSoundPreset]);
+
+  const prevSoundPreset = useCallback(() => {
+    const current = soundPresetId ?? getWeatherDefaultPresetId(effect);
+    const prev = current <= 1 ? HERITAGE_SOUND_PRESETS.length : current - 1;
+    selectSoundPreset(prev);
+  }, [soundPresetId, effect, selectSoundPreset]);
+
+  const shuffleSoundPreset = useCallback(() => {
+    const current = soundPresetId ?? getWeatherDefaultPresetId(effect);
+    let randomId = current;
+    while (randomId === current) {
+      randomId = Math.floor(Math.random() * HERITAGE_SOUND_PRESETS.length) + 1;
+    }
+    selectSoundPreset(randomId);
+  }, [soundPresetId, effect, selectSoundPreset]);
+
   const value = useMemo(
-    () => ({ effect, palette, setEffect, setPalette }),
-    [effect, palette, setEffect, setPalette]
+    () => ({
+      effect,
+      palette,
+      soundPlaying,
+      soundPresetId,
+      activeSoundTitle,
+      setEffect,
+      setPalette,
+      toggleSound,
+      selectSoundPreset,
+      nextSoundPreset,
+      prevSoundPreset,
+      shuffleSoundPreset,
+    }),
+    [
+      effect,
+      palette,
+      soundPlaying,
+      soundPresetId,
+      activeSoundTitle,
+      setEffect,
+      setPalette,
+      toggleSound,
+      selectSoundPreset,
+      nextSoundPreset,
+      prevSoundPreset,
+      shuffleSoundPreset,
+    ]
   );
 
   return (

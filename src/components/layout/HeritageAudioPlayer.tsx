@@ -1,125 +1,42 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { playVinylCrackSound, playVinylDropSound } from "@/lib/audio/kerala-heritage-tracks";
-import { weatherSoundEngine } from "@/lib/audio/weather-sound-engine";
-import { useAtmosphere, WEATHER_OPTIONS } from "@/components/layout/AtmosphericEffects";
-import { notifyFeedback } from "@/lib/feedback";
-
-const DISK_OFF_PREF_KEY = "akhiltj:weather_sound_off:v2";
+import { useState } from "react";
+import { useAtmosphere } from "@/components/layout/AtmosphericEffects";
 
 export function HeritageAudioPlayer() {
-  const { effect } = useAtmosphere();
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [isCracked, setIsCracked] = useState(true);
+  const { soundPlaying, activeSoundTitle, toggleSound } = useAtmosphere();
   const [isCrackingAnim, setIsCrackingAnim] = useState(false);
-  const userEnabledRef = useRef(false);
 
-  const weatherLabel =
-    WEATHER_OPTIONS.find((item) => item.id === effect)?.label ?? "Breeze";
-
-  // Sync audio state cleanly with localStorage on mount
-  useEffect(() => {
-    try {
-      const savedOff = window.localStorage.getItem(DISK_OFF_PREF_KEY);
-      if (savedOff === "false") {
-        userEnabledRef.current = true;
-        setIsCracked(false);
-      }
-    } catch {
-      // Ignore storage access errors
-    }
-    return () => {
-      weatherSoundEngine.stop();
-    };
-  }, []);
-
-  // Dynamically switch weather sound whenever active weather changes while sound is playing
-  useEffect(() => {
-    if (!isPlaying) {
-      weatherSoundEngine.stop();
-      return;
-    }
-    if (effect === "off") {
-      weatherSoundEngine.stop();
-      return;
-    }
-    weatherSoundEngine.start(effect);
-  }, [effect, isPlaying]);
-
-  // If user previously kept sound enabled, start smoothly on first user interaction
-  useEffect(() => {
-    if (!userEnabledRef.current || isPlaying) return;
-    const onFirstGesture = () => {
-      if (!userEnabledRef.current) return;
-      if (effect !== "off") {
-        weatherSoundEngine.start(effect);
-      }
-      setIsPlaying(true);
-      setIsCracked(false);
-    };
-    window.addEventListener("pointerdown", onFirstGesture, { once: true, passive: true });
-    return () => {
-      window.removeEventListener("pointerdown", onFirstGesture);
-    };
-  }, [effect, isPlaying]);
-
-  const handleToggleDisk = () => {
-    if (isPlaying) {
-      userEnabledRef.current = false;
-      playVinylCrackSound();
-      weatherSoundEngine.stop();
-      setIsPlaying(false);
-      setIsCracked(true);
+  const handlePress = () => {
+    if (soundPlaying) {
       setIsCrackingAnim(true);
       window.setTimeout(() => setIsCrackingAnim(false), 320);
-      notifyFeedback("Weather sound muted.", "info");
-      try {
-        window.localStorage.setItem(DISK_OFF_PREF_KEY, "true");
-      } catch {
-        // Ignore
-      }
-      return;
     }
-
-    userEnabledRef.current = true;
-    playVinylDropSound();
-    setIsCracked(false);
-    setIsPlaying(true);
-    weatherSoundEngine.start(effect);
-    notifyFeedback(
-      effect === "off"
-        ? "Weather sound active (select a weather symbol to change ambience)."
-        : `Weather sound playing: ${weatherLabel}.`,
-      "success"
-    );
-    try {
-      window.localStorage.setItem(DISK_OFF_PREF_KEY, "false");
-    } catch {
-      // Ignore
-    }
+    toggleSound();
   };
 
+  const isCracked = !soundPlaying;
+
   return (
-    <div className="no-print fixed bottom-[max(0.875rem,env(safe-area-inset-bottom))] left-4 z-40 sm:bottom-5 sm:left-5">
+    <div className="no-print fixed bottom-5 left-5 z-40 hidden md:block">
       <button
         type="button"
-        onClick={handleToggleDisk}
-        aria-pressed={isPlaying}
+        onClick={handlePress}
+        aria-pressed={soundPlaying}
         aria-label={
-          isPlaying
-            ? `Weather sound playing (${weatherLabel}). Press to mute.`
-            : "Weather sound muted. Press to play weather ambience."
+          soundPlaying
+            ? `Sound playing (${activeSoundTitle}). Press to mute.`
+            : "Sound muted. Press to play."
         }
-        title={isPlaying ? `Weather sound: ${weatherLabel}` : "Weather sound: muted"}
-        className={`frosted-pill group relative inline-flex h-11 items-center gap-2 rounded-full pr-3 pl-1 shadow-md transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black sm:h-12 sm:pr-3.5 ${
+        title={soundPlaying ? `Playing: ${activeSoundTitle}` : "Sound muted"}
+        className={`frosted-pill group relative inline-flex h-12 items-center gap-2 rounded-full pr-3.5 pl-1 shadow-md transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black ${
           isCrackingAnim ? "vinyl-crack-shake" : "hover:scale-[1.02] active:scale-95"
         }`}
       >
-        <span className="relative flex h-9 w-9 shrink-0 items-center justify-center sm:h-10 sm:w-10">
+        <span className="relative flex h-10 w-10 shrink-0 items-center justify-center">
           <svg
             viewBox="0 0 64 64"
-            className={`h-9 w-9 sm:h-10 sm:w-10 ${isPlaying ? "vinyl-spinning" : ""} ${
+            className={`h-10 w-10 ${soundPlaying ? "vinyl-spinning" : ""} ${
               isCracked ? "opacity-85" : "opacity-100"
             }`}
             aria-hidden="true"
@@ -171,9 +88,8 @@ export function HeritageAudioPlayer() {
             </svg>
           ) : null}
         </span>
-        <span className="text-xs font-semibold whitespace-nowrap text-black">
-          <span>Sound</span>
-          <span className="hidden sm:inline">{isPlaying ? ": on" : ": off"}</span>
+        <span className="max-w-[140px] truncate text-xs font-semibold whitespace-nowrap text-black">
+          {soundPlaying ? `Sound: on` : "Sound: off"}
         </span>
       </button>
     </div>

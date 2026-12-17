@@ -84,33 +84,26 @@ const BENTO_TOP_CARDS = [
 export default function HomePage() {
   return (
     <main className="relative">
-      {/* 1. Asymmetric Editorial Hero + Big Portrait & Name Tag */}
+      {/* 1. Asymmetric Editorial Hero + Large Identity & Big Portrait & Name Tag */}
       <section aria-labelledby="hero-main-heading" className="relative overflow-hidden">
-        <div className="mx-auto max-w-[1200px] px-4 pt-5 pb-8 sm:px-8 sm:pt-14 sm:pb-16">
-          {/* Eyebrow Pill with vertical divider */}
-          <div className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-black/10 bg-white/90 px-3.5 py-1 text-[11px] shadow-xs sm:gap-3 sm:px-4 sm:py-1.5 sm:text-xs">
-            <span className="font-bold tracking-wide text-[var(--accent-forest)]">AKHIL T J</span>
-            <span aria-hidden="true" className="h-3.5 w-px bg-black/20" />
-            <span className="font-medium text-slate-700">Museologist and heritage professional</span>
-          </div>
-
-          <div className="mt-4 grid gap-5 sm:mt-6 lg:grid-cols-12 lg:items-center lg:gap-8">
+        <div className="mx-auto max-w-[1200px] px-4 pt-6 pb-8 sm:px-8 sm:pt-12 sm:pb-16">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-center lg:gap-10">
             <div className="min-w-0 text-left lg:col-span-6">
               <h1
                 id="hero-main-heading"
-                className="studio-statement scene-hero-text max-w-[14ch] text-[2.25rem] leading-[1.02] font-bold tracking-[-0.03em] sm:text-[3.75rem] lg:text-[4.25rem]"
+                className="font-editorial scene-hero-text text-[3.5rem] leading-[0.94] font-extrabold tracking-[-0.04em] sm:text-[4.75rem] lg:text-[5.75rem]"
               >
                 Akhil T J
               </h1>
 
-              <p className="scene-hero-sub mt-3 max-w-[44ch] text-[15px] leading-relaxed sm:mt-4 sm:text-lg">
+              <p className="scene-hero-sub mt-4 max-w-[44ch] text-[15px] leading-relaxed sm:mt-5 sm:text-lg">
                 <strong className="scene-hero-strong font-semibold">
                   Museologist and heritage professional.
                 </strong>{" "}
                 Portfolio, heritage job listings, and free CV and cover-letter tools.
               </p>
 
-              <div className="mt-4 flex flex-wrap items-center gap-2.5 sm:mt-5 sm:gap-3">
+              <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:mt-6 sm:gap-3">
                 <Link
                   href={ROUTES.portfolio}
                   className="heritage-accent-pill inline-flex min-h-[44px] items-center justify-center rounded-full px-5 text-xs font-semibold whitespace-nowrap no-underline transition hover:opacity-90 sm:h-11 sm:px-6 sm:text-sm"
@@ -125,8 +118,8 @@ export default function HomePage() {
                 </Link>
               </div>
 
-              {/* Compact Symbol-Only Weather & Colour Bar */}
-              <div className="mt-4 sm:mt-6">
+              {/* Compact Weather & Colour Bar shown inline on desktop; mobile uses Menu tab */}
+              <div className="mt-6 hidden md:block">
                 <AtmosphereQuickStrip />
               </div>
             </div>
