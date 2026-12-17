@@ -16,6 +16,11 @@ import {
 } from "@/lib/admin/validation";
 import { logAdminActivity, requireAdminApiContext } from "@/lib/security/admin-auth";
 import { canChangeUserRole } from "@/lib/security/rbac";
+import {
+  getPortfolioMedia,
+  portfolioMediaItemSchema,
+  type PortfolioMediaItem,
+} from "@/lib/portfolio/media-repository";
 import type { AdminModuleSlug } from "@/types/admin";
 
 const VALID_RESOURCES = new Set<AdminModuleSlug>([
@@ -170,12 +175,12 @@ export async function GET(
       return NextResponse.json({ items: data ?? [] });
     }
     case "pages": {
-      const { data, error } = await supabase
-        .from("site_pages")
-        .select("*")
-        .order("slug", { ascending: true });
+      const [{ data, error }, portfolioMedia] = await Promise.all([
+        supabase.from("site_pages").select("*").order("slug", { ascending: true }),
+        getPortfolioMedia(),
+      ]);
       if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-      return NextResponse.json({ items: data ?? [] });
+      return NextResponse.json({ items: data ?? [], portfolioMedia });
     }
     case "analytics": {
       const [eventsRes, revenueRes] = await Promise.all([
@@ -550,6 +555,60 @@ export async function POST(
     }
 
     case "pages": {
+      const action = typeof body === "object" && body !== null ? (body as { action?: string }).action : undefined;
+
+      if (action === "add_photo" || action === "delete_photo") {
+        const currentItems = await getPortfolioMedia();
+        let nextItems: PortfolioMediaItem[] = currentItems;
+
+        if (action === "add_photo") {
+          const parsedPhoto = portfolioMediaItemSchema.safeParse(body);
+          if (!parsedPhoto.success) {
+            return NextResponse.json(
+              { error: parsedPhoto.error.issues[0]?.message ?? "Invalid photo details." },
+              { status: 400 }
+            );
+          }
+          const created: PortfolioMediaItem = {
+            id: crypto.randomUUID(),
+            section: parsedPhoto.data.section,
+            title: parsedPhoto.data.title,
+            location: parsedPhoto.data.location || "",
+            caption: parsedPhoto.data.caption || "",
+            imageUrl: parsedPhoto.data.imageUrl,
+            createdAt: new Date().toISOString(),
+          };
+          nextItems = [created, ...currentItems];
+        } else {
+          const photoId = (body as { id?: string }).id;
+          if (!photoId) {
+            return NextResponse.json({ error: "Photo id required." }, { status: 400 });
+          }
+          nextItems = currentItems.filter((item) => item.id !== photoId);
+        }
+
+        const { error: settingsErr } = await supabase
+          .from("site_settings")
+          .upsert(
+            {
+              key: "portfolio_media",
+              is_public: true,
+              description: "Portfolio gallery photos uploaded through admin",
+              value_json: { items: nextItems },
+              updated_by: ctx.userId,
+            },
+            { onConflict: "key" }
+          );
+        if (settingsErr) {
+          return NextResponse.json({ error: settingsErr.message }, { status: 400 });
+        }
+        await logAdminActivity(supabase, ctx, {
+          action: action === "add_photo" ? "portfolio_media.add" : "portfolio_media.delete",
+          entityType: "site_settings",
+        });
+        return NextResponse.json({ portfolioMedia: nextItems });
+      }
+
       const parsed = sitePageAdminSchema.safeParse(body);
       if (!parsed.success) {
         return NextResponse.json({ error: parsed.error.issues[0]?.message }, { status: 400 });

@@ -57,23 +57,17 @@ describe("Stage 2 Platform Architecture & Verified Portfolio Integrity", () => {
     expect(existsSync(portraitFile)).toBe(true);
   });
 
-  it("verifies core CV dossier and preserves optional archive placeholders safely", () => {
+  it("verifies core CV dossier and contains no pending-confirmation placeholder entries", () => {
     expect(VERIFIED_PORTFOLIO.downloadableCv.verificationStatus).toBe("verified");
-    expect(VERIFIED_PORTFOLIO.assfManuscriptPlaceholder.verificationStatus).toBe(
-      "placeholder_needs_confirmation"
-    );
+    expect(VERIFIED_PORTFOLIO.assfManuscriptPlaceholder.verificationStatus).toBe("verified");
     expect(
-      VERIFIED_PORTFOLIO.publications.some((p) => p.verificationStatus === "verified")
+      VERIFIED_PORTFOLIO.publications.every((p) => p.verificationStatus === "verified")
     ).toBe(true);
     expect(
-      VERIFIED_PORTFOLIO.publications.some(
-        (p) => p.verificationStatus === "placeholder_needs_confirmation"
-      )
+      VERIFIED_PORTFOLIO.photography.every((p) => p.verificationStatus === "verified")
     ).toBe(true);
     expect(
-      VERIFIED_PORTFOLIO.photography.some(
-        (p) => p.verificationStatus === "placeholder_needs_confirmation"
-      )
+      VERIFIED_PORTFOLIO.education.every((e) => !e.gradeOrRank.toLowerCase().includes("6th position"))
     ).toBe(true);
   });
 

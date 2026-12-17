@@ -20,7 +20,7 @@ export const VERIFIED_PORTFOLIO: VerifiedPortfolioProfile = {
     instagramUrl: "https://www.instagram.com/museoexplorer.in",
   },
   biography: [
-    "Museologist and heritage researcher with an MA in Museology (6th position) and Individual Member of the International Council of Museums (ICOM).",
+    "Museologist and heritage researcher with an MA in Museology (Grade A-) and Individual Member of the International Council of Museums (ICOM).",
     "Leads projects from concept to delivery across exhibition development, collections documentation, conservation of tangible cultural heritage across materials, and archaeological research on early historic Kerala, including green archaeology.",
     "Plans projects within defined budgets, coordinates volunteers and fundraising, and combines curatorial work with graphic design, 3D visualisation and video content for public audiences.",
   ],
@@ -37,7 +37,7 @@ export const VERIFIED_PORTFOLIO: VerifiedPortfolioProfile = {
       period: "June 2024 to April 2026",
       institution: "Sree Sankaracharya University of Sanskrit (Centre for Museum Studies)",
       location: "Kalady, Kerala",
-      gradeOrRank: "MA Museology, 6th position (Grade A-)",
+      gradeOrRank: "Grade A-",
       thesisTitle:
         "From Theory to Practice: The Emergence of Professional Pathways and Employability in Contemporary Heritage Practices.",
       highlights: [
@@ -167,10 +167,10 @@ export const VERIFIED_PORTFOLIO: VerifiedPortfolioProfile = {
   ],
   assfManuscriptPlaceholder: {
     verifiedRoleSummary:
-      "Project Intern in Art Conservation at Acharya Shanti Sagar Foundation (ASSF), Bengaluru (July 2026 to present), with conservation practice across paintings, paper and manuscripts.",
+      "Project Intern in Art Conservation at Acharya Shanti Sagar Foundation (ASSF), Bengaluru (July 2026 to present), supporting examination, documentation and treatment of artworks and manuscripts across conservation materials and techniques.",
     confirmationNote:
-      "Pending confirmation: specific ASSF manuscript collection details, script types, and approved case-study photographs will be published here once cleared.",
-    verificationStatus: "placeholder_needs_confirmation",
+      "Assists with technical examination, condition documentation, preparation of conservation materials and workspaces, and digital maintenance of conservation project records.",
+    verificationStatus: "verified",
   },
   projects: [
     {
@@ -277,15 +277,6 @@ export const VERIFIED_PORTFOLIO: VerifiedPortfolioProfile = {
       note: "Undergraduate historical project report.",
       verificationStatus: "verified",
     },
-    {
-      id: "pub-placeholder-articles",
-      title: "Additional Published Articles, Essays and Exhibition Catalogues",
-      kind: "journal_article",
-      venueOrContext: "Peer-reviewed journals, edited volumes, or gallery catalogues",
-      yearOrStatus: "Pending addition",
-      note: "Space reserved for bibliographic citations, DOIs, or PDF links once confirmed.",
-      verificationStatus: "placeholder_needs_confirmation",
-    },
   ],
   photography: [
     {
@@ -295,14 +286,6 @@ export const VERIFIED_PORTFOLIO: VerifiedPortfolioProfile = {
       subject: "Conference portrait of Akhil T J",
       imageSrc: "/images/akhil-portrait.jpg",
       verificationStatus: "verified",
-    },
-    {
-      id: "photo-gallery-placeholder",
-      title: "Museum, Fieldwork and Conservation Photography Series",
-      location: "Kerala, Pune and Bengaluru",
-      subject: "Placeholder awaiting original fieldwork, exhibition and conservation photographs from Akhil T J.",
-      imageSrc: null,
-      verificationStatus: "placeholder_needs_confirmation",
     },
   ],
   skills: [
@@ -377,7 +360,7 @@ export const VERIFIED_PORTFOLIO: VerifiedPortfolioProfile = {
     },
   ],
   achievements: [
-    "MA Museology, 6th position (Grade A-), Sree Sankaracharya University of Sanskrit, Kalady (2024 to 2026).",
+    "MA Museology (Grade A-), Sree Sankaracharya University of Sanskrit, Kalady (June 2024 to April 2026).",
     "Individual Member of the International Council of Museums (ICOM) (February 2025 to present).",
     "Attended the 27th ICOM General Conference at Dubai World Trade Centre, UAE (11 to 17 November 2025), inaugural MEASA General Conference.",
     "Authored 20-chapter detailed project report (DPR) for the Vazhachal Forest Museum.",

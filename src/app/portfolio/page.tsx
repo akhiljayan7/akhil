@@ -5,8 +5,10 @@ import {
   type PortfolioNavSection,
   PortfolioScrollSpyNav,
 } from "@/components/portfolio/PortfolioScrollSpyNav";
-import { VerificationBadge } from "@/components/portfolio/VerificationBadge";
 import { VERIFIED_PORTFOLIO } from "@/data/verified-profile";
+import { getPortfolioMedia } from "@/lib/portfolio/media-repository";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: { absolute: "Portfolio | Akhil Thattaruparambil Jayan" },
@@ -29,7 +31,13 @@ const PORTFOLIO_SECTIONS: PortfolioNavSection[] = [
   { id: "contact", label: "Contact" },
 ];
 
-export default function PortfolioPage() {
+export default async function PortfolioPage() {
+  const uploadedMedia = await getPortfolioMedia();
+  const assfPhotos = uploadedMedia.filter((m) => m.section === "assf");
+  const vazhachalPhotos = uploadedMedia.filter((m) => m.section === "vazhachal");
+  const exhibitionPhotos = uploadedMedia.filter((m) => m.section === "exhibitions");
+  const galleryPhotos = uploadedMedia.filter((m) => m.section === "photography");
+
   const heritageRoles = VERIFIED_PORTFOLIO.experience.filter(
     (item) => item.sector !== "technical_commercial"
   );
@@ -230,49 +238,66 @@ export default function PortfolioPage() {
             </div>
           </section>
 
-          {/* 05. ASSF Manuscript Conservation */}
+          {/* 05. ASSF Conservation Practice */}
           <section
             id="assf-manuscripts"
             tabIndex={-1}
-            className="border-t border-[var(--border-stone)] pt-10"
+            className="grok-rule pt-10"
           >
-            <div className="flex flex-wrap items-baseline justify-between gap-3">
-              <h2 className="gallery-h2 text-[var(--text-ink)]">
-                Acharya Shanti Sagar Foundation (ASSF) manuscript conservation
-              </h2>
-              <VerificationBadge
-                status={VERIFIED_PORTFOLIO.assfManuscriptPlaceholder.verificationStatus}
-              />
-            </div>
+            <h2 className="gallery-h2 text-[var(--text-ink)]">
+              Acharya Shanti Sagar Foundation (ASSF) art conservation
+            </h2>
 
             <p className="mt-4 max-w-[75ch] text-sm leading-relaxed text-[var(--text-ink)]">
               <strong>Role:</strong>{" "}
               {VERIFIED_PORTFOLIO.assfManuscriptPlaceholder.verifiedRoleSummary}
             </p>
-            <figure className="mt-5 overflow-hidden rounded-[12px] border border-amber-600/20 bg-amber-50/40">
-              <img
-                src="/images/conservation-manuscripts-studio.jpg"
-                alt="Palm-leaf manuscripts arranged with mineral pigments, conservation brushes, and a magnifying glass"
-                width={960}
-                height={540}
-                loading="lazy"
-                className="aspect-[16/9] max-h-[280px] w-full object-cover"
-              />
-              <figcaption className="px-4 py-2 text-xs text-[var(--text-muted)]">
-                Studio desk artwork representing manuscript care and pigment conservation; credited on
-                Acknowledgements.
-              </figcaption>
-            </figure>
-            <div className="mt-4 max-w-[75ch] rounded-r-lg border-l-4 border-[var(--accent-bronze)] bg-[var(--accent-amber-bg)] px-5 py-4 text-sm text-[var(--text-ink)]">
+            <p className="mt-2 max-w-[75ch] text-sm leading-relaxed text-[var(--text-muted)]">
               {VERIFIED_PORTFOLIO.assfManuscriptPlaceholder.confirmationNote}
-            </div>
+            </p>
+
+            {assfPhotos.length > 0 ? (
+              <div className="mt-6 grid gap-5 sm:grid-cols-2">
+                {assfPhotos.map((photo) => (
+                  <figure
+                    key={photo.id}
+                    className="overflow-hidden rounded-[16px] border border-black/[0.08] bg-white"
+                  >
+                    <img
+                      src={photo.imageUrl}
+                      alt={photo.title}
+                      loading="lazy"
+                      className="aspect-[16/10] w-full object-cover"
+                    />
+                    <figcaption className="p-3 text-xs text-slate-700">
+                      <strong className="text-black">{photo.title}</strong>
+                      {photo.caption ? ` — ${photo.caption}` : ""}
+                    </figcaption>
+                  </figure>
+                ))}
+              </div>
+            ) : (
+              <figure className="mt-5 overflow-hidden rounded-[16px] border border-amber-600/20 bg-amber-50/40">
+                <img
+                  src="/images/conservation-manuscripts-studio.jpg"
+                  alt="Palm-leaf manuscripts arranged with mineral pigments, conservation brushes, and a magnifying glass"
+                  width={960}
+                  height={540}
+                  loading="lazy"
+                  className="aspect-[16/9] max-h-[280px] w-full object-cover"
+                />
+                <figcaption className="px-4 py-2 text-xs text-[var(--text-muted)]">
+                  Artwork representing manuscript documentation and material conservation practice.
+                </figcaption>
+              </figure>
+            )}
           </section>
 
           {/* 06. Vazhachal Forest Museum */}
           <section
             id="vazhachal"
             tabIndex={-1}
-            className="rounded-[14px] border border-emerald-600/20 bg-emerald-50/65 px-6 py-8 sm:px-10 sm:py-10"
+            className="rounded-[20px] border border-emerald-600/20 bg-emerald-50/65 px-6 py-8 sm:px-10 sm:py-10"
           >
             <div className="border-b border-emerald-900/10 pb-4">
               <p className="text-xs font-semibold text-emerald-800">
@@ -281,22 +306,43 @@ export default function PortfolioPage() {
               <h2 className="gallery-h2 mt-1 text-black">Vazhachal Forest Museum</h2>
             </div>
 
-            <figure className="mt-5">
-              <div className="overflow-hidden rounded-[12px] border border-emerald-900/15">
-                <img
-                  src="/images/hero-vazhachal-rainforest.jpg"
-                  alt="Wooden walkway in a misty rainforest leading toward a waterfall"
-                  width={960}
-                  height={540}
-                  loading="lazy"
-                  className="aspect-[16/9] max-h-[300px] w-full object-cover"
-                />
+            {vazhachalPhotos.length > 0 ? (
+              <div className="mt-5 grid gap-4 sm:grid-cols-2">
+                {vazhachalPhotos.map((photo) => (
+                  <figure
+                    key={photo.id}
+                    className="overflow-hidden rounded-[16px] border border-emerald-900/15 bg-white"
+                  >
+                    <img
+                      src={photo.imageUrl}
+                      alt={photo.title}
+                      loading="lazy"
+                      className="aspect-[16/10] w-full object-cover"
+                    />
+                    <figcaption className="p-3 text-xs text-slate-700">
+                      <strong className="text-black">{photo.title}</strong>
+                      {photo.caption ? ` — ${photo.caption}` : ""}
+                    </figcaption>
+                  </figure>
+                ))}
               </div>
-              <figcaption className="mt-2 text-xs text-[var(--text-muted)]">
-                Forest walkway artwork representing the Vazhachal Forest Museum planning project;
-                credited on Acknowledgements.
-              </figcaption>
-            </figure>
+            ) : (
+              <figure className="mt-5">
+                <div className="overflow-hidden rounded-[16px] border border-emerald-900/15">
+                  <img
+                    src="/images/hero-vazhachal-rainforest.jpg"
+                    alt="Wooden walkway in a misty rainforest leading toward a waterfall"
+                    width={960}
+                    height={540}
+                    loading="lazy"
+                    className="aspect-[16/9] max-h-[300px] w-full object-cover"
+                  />
+                </div>
+                <figcaption className="mt-2 text-xs text-[var(--text-muted)]">
+                  Artwork representing the Vazhachal Forest Museum planning proposal.
+                </figcaption>
+              </figure>
+            )}
 
             {VERIFIED_PORTFOLIO.projects
               .filter((p) => p.id === "vazhachal-forest-museum")
@@ -321,27 +367,50 @@ export default function PortfolioPage() {
           <section
             id="exhibitions"
             tabIndex={-1}
-            className="border-t border-[var(--border-stone)] pt-10"
+            className="grok-rule pt-10"
           >
             <h2 className="gallery-h2 text-[var(--text-ink)]">
               Exhibition projects, workshops and outreach
             </h2>
 
-            <figure className="mt-5">
-              <div className="overflow-hidden rounded-[12px] border border-black/[0.08]">
-                <img
-                  src="/images/heritage-museum-gallery.jpg"
-                  alt="Museum gallery interior with arched passages and illuminated display cases"
-                  width={960}
-                  height={540}
-                  loading="lazy"
-                  className="aspect-[16/9] max-h-[260px] w-full object-cover"
-                />
+            {exhibitionPhotos.length > 0 ? (
+              <div className="mt-6 grid gap-5 sm:grid-cols-2">
+                {exhibitionPhotos.map((photo) => (
+                  <figure
+                    key={photo.id}
+                    className="overflow-hidden rounded-[16px] border border-black/[0.08] bg-white"
+                  >
+                    <img
+                      src={photo.imageUrl}
+                      alt={photo.title}
+                      loading="lazy"
+                      className="aspect-[16/10] w-full object-cover"
+                    />
+                    <figcaption className="p-3 text-xs text-slate-700">
+                      <strong className="text-black">{photo.title}</strong>
+                      {photo.location ? ` (${photo.location})` : ""}
+                      {photo.caption ? ` — ${photo.caption}` : ""}
+                    </figcaption>
+                  </figure>
+                ))}
               </div>
-              <figcaption className="mt-2 text-xs text-[var(--text-muted)]">
-                Museum exhibition gallery artwork; credited on Acknowledgements.
-              </figcaption>
-            </figure>
+            ) : (
+              <figure className="mt-5">
+                <div className="overflow-hidden rounded-[16px] border border-black/[0.08]">
+                  <img
+                    src="/images/heritage-museum-gallery.jpg"
+                    alt="Museum gallery interior with arched passages and illuminated display cases"
+                    width={960}
+                    height={540}
+                    loading="lazy"
+                    className="aspect-[16/9] max-h-[260px] w-full object-cover"
+                  />
+                </div>
+                <figcaption className="mt-2 text-xs text-[var(--text-muted)]">
+                  Exhibition gallery artwork representing museum planning and curation.
+                </figcaption>
+              </figure>
+            )}
 
             <div className="mt-7 grid gap-8 md:grid-cols-2">
               {VERIFIED_PORTFOLIO.projects
@@ -377,7 +446,7 @@ export default function PortfolioPage() {
           <section
             id="publications"
             tabIndex={-1}
-            className="border-t border-[var(--border-stone)] pt-10"
+            className="grok-rule pt-10"
           >
             <h2 className="gallery-h2 text-[var(--text-ink)]">
               Publications, dissertations and institutional reports
@@ -386,12 +455,9 @@ export default function PortfolioPage() {
             <div className="mt-7 divide-y divide-[var(--border-stone)] border-y border-[var(--border-stone)]">
               {VERIFIED_PORTFOLIO.publications.map((pub) => (
                 <article key={pub.id} className="max-w-[75ch] py-5">
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <span className="text-xs font-medium text-[var(--accent-bronze)] tabular-nums">
-                      {pub.yearOrStatus}
-                    </span>
-                    <VerificationBadge status={pub.verificationStatus} />
-                  </div>
+                  <span className="text-xs font-medium text-[var(--accent-bronze)] tabular-nums">
+                    {pub.yearOrStatus}
+                  </span>
                   <h3 className="mt-2 font-editorial text-xl text-[var(--text-ink)]">
                     {pub.title}
                   </h3>
@@ -408,49 +474,50 @@ export default function PortfolioPage() {
           <section
             id="photography"
             tabIndex={-1}
-            className="border-t border-[var(--border-stone)] pt-10"
+            className="grok-rule pt-10"
           >
             <h2 className="gallery-h2 text-[var(--text-ink)]">
               Photography and visual documentation
             </h2>
 
             <div className="mt-7 grid gap-8 sm:grid-cols-2">
-              {VERIFIED_PORTFOLIO.photography.map((item) => (
-                <article key={item.id}>
-                  {item.imageSrc ? (
+              {VERIFIED_PORTFOLIO.photography
+                .filter((item) => item.imageSrc)
+                .map((item) => (
+                  <article key={item.id}>
                     <img
-                      src={item.imageSrc}
+                      src={item.imageSrc!}
                       alt={item.title}
                       width={520}
                       height={380}
                       loading="lazy"
-                      className="aspect-[4/3] w-full rounded-[10px] border border-black/[0.05] object-cover"
+                      className="aspect-[4/3] w-full rounded-[16px] border border-black/[0.05] object-cover"
                     />
-                  ) : (
-                    <div className="overflow-hidden rounded-[10px] border border-black/[0.08] bg-slate-950">
-                      <div className="relative aspect-[4/3] w-full">
-                        <img
-                          src="/images/kerala-monsoon-courtyard.jpg"
-                          alt="Traditional courtyard architecture under twilight rain awaiting fieldwork photographs"
-                          width={520}
-                          height={380}
-                          loading="lazy"
-                          className="h-full w-full object-cover opacity-55"
-                        />
-                        <div className="absolute inset-0 flex items-end bg-black/45 p-4 text-left">
-                          <p className="rounded-lg bg-white/95 px-3.5 py-2.5 text-xs leading-relaxed font-medium text-slate-900 shadow-sm">
-                            {item.subject}
-                          </p>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-                  <div className="mt-3 border-b border-[var(--border-stone)] pb-3">
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="mt-3 border-b border-[var(--border-stone)] pb-3">
                       <h3 className="font-editorial text-lg text-[var(--text-ink)]">{item.title}</h3>
-                      <VerificationBadge status={item.verificationStatus} />
+                      <p className="mt-1 text-xs text-[var(--text-muted)]">{item.location}</p>
                     </div>
-                    <p className="mt-1 text-xs text-[var(--text-muted)]">{item.location}</p>
+                  </article>
+                ))}
+
+              {galleryPhotos.map((photo) => (
+                <article key={photo.id}>
+                  <img
+                    src={photo.imageUrl}
+                    alt={photo.title}
+                    width={520}
+                    height={380}
+                    loading="lazy"
+                    className="aspect-[4/3] w-full rounded-[16px] border border-black/[0.05] object-cover"
+                  />
+                  <div className="mt-3 border-b border-[var(--border-stone)] pb-3">
+                    <h3 className="font-editorial text-lg text-[var(--text-ink)]">{photo.title}</h3>
+                    {photo.location ? (
+                      <p className="mt-1 text-xs text-[var(--text-muted)]">{photo.location}</p>
+                    ) : null}
+                    {photo.caption ? (
+                      <p className="mt-1 text-xs text-slate-600">{photo.caption}</p>
+                    ) : null}
                   </div>
                 </article>
               ))}

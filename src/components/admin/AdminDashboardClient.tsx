@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation";
 import {
   CheckCircle2,
   ChevronDown,
+  ImagePlus,
   LogOut,
   Plus,
   RefreshCw,
@@ -12,6 +13,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { OPPORTUNITY_TYPES, WORKPLACE_OPTIONS } from "@/lib/careers/validation";
+import type { PortfolioMediaItem } from "@/lib/portfolio/media-repository";
 import { doneTopLoading, notifyFeedback, startTopLoading } from "@/lib/feedback";
 import { ROUTES } from "@/lib/routes";
 import {
@@ -173,6 +175,9 @@ export function AdminDashboardClient({
   const [affiliates, setAffiliates] = useState<Array<Record<string, unknown>>>([]);
   const [sponsored, setSponsored] = useState<Array<Record<string, unknown>>>([]);
   const [pages, setPages] = useState<Array<Record<string, unknown>>>([]);
+  const [portfolioMedia, setPortfolioMedia] = useState<PortfolioMediaItem[]>([]);
+  const [photoUrlInput, setPhotoUrlInput] = useState("");
+  const [uploadingPhoto, setUploadingPhoto] = useState(false);
   const [analytics, setAnalytics] = useState<{
     events: Array<{ event_type: string }>;
     revenue: Array<Record<string, unknown>>;
@@ -231,6 +236,9 @@ export function AdminDashboardClient({
           break;
         case "pages":
           setPages(json.items ?? []);
+          if (Array.isArray(json.portfolioMedia)) {
+            setPortfolioMedia(json.portfolioMedia as PortfolioMediaItem[]);
+          }
           break;
         case "analytics":
           setAnalytics({ events: json.events ?? [], revenue: json.revenue ?? [] });
@@ -472,14 +480,24 @@ export function AdminDashboardClient({
                       <code>/careers/jobs</code>.
                     </p>
                   </div>
-                  <button
-                    type="button"
-                    onClick={() => setQuickPostOpen((v) => !v)}
-                    className="inline-flex items-center gap-1 rounded-md border border-[var(--border-strong)] bg-[var(--bg-stone)] px-3 py-1.5 text-xs font-semibold text-[var(--text-ink)]"
-                  >
-                    <Plus size={13} aria-hidden="true" />
-                    <span>{quickPostOpen ? "Hide form" : "Post new job"}</span>
-                  </button>
+                  <div className="flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setActiveModule("pages")}
+                      className="inline-flex items-center gap-1 rounded-md border border-[var(--border-strong)] bg-white px-3 py-1.5 text-xs font-semibold text-[var(--text-ink)] hover:border-black"
+                    >
+                      <ImagePlus size={13} aria-hidden="true" />
+                      <span>Portfolio photos</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setQuickPostOpen((v) => !v)}
+                      className="inline-flex items-center gap-1 rounded-md border border-[var(--border-strong)] bg-[var(--bg-stone)] px-3 py-1.5 text-xs font-semibold text-[var(--text-ink)]"
+                    >
+                      <Plus size={13} aria-hidden="true" />
+                      <span>{quickPostOpen ? "Hide" : "Post job"}</span>
+                    </button>
+                  </div>
                 </div>
 
                 {quickPostOpen ? (
@@ -672,7 +690,7 @@ export function AdminDashboardClient({
                         className="inline-flex items-center gap-1.5 rounded-md bg-[var(--accent-forest)] px-5 py-2.5 text-xs font-semibold text-white hover:bg-[var(--accent-forest-hover)]"
                       >
                         <Plus size={14} aria-hidden="true" />
-                        <span>Save job notification</span>
+                        <span>Apply now</span>
                       </button>
                     </div>
                   </form>
@@ -978,7 +996,7 @@ export function AdminDashboardClient({
                     type="submit"
                     className="rounded-md bg-[var(--accent-forest)] px-5 py-2.5 text-xs font-semibold text-white sm:col-span-2"
                   >
-                    {editingVacancy ? "Update job listing" : "Save job listing"}
+                    Apply now
                   </button>
                 </form>
               ) : null}
@@ -1136,7 +1154,7 @@ export function AdminDashboardClient({
                     type="submit"
                     className="h-[42px] shrink-0 rounded-md bg-[var(--accent-forest)] px-4 text-xs font-semibold text-white"
                   >
-                    Add
+                    Apply now
                   </button>
                 </div>
               </form>
@@ -1364,7 +1382,7 @@ export function AdminDashboardClient({
 
                 <div className="flex justify-end sm:col-span-2">
                   <button type="submit" className="rounded-md bg-[var(--accent-forest)] px-4 py-2 text-xs font-semibold text-white">
-                    Save advertisement
+                    Apply now
                   </button>
                 </div>
               </form>
@@ -1437,7 +1455,7 @@ export function AdminDashboardClient({
                 </div>
                 <div className="flex justify-end sm:col-span-2">
                   <button type="submit" className="rounded-md bg-[var(--accent-forest)] px-4 py-2 text-xs font-semibold text-white">
-                    Save affiliate link
+                    Apply now
                   </button>
                 </div>
               </form>
@@ -1475,9 +1493,190 @@ export function AdminDashboardClient({
             </AdminTable>
           ) : null}
 
-          {/* 11. WEBSITE PAGES & HOMEPAGE COPY EDITOR */}
+          {/* 11. PORTFOLIO PHOTOS & WEBSITE PAGES */}
           {activeModule === "pages" ? (
             <div className="space-y-6">
+              {/* Portfolio Photos Upload & Manager (Museums, Exhibitions, Conservation, Photography) */}
+              <div className="space-y-4 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-5">
+                <div>
+                  <h3 className="font-editorial text-lg font-bold">
+                    Portfolio photos (Museum works and photography)
+                  </h3>
+                  <p className="text-xs text-[var(--text-muted)]">
+                    Select a portfolio section, upload a photo file or paste URL, and click Apply now.
+                  </p>
+                </div>
+
+                <form
+                  className="grid gap-3 sm:grid-cols-2"
+                  onSubmit={async (e) => {
+                    e.preventDefault();
+                    const fd = new FormData(e.currentTarget);
+                    const ok = await mutateResource(
+                      "pages",
+                      "POST",
+                      {
+                        action: "add_photo",
+                        section: String(fd.get("section") || "photography"),
+                        title: String(fd.get("title") || "").trim(),
+                        location: String(fd.get("location") || "").trim(),
+                        caption: String(fd.get("caption") || "").trim(),
+                        imageUrl: photoUrlInput.trim(),
+                      },
+                      "Photo added to portfolio."
+                    );
+                    if (ok) {
+                      setPhotoUrlInput("");
+                      e.currentTarget.reset();
+                    }
+                  }}
+                >
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Portfolio section
+                    </label>
+                    <select name="section" defaultValue="photography" className="field-control mt-1">
+                      <option value="photography">Photography series</option>
+                      <option value="exhibitions">Exhibitions &amp; museum works</option>
+                      <option value="vazhachal">Vazhachal Forest Museum</option>
+                      <option value="assf">ASSF art conservation</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Photo title
+                    </label>
+                    <input
+                      name="title"
+                      required
+                      minLength={2}
+                      placeholder="Example: Palm-leaf foliation study"
+                      className="field-control mt-1"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Upload photo file (JPG/PNG/WebP)
+                    </label>
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp,image/avif"
+                      disabled={uploadingPhoto}
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        setUploadingPhoto(true);
+                        startTopLoading();
+                        try {
+                          const uploadBody = new FormData();
+                          uploadBody.append("file", file);
+                          const res = await fetch("/api/admin/upload", {
+                            method: "POST",
+                            body: uploadBody,
+                          });
+                          const json = (await res.json()) as { url?: string; error?: string };
+                          if (!res.ok || !json.url) {
+                            notifyFeedback(json.error || "Upload failed.", "error");
+                            return;
+                          }
+                          setPhotoUrlInput(json.url);
+                          notifyFeedback("Photo uploaded cleanly. Click Apply now to save.", "success");
+                        } catch {
+                          notifyFeedback("Network error uploading photo.", "error");
+                        } finally {
+                          doneTopLoading();
+                          setUploadingPhoto(false);
+                        }
+                      }}
+                      className="field-control mt-1 text-xs"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Image URL {uploadingPhoto ? "(Uploading...)" : ""}
+                    </label>
+                    <input
+                      name="imageUrl"
+                      type="url"
+                      required
+                      value={photoUrlInput}
+                      onChange={(e) => setPhotoUrlInput(e.target.value)}
+                      placeholder="Auto-filled on upload or paste https://..."
+                      className="field-control mt-1"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Location (optional)
+                    </label>
+                    <input
+                      name="location"
+                      placeholder="Example: Thrissur, Kerala"
+                      className="field-control mt-1"
+                    />
+                  </div>
+
+                  <div className="flex items-end gap-2">
+                    <div className="flex-1">
+                      <label className="block text-xs font-semibold text-slate-700">
+                        Short caption (optional)
+                      </label>
+                      <input
+                        name="caption"
+                        placeholder="One sentence description"
+                        className="field-control mt-1"
+                      />
+                    </div>
+                    <button
+                      type="submit"
+                      disabled={uploadingPhoto}
+                      className="h-[42px] shrink-0 rounded-md bg-[var(--accent-forest)] px-5 text-xs font-semibold text-white disabled:opacity-50"
+                    >
+                      Apply now
+                    </button>
+                  </div>
+                </form>
+
+                {portfolioMedia.length > 0 ? (
+                  <div className="grid gap-3 border-t border-[var(--border-stone)] pt-4 sm:grid-cols-3">
+                    {portfolioMedia.map((photo) => (
+                      <div
+                        key={photo.id}
+                        className="overflow-hidden rounded-lg border border-[var(--border-stone)] bg-white"
+                      >
+                        <img
+                          src={photo.imageUrl}
+                          alt={photo.title}
+                          className="aspect-[4/3] w-full object-cover"
+                        />
+                        <div className="p-2.5 text-xs">
+                          <p className="font-bold text-black">{photo.title}</p>
+                          <p className="text-[11px] text-[var(--accent-forest)]">{photo.section}</p>
+                          <button
+                            type="button"
+                            onClick={() =>
+                              void mutateResource(
+                                "pages",
+                                "POST",
+                                { action: "delete_photo", id: photo.id },
+                                "Photo removed from portfolio."
+                              )
+                            }
+                            className="mt-1.5 text-[11px] font-semibold text-[#912018] underline"
+                          >
+                            Delete
+                          </button>
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                ) : null}
+              </div>
+
               {(() => {
                 const selectedRow = pages.find((p) => String(p.slug) === selectedPageSlug);
                 return (
@@ -1505,7 +1704,7 @@ export function AdminDashboardClient({
                     <div>
                       <h3 className="font-editorial text-lg font-bold">Edit website page text</h3>
                       <p className="text-xs text-[var(--text-muted)]">
-                        Choose a page from the dropdown to edit its headline or subtitle.
+                        Choose a page from the dropdown and click Apply now.
                       </p>
                     </div>
 
@@ -1592,7 +1791,7 @@ export function AdminDashboardClient({
                       type="submit"
                       className="rounded-md bg-[var(--accent-forest)] px-5 py-2 text-xs font-semibold text-white"
                     >
-                      Save page text
+                      Apply now
                     </button>
                   </form>
                 );
@@ -1690,7 +1889,7 @@ export function AdminDashboardClient({
                   </div>
                   <div className="flex items-end">
                     <button type="submit" className="h-[42px] w-full rounded-md bg-[var(--accent-forest)] px-3 text-xs font-semibold text-white">
-                      Add
+                      Apply now
                     </button>
                   </div>
                 </div>
@@ -1844,7 +2043,7 @@ export function AdminDashboardClient({
                   </details>
 
                   <button type="submit" className="rounded-md bg-[var(--accent-forest)] px-5 py-2 text-xs font-semibold text-white">
-                    Save website settings
+                    Apply now
                   </button>
                 </form>
               </div>

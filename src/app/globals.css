@@ -267,6 +267,34 @@
   border-inline-start: 4px solid var(--accent-bronze);
 }
 
+.grok-rule {
+  position: relative;
+  border-top: 1px solid rgba(15, 23, 42, 0.14);
+}
+
+.grok-rule::before {
+  content: "";
+  position: absolute;
+  inset-block-start: -1px;
+  inset-inline-start: 0;
+  inline-size: 28px;
+  block-size: 2px;
+  background-color: var(--accent-bronze);
+}
+
+.grok-bento-card {
+  border-radius: 28px;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  background-color: var(--card-glass-bg);
+  box-shadow: 0 12px 32px -14px rgba(15, 23, 42, 0.1);
+}
+
+.grok-dashed-card {
+  border-radius: 28px;
+  border: 1.5px dashed color-mix(in srgb, var(--accent-forest) 35%, rgba(15, 23, 42, 0.2));
+  background-color: color-mix(in srgb, var(--card-glass-bg) 85%, transparent);
+}
+
 .heritage-accent-pill {
   background-color: var(--accent-pill-bg);
   color: var(--accent-pill-fg);

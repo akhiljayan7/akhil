@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUp, Mail, PenLine } from "lucide-react";
+import { ArrowUp, Mail, Phone } from "lucide-react";
 import { VERIFIED_PORTFOLIO } from "@/data/verified-profile";
 import { PUBLIC_FEATURE_FLAGS } from "@/lib/feature-flags";
 import { ROUTES } from "@/lib/routes";
@@ -114,16 +114,17 @@ export function SiteFooter({ lastUpdatedLabel = "16 December 2026" }: { lastUpda
         </div>
       </footer>
 
-      {/* Ambient Kerala Heritage Audio Disk + Contact Button */}
+      {/* Ambient Weather Sound Disk + Circular Contact Call Button */}
       {!isAdminRoute ? (
         <>
           <HeritageAudioPlayer />
           <Link
             href="/#contact"
-            className="frosted-pill no-print fixed right-5 bottom-5 z-40 inline-flex items-center gap-2 rounded-[14px] px-4 py-2.5 text-[13px] font-semibold tracking-[-0.02em] text-black no-underline shadow-sm transition hover:bg-white"
+            aria-label="Contact Akhil T J"
+            title="Contact"
+            className="no-print fixed right-5 bottom-5 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full border border-black/15 bg-white text-black shadow-md transition hover:scale-105 hover:bg-amber-50"
           >
-            <PenLine size={14} strokeWidth={2} aria-hidden="true" />
-            <span>Contact</span>
+            <Phone size={19} strokeWidth={2} aria-hidden="true" />
           </Link>
         </>
       ) : null}

@@ -448,49 +448,62 @@ function AtmosphericParticleCanvas({
       effect === "mist"
         ? (() => {
             const off = document.createElement("canvas");
-            off.width = 160;
-            off.height = 80;
+            off.width = 240;
+            off.height = 120;
             const octx = off.getContext("2d");
             if (octx) {
-              const g = octx.createRadialGradient(80, 40, 8, 80, 40, 80);
-              g.addColorStop(0, "rgba(255, 255, 255, 0.52)");
-              g.addColorStop(1, "rgba(255, 255, 255, 0)");
+              const g = octx.createRadialGradient(120, 60, 14, 120, 60, 118);
+              g.addColorStop(0, "rgba(226, 232, 240, 0.72)");
+              g.addColorStop(0.45, "rgba(148, 163, 184, 0.42)");
+              g.addColorStop(0.75, "rgba(15, 118, 110, 0.16)");
+              g.addColorStop(1, "rgba(148, 163, 184, 0)");
               octx.fillStyle = g;
-              octx.fillRect(0, 0, 160, 80);
+              octx.fillRect(0, 0, 240, 120);
             }
             return off;
           })()
         : null;
     const mistPuffs =
       effect === "mist"
-        ? Array.from({ length: scaleCount(18) }, () => ({
+        ? Array.from({ length: scaleCount(26) }, (_, idx) => ({
+            x: (width / 10) * (idx % 10) + Math.random() * 80,
+            y: (height / 6) * (idx % 6) + Math.random() * 50,
+            w: 280 + Math.random() * 260,
+            h: 130 + Math.random() * 110,
+            vx: 22 + Math.random() * 26,
+            driftPhase: Math.random() * Math.PI * 2,
+            alpha: 0.45 + Math.random() * 0.35,
+          }))
+        : [];
+    const mistDroplets =
+      effect === "mist"
+        ? Array.from({ length: scaleCount(55) }, () => ({
             x: Math.random() * width,
             y: Math.random() * height,
-            w: 240 + Math.random() * 240,
-            h: 110 + Math.random() * 110,
-            vx: 14 + Math.random() * 18,
-            alpha: 0.28 + Math.random() * 0.25,
+            r: 1 + Math.random() * 1.8,
+            vx: 24 + Math.random() * 28,
+            vy: -4 + Math.random() * 10,
           }))
         : [];
 
     const starField =
       effect === "stars"
-        ? Array.from({ length: scaleCount(75) }, () => ({
+        ? Array.from({ length: scaleCount(85) }, () => ({
             x: Math.random() * width,
             y: Math.random() * height,
-            r: 1.2 + Math.random() * 2.2,
+            r: 1.4 + Math.random() * 2.6,
             phase: Math.random() * Math.PI * 2,
-            speed: 1.4 + Math.random() * 2,
+            speed: 1.8 + Math.random() * 2.2,
           }))
         : [];
 
     const breezeStreaks =
       effect === "breeze"
-        ? Array.from({ length: scaleCount(34) }, () => ({
+        ? Array.from({ length: scaleCount(42) }, () => ({
             x: Math.random() * width,
             y: Math.random() * height,
-            len: 50 + Math.random() * 85,
-            vx: 130 + Math.random() * 140,
+            len: 60 + Math.random() * 95,
+            vx: 155 + Math.random() * 160,
             vy: -12 + Math.random() * 24,
             wave: Math.random() * Math.PI * 2,
           }))
@@ -601,7 +614,9 @@ function AtmosphericParticleCanvas({
           ctx.rotate(p.angle);
           ctx.fillStyle = p.color;
           ctx.beginPath();
-          ctx.ellipse(0, 0, p.size, p.size * 0.56, 0, 0, Math.PI * 2);
+          ctx.moveTo(-p.size, 0);
+          ctx.quadraticCurveTo(0, -p.size * 0.72, p.size, 0);
+          ctx.quadraticCurveTo(0, p.size * 0.72, -p.size, 0);
           ctx.fill();
           ctx.restore();
         }
@@ -630,30 +645,63 @@ function AtmosphericParticleCanvas({
         }
         ctx.globalAlpha = 1;
       } else if (effect === "mist" && mistSprite) {
+        // Subtle cool fog veil at bottom & top edges so mist reads clearly over bright cards
+        const fogGrad = ctx.createLinearGradient(0, 0, 0, height);
+        fogGrad.addColorStop(0, "rgba(100, 116, 139, 0.14)");
+        fogGrad.addColorStop(0.55, "rgba(148, 163, 184, 0.08)");
+        fogGrad.addColorStop(1, "rgba(71, 85, 105, 0.22)");
+        ctx.fillStyle = fogGrad;
+        ctx.fillRect(0, 0, width, height);
+
         for (const puff of mistPuffs) {
           puff.x += puff.vx * dt;
+          const bobY = puff.y + Math.sin(totalTime * 0.7 + puff.driftPhase) * 10;
           if (puff.x - puff.w / 2 > width) {
             puff.x = -puff.w / 2;
             puff.y = Math.random() * height;
           }
           ctx.globalAlpha = puff.alpha;
-          ctx.drawImage(mistSprite, puff.x - puff.w / 2, puff.y - puff.h / 2, puff.w, puff.h);
+          ctx.drawImage(mistSprite, puff.x - puff.w / 2, bobY - puff.h / 2, puff.w, puff.h);
         }
         ctx.globalAlpha = 1;
+
+        ctx.fillStyle = "rgba(15, 118, 110, 0.24)";
+        ctx.beginPath();
+        for (const drop of mistDroplets) {
+          drop.x += drop.vx * dt;
+          drop.y += drop.vy * dt;
+          if (drop.x > width + 8) drop.x = -8;
+          if (drop.y > height + 8) drop.y = -8;
+          if (drop.y < -8) drop.y = height + 8;
+          ctx.moveTo(drop.x + drop.r, drop.y);
+          ctx.arc(drop.x, drop.y, drop.r, 0, Math.PI * 2);
+        }
+        ctx.fill();
       } else if (effect === "stars") {
         const isDarkTheme = palette === "festival";
-        const starRgb = isDarkTheme ? "253, 224, 71" : "15, 118, 110";
+        const starRgb = isDarkTheme ? "253, 224, 71" : "29, 78, 216";
         for (const s of starField) {
-          const twinkle = 0.25 + 0.7 * (0.5 + 0.5 * Math.sin(totalTime * s.speed + s.phase));
+          const twinkle = 0.3 + 0.7 * (0.5 + 0.5 * Math.sin(totalTime * s.speed + s.phase));
           ctx.fillStyle = `rgba(${starRgb}, ${twinkle})`;
+          ctx.strokeStyle = `rgba(${starRgb}, ${twinkle * 0.85})`;
+          ctx.lineWidth = 1;
           ctx.beginPath();
           ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
           ctx.fill();
+          if (s.r > 2.4) {
+            const ray = s.r * 2.4;
+            ctx.beginPath();
+            ctx.moveTo(s.x - ray, s.y);
+            ctx.lineTo(s.x + ray, s.y);
+            ctx.moveTo(s.x, s.y - ray);
+            ctx.lineTo(s.x, s.y + ray);
+            ctx.stroke();
+          }
         }
       } else if (effect === "breeze") {
         const isDarkTheme = palette === "festival";
-        ctx.strokeStyle = isDarkTheme ? "rgba(186, 230, 253, 0.34)" : "rgba(180, 83, 9, 0.24)";
-        ctx.lineWidth = 1.4;
+        ctx.strokeStyle = isDarkTheme ? "rgba(186, 230, 253, 0.42)" : "rgba(15, 118, 110, 0.32)";
+        ctx.lineWidth = 1.6;
         ctx.lineCap = "round";
         ctx.beginPath();
         for (const b of breezeStreaks) {
@@ -664,7 +712,7 @@ function AtmosphericParticleCanvas({
             b.y = Math.random() * height;
           }
           ctx.moveTo(b.x, b.y);
-          ctx.quadraticCurveTo(b.x + b.len * 0.5, b.y - 8, b.x + b.len, b.y + 3);
+          ctx.quadraticCurveTo(b.x + b.len * 0.5, b.y - 10, b.x + b.len, b.y + 3);
         }
         ctx.stroke();
       }

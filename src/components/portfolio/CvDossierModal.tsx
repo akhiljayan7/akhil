@@ -183,12 +183,21 @@ export function CvDossierModal({
               </ul>
             </section>
 
-            <section className="rounded-md border border-[var(--accent-amber-border)] bg-[var(--accent-amber-bg)] p-4">
-              <p className="text-xs font-semibold text-[var(--accent-bronze)]">
-                Printable CV status
-              </p>
-              <p className="mt-1 text-xs text-[var(--text-ink)]">
-                {VERIFIED_PORTFOLIO.downloadableCv.placeholderNote}
+            <section>
+              <h3 className="text-xs font-semibold text-[var(--accent-bronze)]">
+                Memberships, volunteering and languages
+              </h3>
+              <ul className="mt-2 list-disc space-y-1 pl-4 text-[var(--text-muted)]">
+                {VERIFIED_PORTFOLIO.memberships.map((m) => (
+                  <li key={m.id}>
+                    <strong className="text-[var(--text-ink)]">{m.title}</strong> ({m.period}) —{" "}
+                    {m.organisation}
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-2 text-xs text-[var(--text-muted)]">
+                <strong className="text-[var(--text-ink)]">Languages:</strong>{" "}
+                {VERIFIED_PORTFOLIO.languages.map((l) => `${l.language} (${l.level})`).join(", ")}
               </p>
             </section>
           </div>
