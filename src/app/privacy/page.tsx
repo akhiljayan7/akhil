@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { VERIFIED_PORTFOLIO } from "@/data/verified-profile";
-import { ROUTES } from "@/lib/routes";
+import { ROUTES, SITE_URL } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: { absolute: "Privacy policy | Akhil T J" },
   description:
     "How Akhil T J handles candidate job alerts, submitted job notices, browser CV tools, and contact correspondence.",
+  alternates: {
+    canonical: `${SITE_URL}${ROUTES.privacy}`,
+  },
 };
 
 export default function PrivacyPolicyPage() {

@@ -101,7 +101,7 @@ export function HeritageAudioPlayer() {
   };
 
   return (
-    <div className="no-print fixed bottom-5 left-5 z-40">
+    <div className="no-print fixed bottom-[max(0.875rem,env(safe-area-inset-bottom))] left-4 z-40 sm:bottom-5 sm:left-5">
       <button
         type="button"
         onClick={handleToggleDisk}
@@ -112,14 +112,14 @@ export function HeritageAudioPlayer() {
             : "Weather sound muted. Press to play weather ambience."
         }
         title={isPlaying ? `Weather sound: ${weatherLabel}` : "Weather sound: muted"}
-        className={`frosted-pill group relative inline-flex h-12 items-center gap-2 rounded-full pr-3.5 pl-1 shadow-sm transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black ${
+        className={`frosted-pill group relative inline-flex h-11 items-center gap-2 rounded-full pr-3 pl-1 shadow-md transition-transform focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-black sm:h-12 sm:pr-3.5 ${
           isCrackingAnim ? "vinyl-crack-shake" : "hover:scale-[1.02] active:scale-95"
         }`}
       >
-        <span className="relative flex h-10 w-10 shrink-0 items-center justify-center">
+        <span className="relative flex h-9 w-9 shrink-0 items-center justify-center sm:h-10 sm:w-10">
           <svg
             viewBox="0 0 64 64"
-            className={`h-10 w-10 ${isPlaying ? "vinyl-spinning" : ""} ${
+            className={`h-9 w-9 sm:h-10 sm:w-10 ${isPlaying ? "vinyl-spinning" : ""} ${
               isCracked ? "opacity-85" : "opacity-100"
             }`}
             aria-hidden="true"
@@ -172,7 +172,8 @@ export function HeritageAudioPlayer() {
           ) : null}
         </span>
         <span className="text-xs font-semibold whitespace-nowrap text-black">
-          {isPlaying ? "Sound: on" : "Sound: off"}
+          <span>Sound</span>
+          <span className="hidden sm:inline">{isPlaying ? ": on" : ": off"}</span>
         </span>
       </button>
     </div>

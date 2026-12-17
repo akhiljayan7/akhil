@@ -2,12 +2,15 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { KERALA_HERITAGE_TRACKS } from "@/lib/audio/kerala-heritage-tracks";
 import { PUBLIC_FEATURE_FLAGS } from "@/lib/feature-flags";
-import { ROUTES } from "@/lib/routes";
+import { ROUTES, SITE_URL } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: { absolute: "Disclosures | Akhil T J" },
   description:
     "Editorial standards, job listing sources, sponsorship disclosures, and site policies for Akhil T J (akhiltj.in).",
+  alternates: {
+    canonical: `${SITE_URL}${ROUTES.disclosures}`,
+  },
 };
 
 export default function DisclosuresPage() {

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import {
   Award,
@@ -16,7 +17,22 @@ import { HeritageQuizCard } from "@/components/heritage/HeritageQuizCard";
 import { AtmosphereQuickStrip } from "@/components/layout/AtmosphericEffects";
 import { AdSlotBanner } from "@/components/monetisation/AdSlotBanner";
 import { VERIFIED_PORTFOLIO } from "@/data/verified-profile";
-import { ROUTES } from "@/lib/routes";
+import { ROUTES, SITE_URL } from "@/lib/routes";
+
+export const metadata: Metadata = {
+  title: { absolute: "Akhil T J — Museologist, Portfolio & Heritage Jobs" },
+  description:
+    "Official website of Akhil Thattaruparambil Jayan (Akhil T J), museologist and heritage professional. Explore portfolio works, museum & conservation jobs, and free CV and letter builders.",
+  alternates: {
+    canonical: SITE_URL,
+  },
+  openGraph: {
+    url: SITE_URL,
+    title: "Akhil T J — Museologist, Portfolio & Heritage Jobs",
+    description:
+      "Portfolio of Akhil Thattaruparambil Jayan (Akhil T J), international heritage job board, and free museum & academic CV builders.",
+  },
+};
 
 export const dynamic = "force-dynamic";
 
@@ -61,76 +77,76 @@ export default function HomePage() {
     <main className="relative">
       {/* 1. Asymmetric Editorial Hero + Big Portrait & Name Tag */}
       <section aria-labelledby="hero-main-heading" className="relative overflow-hidden">
-        <div className="mx-auto max-w-[1200px] px-5 pt-10 pb-12 sm:px-8 sm:pt-14 sm:pb-16">
+        <div className="mx-auto max-w-[1200px] px-4 pt-5 pb-8 sm:px-8 sm:pt-14 sm:pb-16">
           {/* Eyebrow Pill with vertical divider */}
-          <div className="inline-flex flex-wrap items-center gap-3 rounded-full border border-black/10 bg-white/90 px-4 py-1.5 text-xs shadow-xs">
+          <div className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-black/10 bg-white/90 px-3.5 py-1 text-[11px] shadow-xs sm:gap-3 sm:px-4 sm:py-1.5 sm:text-xs">
             <span className="font-bold tracking-wide text-[var(--accent-forest)]">AKHIL T J</span>
             <span aria-hidden="true" className="h-3.5 w-px bg-black/20" />
             <span className="font-medium text-slate-700">Museologist and heritage professional</span>
           </div>
 
-          <div className="mt-6 grid gap-8 lg:grid-cols-12 lg:items-center">
+          <div className="mt-4 grid gap-6 sm:mt-6 lg:grid-cols-12 lg:items-center lg:gap-8">
             <div className="text-left lg:col-span-6">
               <h1
                 id="hero-main-heading"
-                className="studio-statement scene-hero-text max-w-[14ch] text-[2.75rem] leading-[1.02] font-bold tracking-[-0.03em] sm:text-[3.75rem] lg:text-[4.25rem]"
+                className="studio-statement scene-hero-text max-w-[14ch] text-[2.25rem] leading-[1.02] font-bold tracking-[-0.03em] sm:text-[3.75rem] lg:text-[4.25rem]"
               >
                 Akhil T J
               </h1>
 
-              <p className="scene-hero-sub mt-4 max-w-[44ch] text-base leading-relaxed sm:text-lg">
+              <p className="scene-hero-sub mt-3 max-w-[44ch] text-[15px] leading-relaxed sm:mt-4 sm:text-lg">
                 <strong className="scene-hero-strong font-semibold">
                   Museologist and heritage professional.
                 </strong>{" "}
                 Portfolio, heritage job listings, and free CV and cover-letter tools.
               </p>
 
-              <div className="mt-5 flex flex-wrap items-center gap-3">
+              <div className="mt-4 grid grid-cols-2 gap-2.5 sm:mt-5 sm:flex sm:flex-wrap sm:items-center sm:gap-3">
                 <Link
                   href={ROUTES.portfolio}
-                  className="heritage-accent-pill inline-flex h-11 items-center justify-center rounded-full px-6 text-sm font-semibold no-underline transition hover:opacity-90"
+                  className="heritage-accent-pill inline-flex min-h-[44px] items-center justify-center rounded-full px-4 text-center text-xs font-semibold no-underline transition hover:opacity-90 sm:h-11 sm:px-6 sm:text-sm"
                 >
-                  See the portfolio
+                  See portfolio
                 </Link>
                 <Link
                   href={ROUTES.cvBuilder}
-                  className="inline-flex h-11 items-center justify-center rounded-full border border-black/15 bg-white px-6 text-sm font-semibold text-black no-underline transition hover:border-black"
+                  className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-black/15 bg-white px-4 text-center text-xs font-semibold text-black no-underline transition hover:border-black sm:h-11 sm:px-6 sm:text-sm"
                 >
                   CV and letter tools
                 </Link>
               </div>
 
               {/* Compact Symbol-Only Weather & Colour Bar */}
-              <div className="mt-6">
+              <div className="mt-4 sm:mt-6">
                 <AtmosphereQuickStrip />
               </div>
             </div>
 
             {/* Right Prominent Big Portrait & Name Tag Card */}
             <div className="lg:col-span-6">
-              <article className="grok-bento-card overflow-hidden bg-white p-5 text-left shadow-sm sm:p-6">
-                <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
+              <article className="grok-bento-card overflow-hidden bg-white p-4 text-left shadow-sm sm:p-6">
+                <div className="flex flex-row items-start gap-3.5 sm:items-center sm:gap-5">
                   <img
                     src={VERIFIED_PORTFOLIO.portraitImage}
-                    alt="Portrait of Akhil T J at an international museum conference"
+                    alt="Portrait of Akhil Thattaruparambil Jayan at the 27th ICOM General Conference"
                     width={160}
                     height={160}
                     fetchPriority="high"
-                    className="h-32 w-32 shrink-0 rounded-[20px] border-2 border-black/10 object-cover shadow-sm sm:h-36 sm:w-36"
+                    className="h-24 w-24 shrink-0 rounded-[16px] border-2 border-black/10 object-cover shadow-sm sm:h-36 sm:w-36 sm:rounded-[20px]"
                   />
-                  <div className="min-w-0 flex-1 space-y-2">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="rounded-full bg-emerald-600 px-3 py-0.5 text-[11px] font-bold text-white">
+                  <div className="min-w-0 flex-1 space-y-1.5 sm:space-y-2">
+                    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                      <span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-bold text-white sm:px-3 sm:text-[11px]">
                         ICOM member
                       </span>
-                      <span className="text-xs font-medium text-slate-600">
+                      <span className="text-[11px] font-medium text-slate-600 sm:text-xs">
                         {VERIFIED_PORTFOLIO.location}
                       </span>
                     </div>
-                    <p className="text-2xl leading-tight font-bold tracking-[-0.02em] text-black">
+                    <p className="text-lg leading-tight font-bold tracking-[-0.02em] text-black sm:text-2xl">
                       {VERIFIED_PORTFOLIO.fullName}
                     </p>
-                    <p className="text-sm font-medium text-[var(--accent-forest)]">
+                    <p className="text-xs font-medium text-[var(--accent-forest)] sm:text-sm">
                       Museologist and heritage professional
                     </p>
                     <p className="text-xs leading-relaxed text-slate-600">
@@ -144,34 +160,34 @@ export default function HomePage() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-[1200px] space-y-14 px-5 pb-14 sm:px-8">
+      <div className="mx-auto max-w-[1200px] space-y-10 px-4 pb-12 sm:space-y-14 sm:px-8 sm:pb-14">
         {/* 2. Grok-Style Asymmetric Bento Showcase Grid */}
-        <section aria-label="Core heritage showcase" className="space-y-5">
+        <section aria-label="Core heritage showcase" className="space-y-4 sm:space-y-5">
           <div className="grok-rule pt-4">
             <p className="text-xs font-bold text-[var(--accent-bronze)]">Practice and focus</p>
           </div>
 
           {/* Row 1: 3 Equal Bento Cards */}
-          <div className="grid gap-5 md:grid-cols-3">
+          <div className="grid gap-4 sm:gap-5 md:grid-cols-3">
             {BENTO_TOP_CARDS.map((card, index) => (
               <article
                 key={card.title}
                 className="grok-bento-card flex flex-col justify-between overflow-hidden text-left transition hover:shadow-md"
               >
-                <div className="p-6 pb-4">
+                <div className="p-4 pb-3 sm:p-6 sm:pb-4">
                   <span
                     className={`inline-flex rounded-full px-3 py-0.5 text-[11px] font-bold tracking-wide ${card.badgeClass}`}
                   >
                     {card.eyebrow}
                   </span>
-                  <h2 className="mt-3 text-xl font-bold tracking-[-0.02em] text-black">
+                  <h2 className="mt-2.5 text-lg font-bold tracking-[-0.02em] text-black sm:mt-3 sm:text-xl">
                     {card.title}
                   </h2>
-                  <p className="mt-2 text-xs leading-relaxed text-slate-600">{card.summary}</p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:mt-2">{card.summary}</p>
                 </div>
 
-                <div className="px-6 pb-4">
-                  <div className="overflow-hidden rounded-[18px] border border-black/[0.08] bg-slate-900">
+                <div className="px-4 pb-4 sm:px-6">
+                  <div className="overflow-hidden rounded-[14px] border border-black/[0.08] bg-slate-900 sm:rounded-[18px]">
                     <img
                       src={card.image}
                       alt={card.alt}
@@ -181,10 +197,10 @@ export default function HomePage() {
                       className="aspect-[16/10] w-full object-cover"
                     />
                   </div>
-                  <div className="mt-4">
+                  <div className="mt-3 sm:mt-4">
                     <Link
                       href={card.href}
-                      className="inline-flex h-9 items-center rounded-full border border-black/15 bg-white px-4 text-xs font-bold text-black no-underline transition hover:border-black"
+                      className="inline-flex min-h-[40px] items-center rounded-full border border-black/15 bg-white px-4 text-xs font-bold text-black no-underline transition hover:border-black sm:h-9 sm:min-h-0"
                     >
                       {card.cta}
                     </Link>

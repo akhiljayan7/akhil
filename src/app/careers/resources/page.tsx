@@ -7,17 +7,49 @@ import {
   HERITAGE_CAREER_GUIDES,
   OFFICIAL_SECTOR_BODIES,
 } from "@/lib/careers/resources-data";
-import { ROUTES } from "@/lib/routes";
+import { ROUTES, SITE_URL } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: { absolute: "Career resources | Akhil T J" },
   description:
     "Guides for museum and curatorial applications, international conferences and symposia, conservation documentation, fellowships, and scholarships.",
+  alternates: {
+    canonical: `${SITE_URL}${ROUTES.resources}`,
+  },
+  openGraph: {
+    url: `${SITE_URL}${ROUTES.resources}`,
+    title: "Career resources | Akhil T J",
+    description:
+      "Guides for museum applications, international conferences and symposia, conservation portfolios, fellowships, and scholarships.",
+  },
 };
 
 export default function ResourcesPage() {
+  const resourcesJsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Heritage career resources and application guides",
+    url: `${SITE_URL}${ROUTES.resources}`,
+    breadcrumb: {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+        {
+          "@type": "ListItem",
+          position: 2,
+          name: "Career resources",
+          item: `${SITE_URL}${ROUTES.resources}`,
+        },
+      ],
+    },
+  }).replace(/</g, "\\u003c");
+
   return (
-    <main className="mx-auto max-w-[1440px] px-5 py-12 text-left sm:py-16">
+    <main className="mx-auto max-w-[1440px] px-4 py-8 text-left sm:px-5 sm:py-14">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: resourcesJsonLd }}
+      />
       <div className="page-title-box grid gap-6 rounded-[18px] border border-black/[0.08] p-6 shadow-xs sm:p-8 lg:grid-cols-12 lg:items-center">
         <div className="max-w-[70ch] lg:col-span-8">
           <h1 className="gallery-display text-[var(--text-ink)]">

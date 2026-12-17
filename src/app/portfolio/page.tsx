@@ -7,13 +7,32 @@ import {
 } from "@/components/portfolio/PortfolioScrollSpyNav";
 import { VERIFIED_PORTFOLIO } from "@/data/verified-profile";
 import { getPortfolioMedia } from "@/lib/portfolio/media-repository";
+import { ROUTES, SITE_URL } from "@/lib/routes";
 
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: { absolute: "Portfolio | Akhil Thattaruparambil Jayan" },
   description:
-    "Museology portfolio of Akhil T J: MA Museology, ICOM membership, PAMA research, ASSF and Deccan College conservation, Vazhachal Forest Museum, and exhibitions.",
+    "Museology portfolio of Akhil Thattaruparambil Jayan (Akhil T J): MA Museology, ICOM membership, PAMA research, ASSF and Deccan College conservation, Vazhachal Forest Museum, and exhibitions.",
+  alternates: {
+    canonical: `${SITE_URL}${ROUTES.portfolio}`,
+  },
+  openGraph: {
+    type: "profile",
+    url: `${SITE_URL}${ROUTES.portfolio}`,
+    title: "Portfolio | Akhil Thattaruparambil Jayan",
+    description:
+      "Museology portfolio of Akhil Thattaruparambil Jayan (Akhil T J): MA Museology, ICOM membership, conservation fieldwork, Vazhachal Forest Museum, and exhibitions.",
+    images: [
+      {
+        url: VERIFIED_PORTFOLIO.portraitImage,
+        width: 800,
+        height: 800,
+        alt: "Portrait of Akhil Thattaruparambil Jayan",
+      },
+    ],
+  },
 };
 
 const PORTFOLIO_SECTIONS: PortfolioNavSection[] = [
@@ -45,8 +64,22 @@ export default async function PortfolioPage() {
     (item) => item.sector === "technical_commercial"
   );
 
+  const profilePageJsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    url: `${SITE_URL}${ROUTES.portfolio}`,
+    name: `Portfolio | ${VERIFIED_PORTFOLIO.fullName}`,
+    mainEntity: {
+      "@id": `${SITE_URL}${ROUTES.portfolio}#person`,
+    },
+  }).replace(/</g, "\\u003c");
+
   return (
     <main className="mx-auto max-w-7xl px-5 py-10 sm:px-10 sm:py-16">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: profilePageJsonLd }}
+      />
       <div className="grid gap-12 lg:grid-cols-12">
         {/* Left Sticky Catalogue Index */}
         <aside className="lg:col-span-3">

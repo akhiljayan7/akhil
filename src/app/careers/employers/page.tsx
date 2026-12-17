@@ -3,12 +3,15 @@ import Link from "next/link";
 import { Building2, CheckCircle2, ShieldCheck } from "lucide-react";
 import { EmployerSubmissionForm } from "@/components/careers/EmployerSubmissionForm";
 import { SponsoredPackagesPanel } from "@/components/careers/SponsoredPackagesPanel";
-import { ROUTES } from "@/lib/routes";
+import { ROUTES, SITE_URL } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: { absolute: "Submit a job | Akhil T J" },
   description:
-    "Museums, archives, libraries, universities, and conservation studios can submit jobs, internships, fellowships, and volunteer placements (FSJ and BFD).",
+    "Museums, archives, libraries, universities, and conservation studios can submit jobs, internships, fellowships, scholarships, and volunteering opportunities.",
+  alternates: {
+    canonical: `${SITE_URL}${ROUTES.employers}`,
+  },
 };
 
 export default function EmployersPage() {

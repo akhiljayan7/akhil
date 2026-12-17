@@ -1,0 +1,15 @@
+# akhiltj.in — Akhil Thattaruparambil Jayan (Akhil T J)
+
+> Personal museology portfolio, heritage career directory, and free museum/academic CV and cover-letter builders maintained by Akhil Thattaruparambil Jayan (Thrissur, Kerala, India).
+
+## Core Pages
+- [Home](https://akhiltj.in): Overview of Akhil T J's museology practice, interactive heritage quiz, and links across portfolio and career tools.
+- [Portfolio](https://akhiltj.in/portfolio): Full biography, MA Museology education, ICOM membership, PAMA research, ASSF manuscript conservation, Deccan College experience, Vazhachal Forest Museum DPR, exhibitions, publications, and downloadable CV.
+- [Heritage Jobs](https://akhiltj.in/careers/jobs): Searchable directory of museum, conservation, archaeology, archive, library, fellowship, and scholarship listings.
+- [Career Resources](https://akhiltj.in/careers/resources): Guides for international museum applications, conferences and symposia, conservation portfolios, and fellowship/scholarship statements of purpose.
+- [CV and Letter Tools](https://akhiltj.in/careers/cv-builder): Free interactive builder for Academic, Museum, Conservation, and European-style CVs with PDF export.
+- [Cover and Motivation Letter Tools](https://akhiltj.in/careers/letter-builder): Free interactive builder for cover letters, motivation letters, statements of purpose, and application emails.
+- [Submit a Job](https://akhiltj.in/careers/employers): Submission portal for museums and cultural institutions to share official vacancies.
+
+## Sitemap
+- [XML Sitemap](https://akhiltj.in/sitemap.xml)

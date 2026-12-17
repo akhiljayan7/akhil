@@ -58,11 +58,11 @@ export function SiteFooter({ lastUpdatedLabel = "16 December 2026" }: { lastUpda
   return (
     <>
       <footer className="site-footer site-footer-solid no-print relative z-10 mt-10 w-full">
-        <div className="mx-auto max-w-[1440px] px-5 pt-10 pb-24">
-          {/* Solid 4-Column Categorized Footer Grid */}
+        <div className="mx-auto max-w-[1440px] px-4 pt-8 pb-24 sm:px-5 sm:pt-10">
+          {/* Solid 4-Column Categorized Footer Grid (2x2 clean grid on mobile) */}
           <nav
             aria-label="Footer"
-            className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4"
+            className="grid grid-cols-2 gap-6 sm:gap-8 lg:grid-cols-4"
           >
             {FOOTER_COLUMNS.map((column) => (
               <div key={column.title}>
@@ -122,7 +122,7 @@ export function SiteFooter({ lastUpdatedLabel = "16 December 2026" }: { lastUpda
             href="/#contact"
             aria-label="Contact Akhil T J"
             title="Contact"
-            className="no-print fixed right-5 bottom-5 z-40 inline-flex h-12 w-12 items-center justify-center rounded-full border border-black/15 bg-white text-black shadow-md transition hover:scale-105 hover:bg-amber-50"
+            className="no-print fixed right-4 bottom-[max(0.875rem,env(safe-area-inset-bottom))] z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/15 bg-white text-black shadow-md transition hover:scale-105 hover:bg-amber-50 sm:right-5 sm:bottom-5 sm:h-12 sm:w-12"
           >
             <Phone size={19} strokeWidth={2} aria-hidden="true" />
           </Link>

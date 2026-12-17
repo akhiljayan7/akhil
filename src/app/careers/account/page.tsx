@@ -9,6 +9,7 @@ export const metadata: Metadata = {
   title: { absolute: "Saved jobs and job alerts | Akhil T J" },
   description:
     "Manage your saved heritage jobs and configure email job alerts on Akhil T J's platform.",
+  robots: { index: false, follow: false },
 };
 
 export const dynamic = "force-dynamic";

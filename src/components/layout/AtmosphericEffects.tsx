@@ -784,7 +784,7 @@ function AtmosphereFloatingDock({
   const isPaused = effect === "off";
 
   return (
-    <div className="no-print fixed bottom-[76px] left-5 z-40 md:bottom-5 md:left-[156px]">
+    <div className="no-print fixed bottom-5 left-[156px] z-40 hidden md:block">
       {open ? (
         <section
           aria-label="Scene colors and weather animations"
@@ -904,7 +904,7 @@ export function AtmosphereQuickStrip() {
   return (
     <div
       aria-label="Weather symbols and colour themes"
-      className="colourful-card inline-flex flex-wrap items-center gap-1 rounded-[12px] p-1.5"
+      className="colourful-card no-scrollbar inline-flex max-w-full flex-nowrap items-center gap-1 overflow-x-auto rounded-[12px] p-1.5 sm:flex-wrap"
     >
       {WEATHER_OPTIONS.map((item) => {
         const active = effect === item.id;
@@ -916,7 +916,7 @@ export function AtmosphereQuickStrip() {
             aria-label={item.label}
             title={item.label}
             onClick={() => setEffect(item.id)}
-            className={`inline-flex h-8 w-8 items-center justify-center rounded-[8px] transition ${
+            className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-[8px] transition ${
               active
                 ? "heritage-accent-pill shadow-xs"
                 : "text-black/75 hover:bg-black/[0.06] hover:text-black"
@@ -927,9 +927,9 @@ export function AtmosphereQuickStrip() {
         );
       })}
 
-      <span aria-hidden="true" className="mx-1 h-4 w-px bg-black/10" />
+      <span aria-hidden="true" className="mx-1 h-4 w-px shrink-0 bg-black/10" />
 
-      <div className="flex items-center gap-1.5 pr-1">
+      <div className="flex shrink-0 items-center gap-1.5 pr-1">
         {PALETTE_OPTIONS.map((item) => {
           const active = palette === item.id;
           return (

@@ -1,17 +1,41 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { LetterBuilderClient } from "@/components/builders/LetterBuilderClient";
-import { ROUTES } from "@/lib/routes";
+import { ROUTES, SITE_URL } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: { absolute: "Cover and motivation letter tools | Akhil T J" },
   description:
-    "Draft cover letters, volunteer motivation letters (FSJ and BFD), statements of purpose, and application emails with live preview and PDF export.",
+    "Draft cover letters, museum motivation letters, fellowship statements of purpose, and application emails with live preview and PDF export.",
+  alternates: {
+    canonical: `${SITE_URL}${ROUTES.letterBuilder}`,
+  },
+  openGraph: {
+    url: `${SITE_URL}${ROUTES.letterBuilder}`,
+    title: "Cover & Motivation Letter Builder | Akhil T J",
+    description:
+      "Free templates for museum cover letters, motivation letters, fellowship statements of purpose, and application emails.",
+  },
 };
 
 export default function LetterBuilderPage() {
+  const webAppJsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    name: "Heritage Cover Letter & Statement of Purpose Builder",
+    url: `${SITE_URL}${ROUTES.letterBuilder}`,
+    applicationCategory: "BusinessApplication",
+    operatingSystem: "Any",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "USD" },
+  }).replace(/</g, "\\u003c");
+
   return (
-    <main className="mx-auto max-w-[1440px] px-5 py-12 text-left sm:py-16">
+    <main className="mx-auto max-w-[1440px] px-4 py-8 text-left sm:px-5 sm:py-14">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: webAppJsonLd }}
+      />
       <div className="no-print page-title-box mb-10 flex flex-wrap items-end justify-between gap-6 rounded-[18px] border border-black/[0.08] p-6 shadow-xs sm:p-8">
         <div className="max-w-[70ch]">
           <h1 className="studio-statement text-black">Cover and motivation letter tools</h1>

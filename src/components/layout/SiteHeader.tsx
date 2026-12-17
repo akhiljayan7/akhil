@@ -12,6 +12,7 @@ import {
 } from "lucide-react";
 import { PUBLIC_FEATURE_FLAGS } from "@/lib/feature-flags";
 import { ROUTES } from "@/lib/routes";
+import { AtmosphereQuickStrip } from "./AtmosphericEffects";
 import { BrandMark } from "./BrandLogo";
 
 const DESKTOP_UTILITY_LINKS = [
@@ -25,6 +26,14 @@ const DESKTOP_PRIMARY_LINKS = [
   { href: ROUTES.jobs, label: "Jobs" },
   { href: ROUTES.cvBuilder, label: "CV and letter tools" },
   { href: ROUTES.employers, label: "Submit a job" },
+  { href: "/#contact", label: "Contact" },
+];
+
+const MOBILE_QUICK_LINKS = [
+  { href: ROUTES.portfolio, label: "Portfolio" },
+  { href: ROUTES.jobs, label: "Jobs" },
+  { href: ROUTES.cvBuilder, label: "CV tools" },
+  { href: ROUTES.resources, label: "Resources" },
   { href: "/#contact", label: "Contact" },
 ];
 
@@ -161,6 +170,32 @@ export function SiteHeader() {
         </div>
       </div>
 
+      {/* Row 2 (Mobile): Fast 1-Tap Horizontal App Strip */}
+      <div className="border-b border-slate-200 bg-white md:hidden">
+        <nav
+          aria-label="Quick navigation"
+          className="no-scrollbar flex items-center gap-1.5 overflow-x-auto px-3 py-1.5"
+        >
+          {MOBILE_QUICK_LINKS.map((item) => {
+            const active = isLinkActive(item.href);
+            return (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={active ? "page" : undefined}
+                className={`inline-flex min-h-[36px] shrink-0 items-center rounded-full px-3 text-[13px] font-semibold whitespace-nowrap no-underline transition ${
+                  active
+                    ? "bg-[var(--accent-forest)] text-white"
+                    : "bg-slate-100 text-slate-800 hover:bg-slate-200"
+                }`}
+              >
+                {item.label}
+              </Link>
+            );
+          })}
+        </nav>
+      </div>
+
       {/* Row 2 (Desktop): Solid Pure White Primary Navigation Bar */}
       <div className="hidden border-b border-slate-200 bg-white md:block">
         <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-5">
@@ -259,7 +294,12 @@ export function SiteHeader() {
                 })}
               </ul>
 
-              <div className="mt-4 border-t border-slate-200 pt-4">
+              <div className="mt-4 space-y-4 border-t border-slate-200 pt-4">
+                <div>
+                  <p className="mb-2 text-xs font-semibold text-slate-600">Theme and weather</p>
+                  <AtmosphereQuickStrip />
+                </div>
+
                 <Link
                   href={ROUTES.adminLogin}
                   onClick={() => closeDrawer()}

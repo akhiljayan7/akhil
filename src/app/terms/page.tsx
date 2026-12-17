@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { VERIFIED_PORTFOLIO } from "@/data/verified-profile";
-import { ROUTES } from "@/lib/routes";
+import { ROUTES, SITE_URL } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: { absolute: "Terms and disclaimer | Akhil T J" },
   description:
     "Terms of use, job directory disclaimer, career templates notice, and intellectual property terms for Akhil T J (akhiltj.in).",
+  alternates: {
+    canonical: `${SITE_URL}${ROUTES.terms}`,
+  },
 };
 
 export default function TermsAndDisclaimerPage() {

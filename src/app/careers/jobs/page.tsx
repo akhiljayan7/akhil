@@ -6,12 +6,21 @@ import {
   normalizeVacancySearchParams,
   searchVacancies,
 } from "@/lib/careers/vacancies-repository";
-import { ROUTES } from "@/lib/routes";
+import { ROUTES, SITE_URL } from "@/lib/routes";
 
 export const metadata: Metadata = {
   title: { absolute: "Heritage jobs | Akhil T J" },
   description:
-    "Search museum, conservation, archaeology, archive, fellowship, and volunteer placements in Europe (FSJ and BFD) on Akhil T J's heritage job board.",
+    "Search international museum, conservation, archaeology, archive, library, fellowship, scholarship, and volunteering opportunities on Akhil T J.",
+  alternates: {
+    canonical: `${SITE_URL}${ROUTES.jobs}`,
+  },
+  openGraph: {
+    url: `${SITE_URL}${ROUTES.jobs}`,
+    title: "Heritage jobs | Akhil T J",
+    description:
+      "Search international museum, conservation, archaeology, archive, library, fellowship, and scholarship listings.",
+  },
 };
 
 interface JobsPageProps {
@@ -23,8 +32,28 @@ export default async function JobsDirectoryPage({ searchParams }: JobsPageProps)
   const normalized = normalizeVacancySearchParams(rawParams);
   const initialResult = await searchVacancies(normalized);
 
+  const collectionJsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    name: "Heritage jobs",
+    url: `${SITE_URL}${ROUTES.jobs}`,
+    description:
+      "Directory of international museum, conservation, archaeology, archive, library, and fellowship listings.",
+    breadcrumb: {
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: SITE_URL },
+        { "@type": "ListItem", position: 2, name: "Heritage jobs", item: `${SITE_URL}${ROUTES.jobs}` },
+      ],
+    },
+  }).replace(/</g, "\\u003c");
+
   return (
-    <main className="mx-auto max-w-[1440px] px-5 py-12 sm:py-16">
+    <main className="mx-auto max-w-[1440px] px-4 py-8 sm:px-5 sm:py-14">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: collectionJsonLd }}
+      />
       <div className="page-title-box mb-10 flex flex-wrap items-end justify-between gap-6 rounded-[18px] border border-black/[0.08] p-6 shadow-xs sm:p-8">
         <div className="max-w-3xl text-left">
           <h1 className="studio-statement text-black">Heritage jobs</h1>
