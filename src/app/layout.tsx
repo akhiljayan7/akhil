@@ -24,7 +24,7 @@ export const metadata: Metadata = {
     "Portfolio of Akhil T J, museologist and heritage professional, with heritage job listings and free CV and cover-letter tools.",
   icons: {
     icon: [
-      { url: "/icon.svg", type: "image/svg+xml" },
+      { url: "/icon.svg?v=2", type: "image/svg+xml" },
       { url: "/images/akhiltj-mark.png", sizes: "512x512", type: "image/png" },
     ],
     apple: "/apple-icon.png",

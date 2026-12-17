@@ -6,7 +6,7 @@ interface BrandMarkProps {
 export function BrandMark({ size = 40, className = "" }: BrandMarkProps) {
   return (
     <img
-      src="/icon.svg"
+      src="/icon.svg?v=2"
       alt="Akhil T J, home"
       width={size}
       height={size}
