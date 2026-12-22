@@ -1,8 +1,30 @@
 import type { Metadata, Viewport } from "next";
+import { JetBrains_Mono, Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { PROFILE } from "@/data/profile";
 import "./globals.css";
+
+const plusJakartaSans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  subsets: ["latin"],
+  weight: ["500", "600", "700"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const jetbrainsMono = JetBrains_Mono({
+  subsets: ["latin"],
+  weight: ["400", "500", "600"],
+  variable: "--font-mono",
+  display: "swap",
+});
 
 const SITE_URL = "https://akhiltj.in";
 
@@ -115,8 +137,11 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en">
-      <body className="flex min-h-dvh flex-col bg-[#09090b] text-[#fafafa] antialiased">
+    <html
+      lang="en"
+      className={`${plusJakartaSans.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+    >
+      <body className="flex min-h-dvh flex-col bg-[#09090b] font-sans text-[#fafafa] antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

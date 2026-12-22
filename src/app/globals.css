@@ -1,5 +1,11 @@
 @import "tailwindcss";
 
+@theme inline {
+  --font-sans: var(--font-sans), "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-display: var(--font-display), var(--font-sans), sans-serif;
+  --font-mono: var(--font-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
 :root {
   --bg-canvas: #09090b;
   --bg-tile: #121215;
@@ -10,15 +16,13 @@
   --text-muted: #a1a1aa;
   --accent: #facc15;
   --accent-ink: #09090b;
-  --font-sans: "Inter", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
 @layer base {
   html {
     background-color: var(--bg-canvas);
     color: var(--text-primary);
-    font-family: var(--font-sans);
+    font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     scroll-behavior: smooth;
     scroll-padding-top: 4.5rem;
     scrollbar-gutter: stable;
@@ -35,6 +39,7 @@
     min-block-size: 100dvh;
     background-color: var(--bg-canvas);
     color: var(--text-primary);
+    font-family: var(--font-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     overflow-x: clip;
     overflow-wrap: break-word;
     -webkit-font-smoothing: antialiased;
@@ -43,6 +48,8 @@
   h1,
   h2,
   h3 {
+    font-family: var(--font-display), var(--font-sans), sans-serif;
+    letter-spacing: -0.025em;
     text-wrap: balance;
   }
 
