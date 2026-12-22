@@ -1,5 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="16" fill="#ffffff" />
-  <rect x="2" y="2" width="60" height="60" rx="14" fill="none" stroke="rgba(15,23,42,0.18)" stroke-width="2" />
-  <text x="32" y="40" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="24" font-weight="800" letter-spacing="-1" fill="#000000">ATJ</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="atj-bg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#18181d" />
+      <stop offset="100%" stop-color="#09090b" />
+    </linearGradient>
+    <linearGradient id="atj-gold" x1="16" y1="12" x2="48" y2="52" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#fde047" />
+      <stop offset="100%" stop-color="#eab308" />
+    </linearGradient>
+  </defs>
+
+  <!-- Studio obsidian badge with subtle golden framing -->
+  <rect width="64" height="64" rx="16" fill="url(#atj-bg)" />
+  <rect x="2" y="2" width="60" height="60" rx="14" stroke="#facc15" stroke-opacity="0.42" stroke-width="1.5" />
+
+  <!-- Architectural museum pediment roof chevron -->
+  <path
+    d="M21 17.5 L32 11.5 L43 17.5"
+    stroke="url(#atj-gold)"
+    stroke-width="2.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Geometric bespoke monogram: A T J -->
+  <!-- A -->
+  <path
+    d="M15.5 44.5 L21.5 25 L27.5 44.5 M17.7 38.2 H25.3"
+    stroke="#fafafa"
+    stroke-width="3.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <!-- T (warm yellow lintel + ivory pillar) -->
+  <path
+    d="M29 25 H39"
+    stroke="url(#atj-gold)"
+    stroke-width="3.4"
+    stroke-linecap="round"
+  />
+  <path
+    d="M34 25 V44.5"
+    stroke="#fafafa"
+    stroke-width="3.4"
+    stroke-linecap="round"
+  />
+  <!-- J -->
+  <path
+    d="M42.5 25 H48 M46.5 25 V39 C46.5 42.6 44 44.7 40.5 44.2"
+    stroke="#fafafa"
+    stroke-width="3.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+
+  <!-- Museum plinth baseline -->
+  <path
+    d="M17.5 51.5 H46.5"
+    stroke="url(#atj-gold)"
+    stroke-opacity="0.65"
+    stroke-width="2"
+    stroke-linecap="round"
+  />
 </svg>

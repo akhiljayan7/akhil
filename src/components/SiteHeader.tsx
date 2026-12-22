@@ -87,7 +87,7 @@ export function SiteHeader() {
             className="flex shrink-0 items-center gap-3 text-white no-underline md:gap-2.5"
           >
             <img
-              src="/icon.svg?v=2"
+              src="/icon.svg?v=3"
               alt="Akhil T J"
               width={36}
               height={36}
