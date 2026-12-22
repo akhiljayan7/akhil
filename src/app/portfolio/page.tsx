@@ -3,6 +3,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { PrintCvButton } from "@/components/PrintCvButton";
 import { PROFILE } from "@/data/profile";
+import { getPortfolioMedia } from "@/lib/portfolio/media-repository";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Portfolio & CV",
@@ -13,7 +16,7 @@ export const metadata: Metadata = {
   },
 };
 
-const SECTION_LINKS = [
+const BASE_SECTION_LINKS = [
   { href: "#biography", label: "Biography" },
   { href: "#experience", label: "Heritage experience" },
   { href: "#projects", label: "Projects & exhibitions" },
@@ -24,7 +27,16 @@ const SECTION_LINKS = [
   { href: "#additional-experience", label: "Additional experience" },
 ] as const;
 
-export default function PortfolioPage() {
+export default async function PortfolioPage() {
+  const mediaItems = await getPortfolioMedia();
+  const sectionLinks =
+    mediaItems.length > 0
+      ? [
+          ...BASE_SECTION_LINKS.slice(0, 3),
+          { href: "#gallery", label: "Photography & visuals" },
+          ...BASE_SECTION_LINKS.slice(3),
+        ]
+      : BASE_SECTION_LINKS;
   return (
     <main className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14">
       {/* Page Hero */}
@@ -103,7 +115,7 @@ export default function PortfolioPage() {
               Contents
             </p>
             <ul className="mt-2.5 flex flex-wrap gap-1.5 lg:flex-col">
-              {SECTION_LINKS.map((item) => (
+              {sectionLinks.map((item) => (
                 <li key={item.href}>
                   <a
                     href={item.href}
@@ -184,6 +196,37 @@ export default function PortfolioPage() {
               ))}
             </div>
           </section>
+
+          {/* Photography & documentation gallery (from Admin uploads) */}
+          {mediaItems.length > 0 && (
+            <section id="gallery" className="space-y-4">
+              <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-xl">
+                Photography &amp; Visual Documentation
+              </h2>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                {mediaItems.map((item) => (
+                  <article key={item.id} className="studio-card overflow-hidden rounded-2xl">
+                    <img
+                      src={item.imageUrl}
+                      alt={item.title}
+                      className="h-56 w-full object-cover"
+                    />
+                    <div className="p-5">
+                      <h3 className="text-base font-semibold text-white">{item.title}</h3>
+                      {item.location && (
+                        <p className="mt-0.5 text-xs text-[#d2ff00]">{item.location}</p>
+                      )}
+                      {item.caption && (
+                        <p className="mt-2 text-sm leading-relaxed text-[#d4d4d8]">
+                          {item.caption}
+                        </p>
+                      )}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
 
           {/* Education */}
           <section id="education" className="space-y-4">

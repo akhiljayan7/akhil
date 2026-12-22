@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
 import { JobsDirectoryClient } from "@/components/JobsDirectoryClient";
 import { HERITAGE_JOB_BOARDS } from "@/data/job-boards";
+import { getPublishedVacancies } from "@/lib/careers/vacancies-repository";
+
+export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Heritage Jobs & Official Career Portals",
@@ -11,7 +14,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default function JobsPage() {
+export default async function JobsPage() {
+  const vacancies = await getPublishedVacancies();
+
   const collectionSchema = {
     "@context": "https://schema.org",
     "@type": "CollectionPage",
@@ -47,7 +52,7 @@ export default function JobsPage() {
         </p>
       </header>
 
-      <JobsDirectoryClient boards={HERITAGE_JOB_BOARDS} />
+      <JobsDirectoryClient boards={HERITAGE_JOB_BOARDS} vacancies={vacancies} />
     </main>
   );
 }

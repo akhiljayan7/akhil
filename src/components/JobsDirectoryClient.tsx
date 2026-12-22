@@ -2,14 +2,53 @@
 
 import { useMemo, useState } from "react";
 import type { HeritageJobBoard } from "@/data/job-boards";
+import { getDeadlineStatus, isSearchListingUrl } from "@/lib/careers/validation";
+import type { PublicVacancyItem } from "@/lib/careers/vacancies-repository";
 
 const REGIONS = ["All", "International", "India", "Europe & UK"] as const;
 const SECTORS = ["All", "Museums", "Conservation", "Archaeology", "Archives & UN"] as const;
 
-export function JobsDirectoryClient({ boards }: { boards: HeritageJobBoard[] }) {
+interface JobsDirectoryClientProps {
+  boards: HeritageJobBoard[];
+  vacancies?: PublicVacancyItem[];
+}
+
+export function JobsDirectoryClient({ boards, vacancies = [] }: JobsDirectoryClientProps) {
   const [query, setQuery] = useState("");
   const [region, setRegion] = useState<(typeof REGIONS)[number]>("All");
   const [sector, setSector] = useState<(typeof SECTORS)[number]>("All");
+
+  const filteredVacancies = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return vacancies.filter((item) => {
+      if (region === "India" && !item.country.toLowerCase().includes("india")) return false;
+      if (
+        region === "Europe & UK" &&
+        !["united kingdom", "uk", "germany", "france", "europe", "netherlands", "italy", "austria"].some(
+          (k) => item.country.toLowerCase().includes(k)
+        )
+      ) {
+        return false;
+      }
+      if (sector !== "All") {
+        const cat = item.categoryName.toLowerCase();
+        if (sector === "Museums" && !cat.includes("museum")) return false;
+        if (sector === "Conservation" && !cat.includes("conserv")) return false;
+        if (sector === "Archaeology" && !cat.includes("archaeo")) return false;
+        if (sector === "Archives & UN" && !cat.includes("archiv") && !cat.includes("librar")) {
+          return false;
+        }
+      }
+      if (!q) return true;
+      return (
+        item.title.toLowerCase().includes(q) ||
+        item.organisation.toLowerCase().includes(q) ||
+        item.summary.toLowerCase().includes(q) ||
+        item.country.toLowerCase().includes(q) ||
+        (item.city ?? "").toLowerCase().includes(q)
+      );
+    });
+  }, [vacancies, query, region, sector]);
 
   const filteredBoards = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -34,7 +73,7 @@ export function JobsDirectoryClient({ boards }: { boards: HeritageJobBoard[] }) 
   }
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-8">
       {/* Controls */}
       <div className="studio-card rounded-2xl p-5 sm:p-6">
         <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-end">
@@ -43,7 +82,7 @@ export function JobsDirectoryClient({ boards }: { boards: HeritageJobBoard[] }) 
               htmlFor="portal-search"
               className="block text-sm font-medium text-[#a1a1aa] sm:text-xs"
             >
-              Search portals by organisation, discipline or keyword
+              Search listings &amp; portals by organisation, role or keyword
             </label>
             <input
               id="portal-search"
@@ -106,6 +145,7 @@ export function JobsDirectoryClient({ boards }: { boards: HeritageJobBoard[] }) 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 text-sm text-[#a1a1aa] sm:text-xs">
           <p>
             Showing {filteredBoards.length} of {boards.length} official portals
+            {vacancies.length > 0 ? ` · ${filteredVacancies.length} posted listings` : ""}
           </p>
           {(query || region !== "All" || sector !== "All") && (
             <button
@@ -119,11 +159,63 @@ export function JobsDirectoryClient({ boards }: { boards: HeritageJobBoard[] }) 
         </div>
       </div>
 
-      {/* Results */}
-      {filteredBoards.length === 0 ? (
+      {/* Admin-posted vacancies when available */}
+      {filteredVacancies.length > 0 && (
+        <section aria-label="Posted opportunities" className="space-y-4">
+          <h2 className="text-xl font-semibold text-white">Posted opportunities</h2>
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {filteredVacancies.map((item) => {
+              const deadline = getDeadlineStatus(item.deadlineAt, item.isRollingDeadline);
+              const isSearch = isSearchListingUrl(item.officialApplyUrl);
+              return (
+                <article
+                  key={item.id}
+                  className="studio-card-hover flex flex-col justify-between rounded-2xl p-6"
+                >
+                  <div>
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-sm sm:text-xs">
+                      <span className="rounded-full border border-white/10 bg-[#09090b] px-2.5 py-1 text-[#a1a1aa]">
+                        {item.city ? `${item.city}, ` : ""}
+                        {item.country} · {item.workplaceType}
+                      </span>
+                      <span className="font-medium text-[#d2ff00]">{item.categoryName}</span>
+                    </div>
+
+                    <h3 className="mt-4 text-lg font-semibold leading-snug text-white">
+                      {item.title}
+                    </h3>
+                    <p className="mt-1 text-sm font-medium text-[#a1a1aa]">{item.organisation}</p>
+                    <p className="mt-3 text-base leading-relaxed text-[#d4d4d8] sm:text-sm">
+                      {item.summary}
+                    </p>
+                  </div>
+
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4">
+                    <div className="text-xs text-[#a1a1aa]">
+                      <p>{deadline.label}</p>
+                      {item.salaryText && <p className="mt-0.5 text-white">{item.salaryText}</p>}
+                    </div>
+                    <a
+                      href={item.officialApplyUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#d2ff00] px-5 text-sm font-semibold text-[#09090b] hover:bg-[#dcff33]"
+                    >
+                      {isSearch ? "View search page ↗" : "Apply on official site ↗"}
+                    </a>
+                  </div>
+                </article>
+              );
+            })}
+          </div>
+        </section>
+      )}
+
+      {/* Official Portals Grid */}
+      {filteredBoards.length === 0 && filteredVacancies.length === 0 ? (
         <div className="studio-card rounded-2xl p-8 text-center">
           <p className="text-base font-medium text-white">
-            No official portals match these filters.
+            No listings or portals match these filters.
           </p>
           <p className="mt-2 text-sm text-[#a1a1aa]">
             Reset your search or switch region/discipline filters to see all listings.
@@ -137,44 +229,46 @@ export function JobsDirectoryClient({ boards }: { boards: HeritageJobBoard[] }) 
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
-          {filteredBoards.map((board) => (
-            <article
-              key={board.id}
-              className="studio-card-hover flex flex-col justify-between rounded-2xl p-6"
-            >
-              <div>
-                <div className="flex items-center justify-between gap-2 text-sm sm:text-xs">
-                  <span className="rounded-full border border-white/10 bg-[#09090b] px-2.5 py-1 text-[#a1a1aa]">
-                    {board.region}
-                  </span>
-                  <span className="font-medium text-[#d2ff00]">{board.sector}</span>
+        filteredBoards.length > 0 && (
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+            {filteredBoards.map((board) => (
+              <article
+                key={board.id}
+                className="studio-card-hover flex flex-col justify-between rounded-2xl p-6"
+              >
+                <div>
+                  <div className="flex items-center justify-between gap-2 text-sm sm:text-xs">
+                    <span className="rounded-full border border-white/10 bg-[#09090b] px-2.5 py-1 text-[#a1a1aa]">
+                      {board.region}
+                    </span>
+                    <span className="font-medium text-[#d2ff00]">{board.sector}</span>
+                  </div>
+
+                  <h2 className="mt-4 text-lg font-semibold leading-snug text-white sm:text-base">
+                    {board.name}
+                  </h2>
+                  <p className="mt-1 text-sm font-medium text-[#a1a1aa] sm:text-xs">
+                    {board.organisation}
+                  </p>
+                  <p className="mt-3 text-base leading-relaxed text-[#d4d4d8] sm:text-sm">
+                    {board.description}
+                  </p>
                 </div>
 
-                <h2 className="mt-4 text-lg font-semibold leading-snug text-white sm:text-base">
-                  {board.name}
-                </h2>
-                <p className="mt-1 text-sm font-medium text-[#a1a1aa] sm:text-xs">
-                  {board.organisation}
-                </p>
-                <p className="mt-3 text-base leading-relaxed text-[#d4d4d8] sm:text-sm">
-                  {board.description}
-                </p>
-              </div>
-
-              <div className="mt-6 border-t border-white/10 pt-4">
-                <a
-                  href={board.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-white/15 bg-white/[0.04] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-[#d2ff00] hover:bg-[#d2ff00] hover:text-[#09090b] sm:min-h-10 sm:w-auto sm:px-4 sm:py-2 sm:text-xs"
-                >
-                  Visit portal ↗
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
+                <div className="mt-6 border-t border-white/10 pt-4">
+                  <a
+                    href={board.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-white/15 bg-white/[0.04] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-[#d2ff00] hover:bg-[#d2ff00] hover:text-[#09090b] sm:min-h-10 sm:w-auto sm:px-4 sm:py-2 sm:text-xs"
+                  >
+                    Visit portal ↗
+                  </a>
+                </div>
+              </article>
+            ))}
+          </div>
+        )
       )}
     </div>
   );

@@ -2,6 +2,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { HERITAGE_JOB_BOARDS } from "@/data/job-boards";
 import { PROFILE } from "@/data/profile";
+import { extractYouTubeEmbedUrl } from "@/lib/careers/validation";
+import { getSiteStudioConfig } from "@/lib/studio/site-studio";
+
+export const dynamic = "force-dynamic";
 
 const FEATURED_WORKS = [
   {
@@ -30,8 +34,12 @@ const FEATURED_WORKS = [
   },
 ] as const;
 
-export default function HomePage() {
+export default async function HomePage() {
+  const studio = await getSiteStudioConfig();
   const highlightedPortals = HERITAGE_JOB_BOARDS.slice(0, 4);
+  const ytEmbed = studio.featuredVideoUrl ? extractYouTubeEmbedUrl(studio.featuredVideoUrl) : null;
+  const hasVideo = studio.showVideoSection && Boolean(studio.featuredVideoUrl);
+  const hasAudio = studio.showAudioSection && Boolean(studio.featuredAudioUrl);
 
   return (
     <main>
@@ -41,18 +49,18 @@ export default function HomePage() {
           <div className="studio-card flex flex-col justify-between rounded-2xl p-6 sm:p-10 lg:col-span-7">
             <div>
               <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-3.5 py-1.5 text-sm font-medium text-[#d2ff00] sm:px-3 sm:py-1 sm:text-xs">
-                {PROFILE.headline} · {PROFILE.location}
+                {studio.heroSubtitle} · {PROFILE.location}
               </p>
 
               <h1 className="mt-5 text-[2.75rem] leading-[1.06] font-semibold tracking-tight text-white sm:text-5xl">
-                {PROFILE.shortName}
+                {studio.heroTitle}
               </h1>
               <p className="mt-2.5 text-lg font-medium text-[#a1a1aa] sm:mt-2 sm:text-base">
                 {PROFILE.fullName}
               </p>
 
               <p className="mt-5 max-w-[65ch] text-lg leading-relaxed text-[#d4d4d8] sm:text-base">
-                {PROFILE.summary}
+                {studio.heroDescription}
               </p>
             </div>
 
@@ -132,171 +140,233 @@ export default function HomePage() {
         </div>
       </section>
 
-      {/* Selected work */}
-      <section className="border-t border-white/10 py-12 sm:py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="text-sm font-semibold uppercase tracking-wider text-[#d2ff00] sm:text-xs">
-                Selected work
-              </p>
-              <h2 className="mt-1.5 text-3xl font-semibold tracking-tight text-white">
-                Museum practice, conservation and fieldwork
-              </h2>
-            </div>
-            <Link
-              href="/portfolio"
-              className="text-base font-medium text-[#d2ff00] transition-colors hover:text-[#dcff33] sm:text-sm"
-            >
-              Open full portfolio →
-            </Link>
-          </div>
-
-          <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
-            {FEATURED_WORKS.map((item) => (
-              <article
-                key={item.title}
-                className="studio-card-hover flex flex-col justify-between rounded-2xl p-6"
-              >
-                <div>
-                  <p className="text-sm font-medium text-[#a1a1aa] sm:text-xs">{item.eyebrow}</p>
-                  <h3 className="mt-2.5 text-xl font-semibold leading-snug text-white sm:text-lg">
-                    {item.title}
-                  </h3>
-                  <p className="mt-3 text-base leading-relaxed text-[#a1a1aa] sm:text-sm">
-                    {item.description}
-                  </p>
-                </div>
-                <div className="mt-6 border-t border-white/10 pt-4">
-                  <Link
-                    href={item.href}
-                    className="inline-flex items-center text-base font-medium text-white transition-colors hover:text-[#d2ff00] sm:text-sm"
-                  >
-                    {item.cta} →
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Official Heritage Job Portals preview */}
-      <section className="border-t border-white/10 py-12 sm:py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="studio-card rounded-2xl p-6 sm:p-10">
-            <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
-              <div className="max-w-2xl">
+      {/* Optional Studio Video & Audio Showcase (only shown when published in Admin Studio) */}
+      {(hasVideo || hasAudio) && (
+        <section className="border-t border-white/10 py-10 sm:py-12">
+          <div className="mx-auto max-w-6xl space-y-6 px-4 sm:px-6">
+            {hasVideo && (
+              <div className="studio-card overflow-hidden rounded-2xl p-6 sm:p-8">
                 <p className="text-sm font-semibold uppercase tracking-wider text-[#d2ff00] sm:text-xs">
-                  Heritage job directory
+                  Featured video
+                </p>
+                {studio.featuredVideoTitle && (
+                  <h2 className="mt-1.5 text-2xl font-semibold text-white">
+                    {studio.featuredVideoTitle}
+                  </h2>
+                )}
+                <div className="mt-4 aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-black">
+                  {ytEmbed ? (
+                    <iframe
+                      src={ytEmbed}
+                      title={studio.featuredVideoTitle || "Featured museum video"}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                      className="h-full w-full"
+                    />
+                  ) : (
+                    <video
+                      src={studio.featuredVideoUrl}
+                      poster={studio.featuredVideoThumbnail || undefined}
+                      controls
+                      preload="metadata"
+                      className="h-full w-full"
+                    />
+                  )}
+                </div>
+              </div>
+            )}
+
+            {hasAudio && (
+              <div className="studio-card rounded-2xl p-6">
+                <p className="text-sm font-semibold uppercase tracking-wider text-[#d2ff00] sm:text-xs">
+                  Featured audio
+                </p>
+                <h2 className="mt-1 text-lg font-semibold text-white">
+                  {studio.featuredAudioTitle || "Audio recording"}
+                </h2>
+                <audio
+                  src={studio.featuredAudioUrl}
+                  controls
+                  preload="metadata"
+                  className="mt-4 w-full"
+                />
+                {studio.featuredAudioLicense && (
+                  <p className="mt-2 text-xs text-[#a1a1aa]">{studio.featuredAudioLicense}</p>
+                )}
+              </div>
+            )}
+          </div>
+        </section>
+      )}
+
+      {/* Selected work */}
+      {studio.showPortfolioSection && (
+        <section className="border-t border-white/10 py-12 sm:py-16">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+              <div>
+                <p className="text-sm font-semibold uppercase tracking-wider text-[#d2ff00] sm:text-xs">
+                  Selected work
                 </p>
                 <h2 className="mt-1.5 text-3xl font-semibold tracking-tight text-white">
-                  Official museum, conservation and archaeology portals
+                  Museum practice, conservation and fieldwork
                 </h2>
-                <p className="mt-3 text-lg leading-relaxed text-[#a1a1aa] sm:text-base">
-                  A clean, direct directory linking straight to verified international and Indian institutional career pages across museums, conservation labs, archaeology and archives — without fabricated listings.
-                </p>
               </div>
               <Link
-                href="/jobs"
-                className="inline-flex min-h-12 w-full shrink-0 items-center justify-center rounded-full bg-[#d2ff00] px-6 py-3 text-base font-semibold text-[#09090b] transition-colors hover:bg-[#dcff33] sm:min-h-11 sm:w-auto sm:px-5 sm:py-2.5 sm:text-sm"
+                href="/portfolio"
+                className="text-base font-medium text-[#d2ff00] transition-colors hover:text-[#dcff33] sm:text-sm"
               >
-                Browse all {HERITAGE_JOB_BOARDS.length} portals
+                Open full portfolio →
               </Link>
             </div>
 
-            <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-              {highlightedPortals.map((portal) => (
-                <a
-                  key={portal.id}
-                  href={portal.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex flex-col justify-between rounded-xl border border-white/10 bg-[#09090b]/70 p-5 transition-colors hover:border-white/25 hover:bg-[#19191d] sm:p-4"
+            <div className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3">
+              {FEATURED_WORKS.map((item) => (
+                <article
+                  key={item.title}
+                  className="studio-card-hover flex flex-col justify-between rounded-2xl p-6"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2 text-sm text-[#a1a1aa] sm:text-xs">
-                      <span>{portal.region}</span>
-                      <span className="text-[#d2ff00]">{portal.sector}</span>
-                    </div>
-                    <h3 className="mt-2.5 text-lg font-semibold text-white group-hover:text-[#d2ff00] sm:text-sm">
-                      {portal.name}
+                    <p className="text-sm font-medium text-[#a1a1aa] sm:text-xs">{item.eyebrow}</p>
+                    <h3 className="mt-2.5 text-xl font-semibold leading-snug text-white sm:text-lg">
+                      {item.title}
                     </h3>
-                    <p className="mt-1.5 text-sm leading-relaxed text-[#a1a1aa] sm:text-xs">
-                      {portal.organisation}
+                    <p className="mt-3 text-base leading-relaxed text-[#a1a1aa] sm:text-sm">
+                      {item.description}
                     </p>
                   </div>
-                  <span className="mt-4 text-sm font-medium text-white/80 group-hover:text-white sm:text-xs">
-                    Visit portal ↗
-                  </span>
-                </a>
+                  <div className="mt-6 border-t border-white/10 pt-4">
+                    <Link
+                      href={item.href}
+                      className="inline-flex items-center text-base font-medium text-white transition-colors hover:text-[#d2ff00] sm:text-sm"
+                    >
+                      {item.cta} →
+                    </Link>
+                  </div>
+                </article>
               ))}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      {/* Contact */}
-      <section id="contact" className="border-t border-white/10 py-12 sm:py-16">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <p className="text-sm font-semibold uppercase tracking-wider text-[#d2ff00] sm:text-xs">
-                Contact
-              </p>
-              <h2 className="mt-1.5 text-3xl font-semibold tracking-tight text-white">
-                Connect with Akhil T J
-              </h2>
-              <p className="mt-3 max-w-[50ch] text-lg leading-relaxed text-[#a1a1aa] sm:text-base">
-                Available for museum curation, archaeological documentation, heritage research collaborations, and conservation project support.
-              </p>
-            </div>
+      {/* Official Heritage Job Portals preview */}
+      {studio.showJobsPreviewSection && (
+        <section className="border-t border-white/10 py-12 sm:py-16">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="studio-card rounded-2xl p-6 sm:p-10">
+              <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
+                <div className="max-w-2xl">
+                  <p className="text-sm font-semibold uppercase tracking-wider text-[#d2ff00] sm:text-xs">
+                    Heritage job directory
+                  </p>
+                  <h2 className="mt-1.5 text-3xl font-semibold tracking-tight text-white">
+                    Official museum, conservation and archaeology portals
+                  </h2>
+                  <p className="mt-3 text-lg leading-relaxed text-[#a1a1aa] sm:text-base">
+                    A clean, direct directory linking straight to verified international and Indian institutional career pages across museums, conservation labs, archaeology and archives — without fabricated listings.
+                  </p>
+                </div>
+                <Link
+                  href="/jobs"
+                  className="inline-flex min-h-12 w-full shrink-0 items-center justify-center rounded-full bg-[#d2ff00] px-6 py-3 text-base font-semibold text-[#09090b] transition-colors hover:bg-[#dcff33] sm:min-h-11 sm:w-auto sm:px-5 sm:py-2.5 sm:text-sm"
+                >
+                  Browse all {HERITAGE_JOB_BOARDS.length} portals
+                </Link>
+              </div>
 
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
-              <a
-                href={`mailto:${PROFILE.email}`}
-                className="studio-card-hover rounded-xl p-5"
-              >
-                <p className="text-sm text-[#a1a1aa] sm:text-xs">Email</p>
-                <p className="mt-1.5 break-all text-base font-semibold text-white sm:text-sm">
-                  {PROFILE.email}
-                </p>
-              </a>
-              <a
-                href={`tel:${PROFILE.phone.replace(/\s+/g, "")}`}
-                className="studio-card-hover rounded-xl p-5"
-              >
-                <p className="text-sm text-[#a1a1aa] sm:text-xs">Phone</p>
-                <p className="mt-1.5 text-base font-semibold text-white sm:text-sm">
-                  {PROFILE.phone}
-                </p>
-              </a>
-              <a
-                href={PROFILE.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="studio-card-hover rounded-xl p-5"
-              >
-                <p className="text-sm text-[#a1a1aa] sm:text-xs">LinkedIn</p>
-                <p className="mt-1.5 break-all text-base font-semibold text-white sm:text-sm">
-                  {PROFILE.linkedinLabel} ↗
-                </p>
-              </a>
-              <a
-                href={PROFILE.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="studio-card-hover rounded-xl p-5"
-              >
-                <p className="text-sm text-[#a1a1aa] sm:text-xs">Museum outreach</p>
-                <p className="mt-1.5 text-base font-semibold text-white sm:text-sm">
-                  {PROFILE.instagramHandle} ↗
-                </p>
-              </a>
+              <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                {highlightedPortals.map((portal) => (
+                  <a
+                    key={portal.id}
+                    href={portal.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex flex-col justify-between rounded-xl border border-white/10 bg-[#09090b]/70 p-5 transition-colors hover:border-white/25 hover:bg-[#19191d] sm:p-4"
+                  >
+                    <div>
+                      <div className="flex items-center justify-between gap-2 text-sm text-[#a1a1aa] sm:text-xs">
+                        <span>{portal.region}</span>
+                        <span className="text-[#d2ff00]">{portal.sector}</span>
+                      </div>
+                      <h3 className="mt-2.5 text-lg font-semibold text-white group-hover:text-[#d2ff00] sm:text-sm">
+                        {portal.name}
+                      </h3>
+                      <p className="mt-1.5 text-sm leading-relaxed text-[#a1a1aa] sm:text-xs">
+                        {portal.organisation}
+                      </p>
+                    </div>
+                    <span className="mt-4 text-sm font-medium text-white/80 group-hover:text-white sm:text-xs">
+                      Visit portal ↗
+                    </span>
+                  </a>
+                ))}
+              </div>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
+
+      {/* Contact */}
+      {studio.showContactSection && (
+        <section id="contact" className="border-t border-white/10 py-12 sm:py-16">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
+              <div className="lg:col-span-5">
+                <p className="text-sm font-semibold uppercase tracking-wider text-[#d2ff00] sm:text-xs">
+                  Contact
+                </p>
+                <h2 className="mt-1.5 text-3xl font-semibold tracking-tight text-white">
+                  Connect with Akhil T J
+                </h2>
+                <p className="mt-3 max-w-[50ch] text-lg leading-relaxed text-[#a1a1aa] sm:text-base">
+                  Available for museum curation, archaeological documentation, heritage research collaborations, and conservation project support.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:col-span-7">
+                <a href={`mailto:${PROFILE.email}`} className="studio-card-hover rounded-xl p-5">
+                  <p className="text-sm text-[#a1a1aa] sm:text-xs">Email</p>
+                  <p className="mt-1.5 break-all text-base font-semibold text-white sm:text-sm">
+                    {PROFILE.email}
+                  </p>
+                </a>
+                <a
+                  href={`tel:${PROFILE.phone.replace(/\s+/g, "")}`}
+                  className="studio-card-hover rounded-xl p-5"
+                >
+                  <p className="text-sm text-[#a1a1aa] sm:text-xs">Phone</p>
+                  <p className="mt-1.5 text-base font-semibold text-white sm:text-sm">
+                    {PROFILE.phone}
+                  </p>
+                </a>
+                <a
+                  href={PROFILE.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="studio-card-hover rounded-xl p-5"
+                >
+                  <p className="text-sm text-[#a1a1aa] sm:text-xs">LinkedIn</p>
+                  <p className="mt-1.5 break-all text-base font-semibold text-white sm:text-sm">
+                    {PROFILE.linkedinLabel} ↗
+                  </p>
+                </a>
+                <a
+                  href={PROFILE.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="studio-card-hover rounded-xl p-5"
+                >
+                  <p className="text-sm text-[#a1a1aa] sm:text-xs">Museum outreach</p>
+                  <p className="mt-1.5 text-base font-semibold text-white sm:text-sm">
+                    {PROFILE.instagramHandle} ↗
+                  </p>
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
     </main>
   );
 }

@@ -105,6 +105,9 @@ export function SiteFooter({ lastUpdatedLabel }: { lastUpdatedLabel: string }) {
               <span>{PROFILE.email}</span>
             </a>
             <span>Updated {lastUpdatedLabel}</span>
+            <Link href="/admin/login" className="text-zinc-400 no-underline hover:text-[#d2ff00]">
+              Admin
+            </Link>
           </div>
         </div>
       </div>
