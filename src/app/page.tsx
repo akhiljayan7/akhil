@@ -146,7 +146,7 @@ export default async function HomePage() {
           <div className="mx-auto max-w-6xl space-y-6 px-4 sm:px-6">
             {hasVideo && (
               <div className="studio-card overflow-hidden rounded-2xl p-6 sm:p-8">
-                <p className="text-sm font-semibold uppercase tracking-wider text-[#facc15] sm:text-xs">
+                <p className="text-sm font-semibold text-[#facc15] sm:text-xs">
                   Featured video
                 </p>
                 {studio.featuredVideoTitle && (
@@ -178,7 +178,7 @@ export default async function HomePage() {
 
             {hasAudio && (
               <div className="studio-card rounded-2xl p-6">
-                <p className="text-sm font-semibold uppercase tracking-wider text-[#facc15] sm:text-xs">
+                <p className="text-sm font-semibold text-[#facc15] sm:text-xs">
                   Featured audio
                 </p>
                 <h2 className="mt-1 text-lg font-semibold text-white">
@@ -205,7 +205,7 @@ export default async function HomePage() {
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
               <div>
-                <p className="text-sm font-semibold uppercase tracking-wider text-[#facc15] sm:text-xs">
+                <p className="text-sm font-semibold text-[#facc15] sm:text-xs">
                   Selected work
                 </p>
                 <h2 className="mt-1.5 text-3xl font-semibold tracking-tight text-white">
@@ -257,7 +257,7 @@ export default async function HomePage() {
             <div className="studio-card rounded-2xl p-6 sm:p-10">
               <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
                 <div className="max-w-2xl">
-                  <p className="text-sm font-semibold uppercase tracking-wider text-[#facc15] sm:text-xs">
+                  <p className="text-sm font-semibold text-[#facc15] sm:text-xs">
                     Heritage job directory
                   </p>
                   <h2 className="mt-1.5 text-3xl font-semibold tracking-tight text-white">
@@ -313,11 +313,11 @@ export default async function HomePage() {
           <div className="mx-auto max-w-6xl px-4 sm:px-6">
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
               <div className="lg:col-span-5">
-                <p className="text-sm font-semibold uppercase tracking-wider text-[#facc15] sm:text-xs">
+                <p className="text-sm font-semibold text-[#facc15] sm:text-xs">
                   Contact
                 </p>
                 <h2 className="mt-1.5 text-3xl font-semibold tracking-tight text-white">
-                  Connect with AKHIL T J
+                  Connect with Akhil T J
                 </h2>
                 <p className="mt-3 max-w-[50ch] text-lg leading-relaxed text-[#a1a1aa] sm:text-base">
                   Available for museum curation, archaeological documentation, heritage research collaborations, and conservation project support.

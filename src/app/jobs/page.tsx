@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "https://akhiltj.in/jobs",
-    title: "Heritage Jobs & Official Career Portals | AKHIL T J",
+    title: "Heritage Jobs & Official Career Portals | Akhil T J",
     description:
       "Curated directory of official institutional job portals across museums, conservation, archaeology, and heritage archives.",
   },
@@ -70,7 +70,7 @@ export default async function JobsPage() {
       />
 
       <header className="mb-8 max-w-3xl">
-        <p className="text-sm font-semibold uppercase tracking-wider text-[#facc15] sm:text-xs">
+        <p className="text-sm font-semibold text-[#facc15] sm:text-xs">
           Sector directory
         </p>
         <h1 className="mt-2 text-4xl font-semibold tracking-tight text-white">

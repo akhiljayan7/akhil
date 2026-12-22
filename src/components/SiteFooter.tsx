@@ -18,7 +18,7 @@ export function SiteFooter({ lastUpdatedLabel }: { lastUpdatedLabel: string }) {
 
             <nav aria-label="Footer" className="grid grid-cols-2 gap-6 sm:grid-cols-3 md:col-span-7">
               <div>
-                <h2 className="text-xs font-bold uppercase tracking-wider text-black/65 sm:text-[11px] sm:text-black/60">
+                <h2 className="text-xs font-bold text-black/65 sm:text-[11px] sm:text-black/60">
                   Portfolio
                 </h2>
                 <ul className="mt-3 space-y-2 text-base font-semibold sm:mt-2.5 sm:space-y-1.5 sm:text-sm">
@@ -41,7 +41,7 @@ export function SiteFooter({ lastUpdatedLabel }: { lastUpdatedLabel: string }) {
               </div>
 
               <div>
-                <h2 className="text-xs font-bold uppercase tracking-wider text-black/65 sm:text-[11px] sm:text-black/60">
+                <h2 className="text-xs font-bold text-black/65 sm:text-[11px] sm:text-black/60">
                   Jobs
                 </h2>
                 <ul className="mt-3 space-y-2 text-base font-semibold sm:mt-2.5 sm:space-y-1.5 sm:text-sm">
@@ -59,7 +59,7 @@ export function SiteFooter({ lastUpdatedLabel }: { lastUpdatedLabel: string }) {
               </div>
 
               <div>
-                <h2 className="text-xs font-bold uppercase tracking-wider text-black/65 sm:text-[11px] sm:text-black/60">
+                <h2 className="text-xs font-bold text-black/65 sm:text-[11px] sm:text-black/60">
                   Connect
                 </h2>
                 <ul className="mt-3 space-y-2 text-base font-semibold sm:mt-2.5 sm:space-y-1.5 sm:text-sm">

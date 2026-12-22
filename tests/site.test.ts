@@ -25,7 +25,7 @@ describe("Akhil T J Studio Platform (akhiltj.in)", () => {
     ]);
 
     const manifestCfg = manifest();
-    expect(manifestCfg.short_name).toBe("AKHIL T J");
+    expect(manifestCfg.short_name).toBe("Akhil T J");
     expect(manifestCfg.start_url).toBe("/");
     expect(manifestCfg.theme_color).toBe("#09090b");
   });
@@ -46,7 +46,14 @@ describe("Akhil T J Studio Platform (akhiltj.in)", () => {
 
     const homeSrc = readFileSync(path.join(root, "src/app/page.tsx"), "utf8");
     const portfolioSrc = readFileSync(path.join(root, "src/app/portfolio/page.tsx"), "utf8");
+    const jobsSrc = readFileSync(path.join(root, "src/app/jobs/page.tsx"), "utf8");
+    const footerSrc = readFileSync(path.join(root, "src/components/SiteFooter.tsx"), "utf8");
     const profileSrc = readFileSync(path.join(root, "src/data/profile.ts"), "utf8");
+
+    expect(homeSrc).not.toContain("uppercase");
+    expect(portfolioSrc).not.toContain("uppercase");
+    expect(jobsSrc).not.toContain("uppercase");
+    expect(footerSrc).not.toContain("uppercase");
 
     expect(homeSrc).toContain("PROFILE.fullName");
     expect(portfolioSrc).toContain("PROFILE.fullName");

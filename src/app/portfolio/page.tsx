@@ -10,9 +10,8 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Portfolio & CV — Museologist, Conservation & Heritage Research",
   description:
-    "Full CV and museology portfolio of AKHIL T J (Akhil Thattaruparambil Jayan): MA Museology, PAMA Institute, ASSF conservation, Deccan College, and Vazhachal DPR.",
+    "Full CV and museology portfolio of Akhil T J (Akhil Thattaruparambil Jayan): MA Museology, PAMA Institute, ASSF conservation, Deccan College, and Vazhachal DPR.",
   keywords: [
-    "AKHIL T J Portfolio",
     "Akhil T J Portfolio",
     "Akhil Thattaruparambil Jayan CV",
     "MA Museology Sree Sankaracharya University of Sanskrit",
@@ -30,7 +29,7 @@ export const metadata: Metadata = {
     url: "https://akhiltj.in/portfolio",
     title: "Portfolio & CV | Akhil Thattaruparambil Jayan",
     description:
-      "Verified education, museum exhibitions, art conservation, and archaeological fieldwork dossier of AKHIL T J.",
+      "Verified education, museum exhibitions, art conservation, and archaeological fieldwork dossier of Akhil T J.",
     images: [{ url: PROFILE.portraitImage, width: 800, height: 800, alt: PROFILE.fullName }],
   },
 };
@@ -105,8 +104,8 @@ export default async function PortfolioPage() {
               />
             </div>
             <div>
-              <p className="text-sm font-semibold uppercase tracking-wider text-[#facc15] sm:text-xs">
-                Curriculum Vitae · {PROFILE.location}
+              <p className="text-sm font-semibold text-[#facc15] sm:text-xs">
+                Curriculum vitae · {PROFILE.location}
               </p>
               <h1 className="mt-1.5 text-[2rem] leading-tight font-semibold tracking-tight text-white sm:text-4xl">
                 {PROFILE.fullName}
@@ -161,7 +160,7 @@ export default async function PortfolioPage() {
             aria-label="Portfolio sections"
             className="studio-card sticky top-20 rounded-2xl p-4"
           >
-            <p className="px-2 text-xs font-semibold uppercase tracking-wider text-[#a1a1aa]">
+            <p className="px-2 text-xs font-semibold text-[#a1a1aa]">
               Contents
             </p>
             <ul className="mt-2.5 flex flex-wrap gap-1.5 lg:flex-col">

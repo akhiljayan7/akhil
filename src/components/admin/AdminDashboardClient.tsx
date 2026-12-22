@@ -320,8 +320,8 @@ export function AdminDashboardClient({
       <header className="studio-card rounded-2xl p-5 sm:p-8">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#facc15]">
-              Admin Studio · {currentUser.role.replace("_", " ")}
+            <p className="text-xs font-semibold text-[#facc15]">
+              Admin studio · {currentUser.role.replace("_", " ")}
             </p>
             <h1 className="mt-1 text-2xl font-semibold text-white sm:text-3xl">
               {currentUser.fullName || currentUser.email}
@@ -1016,7 +1016,7 @@ export function AdminDashboardClient({
           <h2 className="text-lg font-semibold text-white">Recent admin activity</h2>
           <table className="mt-4 w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-white/10 text-xs uppercase text-[#a1a1aa]">
+              <tr className="border-b border-white/10 text-xs text-[#a1a1aa]">
                 <th className="py-2 pr-4">Action</th>
                 <th className="py-2 pr-4">Entity</th>
                 <th className="py-2 pr-4">Actor</th>

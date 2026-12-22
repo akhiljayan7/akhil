@@ -42,9 +42,8 @@ export const metadata: Metadata = {
     template: `%s | ${PROFILE.shortName}`,
   },
   description:
-    "AKHIL T J (Akhil Thattaruparambil Jayan), museologist and heritage researcher in Kerala. View museology portfolio, conservation work, and heritage job portals.",
+    "Akhil T J (Akhil Thattaruparambil Jayan), museologist and heritage researcher in Kerala. View museology portfolio, conservation work, and heritage job portals.",
   keywords: [
-    "AKHIL T J",
     "Akhil T J",
     "Akhil Thattaruparambil Jayan",
     "Museologist India",
@@ -89,7 +88,7 @@ export const metadata: Metadata = {
     siteName: PROFILE.shortName,
     title: `${PROFILE.shortName} | ${PROFILE.headline}`,
     description:
-      "Museology portfolio, art conservation and archaeological research of AKHIL T J, plus curated international and Indian heritage career portals.",
+      "Museology portfolio, art conservation and archaeological research of Akhil T J, plus curated international and Indian heritage career portals.",
     images: [
       {
         url: PROFILE.portraitImage,
@@ -135,7 +134,7 @@ export default function RootLayout({
         alternateName: ["www.akhiltj.in", "Akhil Thattaruparambil Jayan"],
         inLanguage: "en",
         description:
-          "Portfolio of Akhil Thattaruparambil Jayan (AKHIL T J) and curated directory of official heritage career portals.",
+          "Portfolio of Akhil Thattaruparambil Jayan (Akhil T J) and curated directory of official heritage career portals.",
       },
       {
         "@type": "Person",
