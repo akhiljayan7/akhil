@@ -1,0 +1,181 @@
+"use client";
+
+import { useMemo, useState } from "react";
+import type { HeritageJobBoard } from "@/data/job-boards";
+
+const REGIONS = ["All", "International", "India", "Europe & UK"] as const;
+const SECTORS = ["All", "Museums", "Conservation", "Archaeology", "Archives & UN"] as const;
+
+export function JobsDirectoryClient({ boards }: { boards: HeritageJobBoard[] }) {
+  const [query, setQuery] = useState("");
+  const [region, setRegion] = useState<(typeof REGIONS)[number]>("All");
+  const [sector, setSector] = useState<(typeof SECTORS)[number]>("All");
+
+  const filteredBoards = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    return boards.filter((board) => {
+      if (region !== "All" && board.region !== region) return false;
+      if (sector !== "All" && board.sector !== sector) return false;
+      if (!q) return true;
+      return (
+        board.name.toLowerCase().includes(q) ||
+        board.organisation.toLowerCase().includes(q) ||
+        board.description.toLowerCase().includes(q) ||
+        board.sector.toLowerCase().includes(q) ||
+        board.region.toLowerCase().includes(q)
+      );
+    });
+  }, [boards, query, region, sector]);
+
+  function resetFilters() {
+    setQuery("");
+    setRegion("All");
+    setSector("All");
+  }
+
+  return (
+    <div className="space-y-6">
+      {/* Controls */}
+      <div className="studio-card rounded-2xl p-5 sm:p-6">
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-5">
+            <label
+              htmlFor="portal-search"
+              className="block text-xs font-medium text-[#a1a1aa]"
+            >
+              Search portals by organisation, discipline or keyword
+            </label>
+            <input
+              id="portal-search"
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="e.g. ICOM, conservation, India, UNESCO..."
+              className="mt-2 h-11 w-full rounded-xl border border-white/15 bg-[#09090b] px-4 text-sm text-white placeholder:text-[#71717a]"
+            />
+          </div>
+
+          <div className="lg:col-span-4">
+            <p className="text-xs font-medium text-[#a1a1aa]">Region</p>
+            <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label="Filter by region">
+              {REGIONS.map((item) => {
+                const active = region === item;
+                return (
+                  <button
+                    key={item}
+                    type="button"
+                    aria-pressed={active}
+                    onClick={() => setRegion(item)}
+                    className={`min-h-9 rounded-full px-3.5 text-xs font-medium transition-colors ${
+                      active
+                        ? "bg-[#d2ff00] text-[#09090b]"
+                        : "border border-white/15 bg-[#09090b] text-[#d4d4d8] hover:border-white/30 hover:text-white"
+                    }`}
+                  >
+                    {item}
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="lg:col-span-3">
+            <label
+              htmlFor="sector-select"
+              className="block text-xs font-medium text-[#a1a1aa]"
+            >
+              Discipline
+            </label>
+            <select
+              id="sector-select"
+              value={sector}
+              onChange={(event) =>
+                setSector(event.target.value as (typeof SECTORS)[number])
+              }
+              className="mt-2 h-11 w-full rounded-xl border border-white/15 bg-[#09090b] px-3.5 text-sm text-white"
+            >
+              {SECTORS.map((item) => (
+                <option key={item} value={item}>
+                  {item === "All" ? "All disciplines" : item}
+                </option>
+              ))}
+            </select>
+          </div>
+        </div>
+
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 text-xs text-[#a1a1aa]">
+          <p>
+            Showing {filteredBoards.length} of {boards.length} official portals
+          </p>
+          {(query || region !== "All" || sector !== "All") && (
+            <button
+              type="button"
+              onClick={resetFilters}
+              className="font-medium text-[#d2ff00] hover:underline"
+            >
+              Clear filters
+            </button>
+          )}
+        </div>
+      </div>
+
+      {/* Results */}
+      {filteredBoards.length === 0 ? (
+        <div className="studio-card rounded-2xl p-8 text-center">
+          <p className="text-base font-medium text-white">
+            No official portals match these filters.
+          </p>
+          <p className="mt-2 text-sm text-[#a1a1aa]">
+            Reset your search or switch region/discipline filters to see all listings.
+          </p>
+          <button
+            type="button"
+            onClick={resetFilters}
+            className="mt-5 inline-flex min-h-10 items-center justify-center rounded-full bg-[#d2ff00] px-5 text-xs font-semibold text-[#09090b] hover:bg-[#dcff33]"
+          >
+            Clear filters
+          </button>
+        </div>
+      ) : (
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {filteredBoards.map((board) => (
+            <article
+              key={board.id}
+              className="studio-card-hover flex flex-col justify-between rounded-2xl p-6"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <span className="rounded-full border border-white/10 bg-[#09090b] px-2.5 py-1 text-[#a1a1aa]">
+                    {board.region}
+                  </span>
+                  <span className="font-medium text-[#d2ff00]">{board.sector}</span>
+                </div>
+
+                <h2 className="mt-4 text-base font-semibold leading-snug text-white">
+                  {board.name}
+                </h2>
+                <p className="mt-1 text-xs font-medium text-[#a1a1aa]">
+                  {board.organisation}
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-[#d4d4d8]">
+                  {board.description}
+                </p>
+              </div>
+
+              <div className="mt-6 border-t border-white/10 pt-4">
+                <a
+                  href={board.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-xs font-semibold text-white transition-colors hover:border-[#d2ff00] hover:bg-[#d2ff00] hover:text-[#09090b]"
+                >
+                  Visit portal ↗
+                </a>
+              </div>
+            </article>
+          ))}
+        </div>
+      )}
+    </div>
+  );
+}

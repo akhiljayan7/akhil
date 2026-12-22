@@ -2,13 +2,14 @@ import type { MetadataRoute } from "next";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: "Akhil T J",
+    name: "Akhil T J — Museologist & Heritage Professional",
     short_name: "Akhil T J",
-    description: "akhiltj.in",
+    description:
+      "Portfolio of Akhil Thattaruparambil Jayan and curated official heritage career portals.",
     start_url: "/",
     display: "standalone",
-    background_color: "#ffffff",
-    theme_color: "#ffffff",
+    background_color: "#09090b",
+    theme_color: "#09090b",
     icons: [
       {
         src: "/icon.svg?v=2",
