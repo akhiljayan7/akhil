@@ -189,7 +189,7 @@ export default async function VacancyDetailPage({ params }: VacancyDetailProps) 
                 href={vacancy.official_apply_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 rounded-md bg-[var(--accent-forest)] px-5 py-2.5 text-sm font-semibold text-white hover:bg-[var(--accent-forest-hover)]"
+                className="heritage-accent-pill inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold no-underline transition hover:opacity-90"
               >
                 <span>
                   {linksToSearchPage

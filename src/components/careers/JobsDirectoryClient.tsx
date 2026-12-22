@@ -461,7 +461,7 @@ export function JobsDirectoryClient({
           Showing <strong className="text-[var(--text-ink)]">{result.total}</strong>{" "}
           {result.total === 1 ? "job" : "jobs"}
         </p>
-        <p className="text-xs text-[#64748b]">List</p>
+        <p className="text-xs text-[var(--text-muted)]">List</p>
       </div>
 
       {/* Vacancy Results or Empty State */}

@@ -53,18 +53,22 @@ export function VacancyCard({ vacancy, isNewNotice = false }: VacancyCardProps) 
   };
 
   return (
-    <article className="colourful-card grid gap-4 rounded-[16px] px-5 py-5 text-left transition hover:border-black/20 sm:px-6 lg:grid-cols-12 lg:items-center">
+    <article className="studio-tile grid gap-4 rounded-[16px] px-5 py-5 text-left transition hover:border-[var(--border-strong)] sm:px-6 lg:grid-cols-12 lg:items-center">
       {/* Column 1: Title & Category */}
       <div className="min-w-0 lg:col-span-4">
-        <div className="flex flex-wrap items-center gap-2 text-xs text-[#475569]">
-          {isNewNotice ? <span className="notice-tag-new">New</span> : null}
+        <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--text-muted)]">
+          {isNewNotice ? (
+            <span className="rounded-full bg-[var(--accent-amber-bg)] px-2 py-0.5 text-[11px] font-semibold text-[var(--studio-accent)]">
+              New
+            </span>
+          ) : null}
           <span>{opportunityMeta?.shortLabel ?? vacancy.opportunity_type}</span>
           {vacancy.category_name ? <span>({vacancy.category_name})</span> : null}
         </div>
-        <h2 className="mt-1 text-lg font-semibold tracking-[-0.02em] text-black">
+        <h2 className="mt-1 text-lg font-semibold tracking-[-0.02em] text-[var(--text-ink)]">
           <Link
             href={`${ROUTES.jobs}/${vacancy.slug}`}
-            className="text-black no-underline hover:text-black/70 hover:underline"
+            className="text-[var(--text-ink)] no-underline hover:text-[var(--studio-accent)] hover:underline"
           >
             {vacancy.title}
           </Link>
@@ -73,14 +77,14 @@ export function VacancyCard({ vacancy, isNewNotice = false }: VacancyCardProps) 
 
       {/* Column 2: Institution */}
       <div className="min-w-0 lg:col-span-3">
-        <p className="text-xs text-[#64748b]">Institution</p>
-        <p className="mt-0.5 text-sm font-medium text-black">{institutionName}</p>
+        <p className="text-xs text-[var(--text-muted)]">Institution</p>
+        <p className="mt-0.5 text-sm font-medium text-[var(--text-ink)]">{institutionName}</p>
       </div>
 
       {/* Column 3: Country & Format */}
       <div className="min-w-0 lg:col-span-2">
-        <p className="text-xs text-[#64748b]">Country</p>
-        <p className="mt-0.5 text-sm text-black">
+        <p className="text-xs text-[var(--text-muted)]">Country</p>
+        <p className="mt-0.5 text-sm text-[var(--text-ink)]">
           {locationLabel} ({vacancy.workplace_type})
         </p>
       </div>
@@ -88,10 +92,10 @@ export function VacancyCard({ vacancy, isNewNotice = false }: VacancyCardProps) 
       {/* Column 4: Deadline & Actions */}
       <div className="flex flex-col gap-3 lg:col-span-3 lg:items-start">
         <div>
-          <p className="text-xs text-[#64748b]">Deadline</p>
+          <p className="text-xs text-[var(--text-muted)]">Deadline</p>
           <p
             className={`mt-0.5 text-sm font-medium tabular-nums ${
-              isExpired ? "text-[#912018]" : "text-black"
+              isExpired ? "text-red-400" : "text-[var(--text-ink)]"
             }`}
           >
             {deadline.label}
@@ -105,8 +109,8 @@ export function VacancyCard({ vacancy, isNewNotice = false }: VacancyCardProps) 
             onClick={handleToggleSave}
             className={`inline-flex min-h-[38px] items-center gap-1.5 rounded-[10px] border px-3.5 py-1.5 text-xs font-medium transition ${
               saved
-                ? "border-black bg-black/[0.06] text-black"
-                : "border-black/15 bg-white/80 text-black hover:border-black"
+                ? "border-[var(--studio-accent)] bg-[var(--accent-amber-bg)] text-[var(--studio-accent)]"
+                : "border-[var(--border-strong)] bg-[var(--bg-stone)] text-[var(--text-ink)] hover:border-[var(--text-muted)]"
             }`}
           >
             <Bookmark size={13} aria-hidden="true" />
@@ -118,7 +122,7 @@ export function VacancyCard({ vacancy, isNewNotice = false }: VacancyCardProps) 
               href={vacancy.official_apply_url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[38px] items-center gap-1.5 rounded-[10px] bg-black px-4 py-1.5 text-xs font-medium text-white no-underline transition hover:bg-black/80"
+              className="heritage-accent-pill inline-flex min-h-[38px] items-center gap-1.5 rounded-[10px] px-4 py-1.5 text-xs font-semibold no-underline transition hover:opacity-90"
             >
               <span>{actionLabel}</span>
               <ExternalLink size={12} aria-hidden="true" />
@@ -126,7 +130,7 @@ export function VacancyCard({ vacancy, isNewNotice = false }: VacancyCardProps) 
           ) : (
             <Link
               href={`${ROUTES.jobs}/${vacancy.slug}`}
-              className="inline-flex min-h-[38px] items-center rounded-[10px] border border-black/15 px-3.5 py-1.5 text-xs font-medium text-black no-underline hover:border-black"
+              className="inline-flex min-h-[38px] items-center rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-stone)] px-3.5 py-1.5 text-xs font-medium text-[var(--text-ink)] no-underline hover:border-[var(--text-muted)]"
             >
               View job details
             </Link>
