@@ -1,11 +1,30 @@
 import type { Metadata, Viewport } from "next";
-import "@fontsource-variable/plus-jakarta-sans";
-import "@fontsource-variable/space-grotesk";
-import "@fontsource-variable/jetbrains-mono";
+import localFont from "next/font/local";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { PROFILE } from "@/data/profile";
 import "./globals.css";
+
+const plusJakartaSans = localFont({
+  src: "./fonts/plus-jakarta-sans.woff2",
+  weight: "200 800",
+  variable: "--font-jakarta",
+  display: "swap",
+});
+
+const spaceGrotesk = localFont({
+  src: "./fonts/space-grotesk.woff2",
+  weight: "300 700",
+  variable: "--font-space",
+  display: "swap",
+});
+
+const jetbrainsMono = localFont({
+  src: "./fonts/jetbrains-mono.woff2",
+  weight: "100 800",
+  variable: "--font-jbmono",
+  display: "swap",
+});
 
 const SITE_URL = "https://akhiltj.in";
 
@@ -118,7 +137,10 @@ export default function RootLayout({
   };
 
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      className={`${plusJakartaSans.variable} ${spaceGrotesk.variable} ${jetbrainsMono.variable}`}
+    >
       <body className="flex min-h-dvh flex-col bg-[#09090b] font-sans text-[#fafafa] antialiased">
         <script
           type="application/ld+json"
