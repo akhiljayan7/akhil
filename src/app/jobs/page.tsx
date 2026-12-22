@@ -8,9 +8,27 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Heritage Jobs & Official Career Portals",
   description:
-    "Curated directory of verified international and Indian institutional career portals for museums, art conservation, archaeology, and heritage archives.",
+    "Official museum jobs, art conservation internships, archaeology notices, and UNESCO/ICOM/ICCROM heritage career portals worldwide and in India.",
+  keywords: [
+    "Heritage Jobs India",
+    "Museum Jobs",
+    "Art Conservation Jobs",
+    "Archaeology Careers India",
+    "ICOM Museum Jobs",
+    "ICCROM Fellowships",
+    "ASI Vacancies India",
+    "INTACH Conservation Careers",
+    "Archive & Library Heritage Jobs",
+  ],
   alternates: {
     canonical: "https://akhiltj.in/jobs",
+  },
+  openGraph: {
+    type: "website",
+    url: "https://akhiltj.in/jobs",
+    title: "Heritage Jobs & Official Career Portals | Akhil T J",
+    description:
+      "Curated directory of official institutional job portals across museums, conservation, archaeology, and heritage archives.",
   },
 };
 
@@ -19,16 +37,27 @@ export default async function JobsPage() {
 
   const collectionSchema = {
     "@context": "https://schema.org",
-    "@type": "CollectionPage",
-    name: "Heritage Jobs & Official Career Portals",
-    url: "https://akhiltj.in/jobs",
-    description:
-      "Curated directory of verified official job portals across museums, conservation, archaeology and archives.",
-    hasPart: HERITAGE_JOB_BOARDS.map((board) => ({
-      "@type": "WebSite",
-      name: board.name,
-      url: board.url,
-    })),
+    "@graph": [
+      {
+        "@type": "CollectionPage",
+        name: "Heritage Jobs & Official Career Portals",
+        url: "https://akhiltj.in/jobs",
+        description:
+          "Curated directory of verified official job portals across museums, conservation, archaeology and archives.",
+        hasPart: HERITAGE_JOB_BOARDS.map((board) => ({
+          "@type": "WebSite",
+          name: board.name,
+          url: board.url,
+        })),
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://akhiltj.in" },
+          { "@type": "ListItem", position: 2, name: "Heritage Jobs", item: "https://akhiltj.in/jobs" },
+        ],
+      },
+    ],
   };
 
   return (

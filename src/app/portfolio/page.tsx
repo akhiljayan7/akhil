@@ -8,11 +8,29 @@ import { getPortfolioMedia } from "@/lib/portfolio/media-repository";
 export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
-  title: "Portfolio & CV",
+  title: "Portfolio & CV — Museologist, Conservation & Heritage Research",
   description:
-    "Full museology and heritage curriculum vitae of Akhil Thattaruparambil Jayan: education, PAMA Institute, Acharya Shanti Sagar Foundation, Deccan College, Vazhachal Forest Museum DPR, exhibitions and skills.",
+    "Full CV and museology portfolio of Akhil T J (Akhil Thattaruparambil Jayan): MA Museology, PAMA Institute, ASSF conservation, Deccan College, and Vazhachal DPR.",
+  keywords: [
+    "Akhil T J Portfolio",
+    "Akhil Thattaruparambil Jayan CV",
+    "MA Museology Sree Sankaracharya University of Sanskrit",
+    "Vazhachal Forest Museum DPR",
+    "Acharya Shanti Sagar Foundation Conservation",
+    "Deccan College Archaeology Museum Intern",
+    "PAMA Institute Research Associate",
+    "ICOM Individual Member India",
+  ],
   alternates: {
     canonical: "https://akhiltj.in/portfolio",
+  },
+  openGraph: {
+    type: "profile",
+    url: "https://akhiltj.in/portfolio",
+    title: "Portfolio & CV | Akhil Thattaruparambil Jayan",
+    description:
+      "Verified education, museum exhibitions, art conservation, and archaeological fieldwork dossier of Akhil T J.",
+    images: [{ url: PROFILE.portraitImage, width: 800, height: 800, alt: PROFILE.fullName }],
   },
 };
 
@@ -38,8 +56,38 @@ export default async function PortfolioPage() {
         ]
       : BASE_SECTION_LINKS;
 
+  const portfolioSchema = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "ProfilePage",
+        url: "https://akhiltj.in/portfolio",
+        name: `Portfolio & CV — ${PROFILE.fullName}`,
+        mainEntity: { "@id": "https://akhiltj.in/#person" },
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Home", item: "https://akhiltj.in" },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Portfolio",
+            item: "https://akhiltj.in/portfolio",
+          },
+        ],
+      },
+    ],
+  };
+
   return (
     <main className="mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pt-14">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(portfolioSchema).replace(/</g, "\\u003c"),
+        }}
+      />
       {/* Page Hero */}
       <header className="studio-card rounded-2xl p-6 sm:p-10">
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">

@@ -12,6 +12,10 @@ describe("Akhil T J Studio Platform (akhiltj.in)", () => {
   it("keeps SEO routes pointing cleanly to akhiltj.in across /, /portfolio, and /jobs", () => {
     const robotsCfg = robots();
     expect(robotsCfg.sitemap).toBe("https://akhiltj.in/sitemap.xml");
+    expect(robotsCfg.rules).toEqual([
+      { userAgent: "*", allow: "/", disallow: ["/admin/", "/api/"] },
+    ]);
+    expect(existsSync(path.join(process.cwd(), "public/llms.txt"))).toBe(true);
 
     const sitemapEntries = sitemap();
     expect(sitemapEntries.map((entry) => entry.url)).toEqual([
