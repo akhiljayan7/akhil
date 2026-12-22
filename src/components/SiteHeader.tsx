@@ -88,12 +88,12 @@ export function SiteHeader() {
           >
             <img
               src="/icon.svg?v=4"
-              alt="Akhil T J"
+              alt="AKHIL T J"
               width={36}
               height={36}
               className="h-9 w-9 rounded-lg md:h-7 md:w-7 md:rounded-[7px]"
             />
-            <span className="text-lg font-bold tracking-[-0.02em] md:text-sm">Akhil T J</span>
+            <span className="text-lg font-bold tracking-[-0.02em] md:text-sm">AKHIL T J</span>
           </Link>
 
           <nav aria-label="Primary" className="hidden items-center gap-1 md:flex">

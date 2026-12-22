@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     url: "https://akhiltj.in/jobs",
-    title: "Heritage Jobs & Official Career Portals | Akhil T J",
+    title: "Heritage Jobs & Official Career Portals | AKHIL T J",
     description:
       "Curated directory of official institutional job portals across museums, conservation, archaeology, and heritage archives.",
   },

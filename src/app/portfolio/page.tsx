@@ -10,8 +10,9 @@ export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
   title: "Portfolio & CV — Museologist, Conservation & Heritage Research",
   description:
-    "Full CV and museology portfolio of Akhil T J (Akhil Thattaruparambil Jayan): MA Museology, PAMA Institute, ASSF conservation, Deccan College, and Vazhachal DPR.",
+    "Full CV and museology portfolio of AKHIL T J (Akhil Thattaruparambil Jayan): MA Museology, PAMA Institute, ASSF conservation, Deccan College, and Vazhachal DPR.",
   keywords: [
+    "AKHIL T J Portfolio",
     "Akhil T J Portfolio",
     "Akhil Thattaruparambil Jayan CV",
     "MA Museology Sree Sankaracharya University of Sanskrit",
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
     url: "https://akhiltj.in/portfolio",
     title: "Portfolio & CV | Akhil Thattaruparambil Jayan",
     description:
-      "Verified education, museum exhibitions, art conservation, and archaeological fieldwork dossier of Akhil T J.",
+      "Verified education, museum exhibitions, art conservation, and archaeological fieldwork dossier of AKHIL T J.",
     images: [{ url: PROFILE.portraitImage, width: 800, height: 800, alt: PROFILE.fullName }],
   },
 };

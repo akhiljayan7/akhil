@@ -317,7 +317,7 @@ export default async function HomePage() {
                   Contact
                 </p>
                 <h2 className="mt-1.5 text-3xl font-semibold tracking-tight text-white">
-                  Connect with Akhil T J
+                  Connect with AKHIL T J
                 </h2>
                 <p className="mt-3 max-w-[50ch] text-lg leading-relaxed text-[#a1a1aa] sm:text-base">
                   Available for museum curation, archaeological documentation, heritage research collaborations, and conservation project support.

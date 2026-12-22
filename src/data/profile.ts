@@ -1,5 +1,5 @@
 export const PROFILE = {
-  shortName: "Akhil T J",
+  shortName: "AKHIL T J",
   fullName: "Akhil Thattaruparambil Jayan",
   headline: "Museologist and heritage professional",
   location: "Thrissur, Kerala, India",
