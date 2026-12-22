@@ -23,7 +23,7 @@ describe("Akhil T J Studio Platform (akhiltj.in)", () => {
     const manifestCfg = manifest();
     expect(manifestCfg.short_name).toBe("Akhil T J");
     expect(manifestCfg.start_url).toBe("/");
-    expect(manifestCfg.theme_color).toBe("#14532d");
+    expect(manifestCfg.theme_color).toBe("#09090b");
   });
 
   it("includes protected /admin routes and excludes removed /careers and unwanted claims", () => {
