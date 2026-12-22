@@ -41,7 +41,7 @@ export function JobsDirectoryClient({ boards }: { boards: HeritageJobBoard[] }) 
           <div className="lg:col-span-5">
             <label
               htmlFor="portal-search"
-              className="block text-xs font-medium text-[#a1a1aa]"
+              className="block text-sm font-medium text-[#a1a1aa] sm:text-xs"
             >
               Search portals by organisation, discipline or keyword
             </label>
@@ -51,13 +51,13 @@ export function JobsDirectoryClient({ boards }: { boards: HeritageJobBoard[] }) 
               value={query}
               onChange={(event) => setQuery(event.target.value)}
               placeholder="e.g. ICOM, conservation, India, UNESCO..."
-              className="mt-2 h-11 w-full rounded-xl border border-white/15 bg-[#09090b] px-4 text-sm text-white placeholder:text-[#71717a]"
+              className="mt-2 h-12 w-full rounded-xl border border-white/15 bg-[#09090b] px-4 text-base text-white placeholder:text-[#71717a] sm:h-11 sm:text-sm"
             />
           </div>
 
           <div className="lg:col-span-4">
-            <p className="text-xs font-medium text-[#a1a1aa]">Region</p>
-            <div className="mt-2 flex flex-wrap gap-1.5" role="group" aria-label="Filter by region">
+            <p className="text-sm font-medium text-[#a1a1aa] sm:text-xs">Region</p>
+            <div className="mt-2 flex flex-wrap gap-2 sm:gap-1.5" role="group" aria-label="Filter by region">
               {REGIONS.map((item) => {
                 const active = region === item;
                 return (
@@ -66,7 +66,7 @@ export function JobsDirectoryClient({ boards }: { boards: HeritageJobBoard[] }) 
                     type="button"
                     aria-pressed={active}
                     onClick={() => setRegion(item)}
-                    className={`min-h-9 rounded-full px-3.5 text-xs font-medium transition-colors ${
+                    className={`min-h-11 rounded-full px-4 text-sm font-medium transition-colors sm:min-h-9 sm:px-3.5 sm:text-xs ${
                       active
                         ? "bg-[#d2ff00] text-[#09090b]"
                         : "border border-white/15 bg-[#09090b] text-[#d4d4d8] hover:border-white/30 hover:text-white"
@@ -82,7 +82,7 @@ export function JobsDirectoryClient({ boards }: { boards: HeritageJobBoard[] }) 
           <div className="lg:col-span-3">
             <label
               htmlFor="sector-select"
-              className="block text-xs font-medium text-[#a1a1aa]"
+              className="block text-sm font-medium text-[#a1a1aa] sm:text-xs"
             >
               Discipline
             </label>
@@ -92,7 +92,7 @@ export function JobsDirectoryClient({ boards }: { boards: HeritageJobBoard[] }) 
               onChange={(event) =>
                 setSector(event.target.value as (typeof SECTORS)[number])
               }
-              className="mt-2 h-11 w-full rounded-xl border border-white/15 bg-[#09090b] px-3.5 text-sm text-white"
+              className="mt-2 h-12 w-full rounded-xl border border-white/15 bg-[#09090b] px-3.5 text-base text-white sm:h-11 sm:text-sm"
             >
               {SECTORS.map((item) => (
                 <option key={item} value={item}>
@@ -103,7 +103,7 @@ export function JobsDirectoryClient({ boards }: { boards: HeritageJobBoard[] }) 
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 text-xs text-[#a1a1aa]">
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-4 text-sm text-[#a1a1aa] sm:text-xs">
           <p>
             Showing {filteredBoards.length} of {boards.length} official portals
           </p>
@@ -144,20 +144,20 @@ export function JobsDirectoryClient({ boards }: { boards: HeritageJobBoard[] }) 
               className="studio-card-hover flex flex-col justify-between rounded-2xl p-6"
             >
               <div>
-                <div className="flex items-center justify-between gap-2 text-xs">
+                <div className="flex items-center justify-between gap-2 text-sm sm:text-xs">
                   <span className="rounded-full border border-white/10 bg-[#09090b] px-2.5 py-1 text-[#a1a1aa]">
                     {board.region}
                   </span>
                   <span className="font-medium text-[#d2ff00]">{board.sector}</span>
                 </div>
 
-                <h2 className="mt-4 text-base font-semibold leading-snug text-white">
+                <h2 className="mt-4 text-lg font-semibold leading-snug text-white sm:text-base">
                   {board.name}
                 </h2>
-                <p className="mt-1 text-xs font-medium text-[#a1a1aa]">
+                <p className="mt-1 text-sm font-medium text-[#a1a1aa] sm:text-xs">
                   {board.organisation}
                 </p>
-                <p className="mt-3 text-sm leading-relaxed text-[#d4d4d8]">
+                <p className="mt-3 text-base leading-relaxed text-[#d4d4d8] sm:text-sm">
                   {board.description}
                 </p>
               </div>
@@ -167,7 +167,7 @@ export function JobsDirectoryClient({ boards }: { boards: HeritageJobBoard[] }) 
                   href={board.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex min-h-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] px-4 py-2 text-xs font-semibold text-white transition-colors hover:border-[#d2ff00] hover:bg-[#d2ff00] hover:text-[#09090b]"
+                  className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-white/15 bg-white/[0.04] px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:border-[#d2ff00] hover:bg-[#d2ff00] hover:text-[#09090b] sm:min-h-10 sm:w-auto sm:px-4 sm:py-2 sm:text-xs"
                 >
                   Visit portal ↗
                 </a>

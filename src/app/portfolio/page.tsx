@@ -31,42 +31,42 @@ export default function PortfolioPage() {
       <header className="studio-card rounded-2xl p-6 sm:p-10">
         <div className="flex flex-col gap-6 md:flex-row md:items-center md:justify-between">
           <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-            <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-[#09090b] sm:h-28 sm:w-28">
+            <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-2xl border border-white/15 bg-[#09090b] sm:rounded-xl">
               <Image
                 src={PROFILE.portraitImage}
                 alt={`Portrait of ${PROFILE.fullName}`}
                 fill
                 unoptimized
-                sizes="(max-width: 640px) 96px, 112px"
+                sizes="112px"
                 className="object-cover object-top"
                 priority
               />
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#d2ff00]">
+              <p className="text-sm font-semibold uppercase tracking-wider text-[#d2ff00] sm:text-xs">
                 Curriculum Vitae · {PROFILE.location}
               </p>
-              <h1 className="mt-1.5 text-2xl font-semibold tracking-tight text-white sm:text-4xl">
+              <h1 className="mt-1.5 text-[2rem] leading-tight font-semibold tracking-tight text-white sm:text-4xl">
                 {PROFILE.fullName}
               </h1>
-              <p className="mt-1 text-sm text-[#a1a1aa] sm:text-base">
+              <p className="mt-1.5 text-base text-[#a1a1aa] sm:mt-1">
                 {PROFILE.headline} · ICOM Individual Member
               </p>
             </div>
           </div>
 
-          <div className="no-print flex flex-wrap items-center gap-3">
+          <div className="no-print flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
             <PrintCvButton />
             <Link
               href="/jobs"
-              className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.03] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-white/30 hover:bg-white/[0.08]"
+              className="inline-flex min-h-12 w-full items-center justify-center rounded-full border border-white/15 bg-white/[0.03] px-6 py-3 text-base font-medium text-white transition-colors hover:border-white/30 hover:bg-white/[0.08] sm:min-h-11 sm:w-auto sm:px-5 sm:py-2.5 sm:text-sm"
             >
               Heritage jobs
             </Link>
           </div>
         </div>
 
-        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2 border-t border-white/10 pt-5 text-sm text-[#d4d4d8]">
+        <div className="mt-6 flex flex-wrap gap-x-6 gap-y-2.5 border-t border-white/10 pt-5 text-base text-[#d4d4d8] sm:gap-y-2 sm:text-sm">
           <a href={`mailto:${PROFILE.email}`} className="hover:text-[#d2ff00]">
             {PROFILE.email}
           </a>
@@ -120,17 +120,17 @@ export default function PortfolioPage() {
         <div className="space-y-12 lg:col-span-9">
           {/* Biography */}
           <section id="biography" className="studio-card rounded-2xl p-6 sm:p-8">
-            <h2 className="text-xl font-semibold tracking-tight text-white">
+            <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-xl">
               Biography
             </h2>
-            <p className="mt-3 max-w-[72ch] text-base leading-relaxed text-[#d4d4d8]">
+            <p className="mt-3 max-w-[72ch] text-lg leading-relaxed text-[#d4d4d8] sm:text-base">
               {PROFILE.summary}
             </p>
           </section>
 
           {/* Heritage experience */}
           <section id="experience" className="space-y-4">
-            <h2 className="text-xl font-semibold tracking-tight text-white">
+            <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-xl">
               Heritage &amp; Museum Experience
             </h2>
             <div className="space-y-4">
@@ -140,13 +140,13 @@ export default function PortfolioPage() {
                   className="studio-card rounded-2xl p-6"
                 >
                   <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-                    <h3 className="text-base font-semibold text-white">{item.role}</h3>
-                    <span className="text-xs font-medium text-[#d2ff00]">{item.period}</span>
+                    <h3 className="text-lg font-semibold text-white sm:text-base">{item.role}</h3>
+                    <span className="text-sm font-medium text-[#d2ff00] sm:text-xs">{item.period}</span>
                   </div>
-                  <p className="mt-1 text-sm text-[#a1a1aa]">
+                  <p className="mt-1 text-base text-[#a1a1aa] sm:text-sm">
                     {item.organisation} · {item.location}
                   </p>
-                  <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#d4d4d8]">
+                  <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-[#d4d4d8] sm:text-sm">
                     {item.bullets.map((bullet) => (
                       <li key={bullet}>{bullet}</li>
                     ))}
@@ -158,7 +158,7 @@ export default function PortfolioPage() {
 
           {/* Projects & exhibitions */}
           <section id="projects" className="space-y-4">
-            <h2 className="text-xl font-semibold tracking-tight text-white">
+            <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-xl">
               Projects, Exhibitions &amp; Outreach
             </h2>
             <div className="space-y-4">
@@ -169,13 +169,13 @@ export default function PortfolioPage() {
                   className="studio-card rounded-2xl p-6"
                 >
                   <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-                    <h3 className="text-base font-semibold text-white">{project.title}</h3>
-                    <span className="text-xs font-medium text-[#d2ff00]">
+                    <h3 className="text-lg font-semibold text-white sm:text-base">{project.title}</h3>
+                    <span className="text-sm font-medium text-[#d2ff00] sm:text-xs">
                       {project.period}
                     </span>
                   </div>
-                  <p className="mt-1 text-sm text-[#a1a1aa]">{project.organisation}</p>
-                  <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#d4d4d8]">
+                  <p className="mt-1 text-base text-[#a1a1aa] sm:text-sm">{project.organisation}</p>
+                  <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-[#d4d4d8] sm:text-sm">
                     {project.bullets.map((bullet) => (
                       <li key={bullet}>{bullet}</li>
                     ))}
@@ -187,18 +187,18 @@ export default function PortfolioPage() {
 
           {/* Education */}
           <section id="education" className="space-y-4">
-            <h2 className="text-xl font-semibold tracking-tight text-white">
+            <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-xl">
               Education
             </h2>
             <div className="space-y-4">
               {PROFILE.education.map((edu) => (
                 <article key={edu.degree} className="studio-card rounded-2xl p-6">
                   <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-                    <h3 className="text-base font-semibold text-white">{edu.degree}</h3>
-                    <span className="text-xs font-medium text-[#d2ff00]">{edu.period}</span>
+                    <h3 className="text-lg font-semibold text-white sm:text-base">{edu.degree}</h3>
+                    <span className="text-sm font-medium text-[#d2ff00] sm:text-xs">{edu.period}</span>
                   </div>
-                  <p className="mt-1 text-sm text-[#a1a1aa]">{edu.institution}</p>
-                  <ul className="mt-4 list-disc space-y-2 pl-5 text-sm leading-relaxed text-[#d4d4d8]">
+                  <p className="mt-1 text-base text-[#a1a1aa] sm:text-sm">{edu.institution}</p>
+                  <ul className="mt-4 list-disc space-y-2 pl-5 text-base leading-relaxed text-[#d4d4d8] sm:text-sm">
                     {edu.notes.map((note) => (
                       <li key={note}>{note}</li>
                     ))}
@@ -210,12 +210,12 @@ export default function PortfolioPage() {
 
           {/* Skills */}
           <section id="skills" className="space-y-4">
-            <h2 className="text-xl font-semibold tracking-tight text-white">Skills</h2>
+            <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-xl">Skills</h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               {PROFILE.skills.map((skill) => (
                 <article key={skill.group} className="studio-card rounded-2xl p-5">
-                  <h3 className="text-sm font-semibold text-[#d2ff00]">{skill.group}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#d4d4d8]">
+                  <h3 className="text-base font-semibold text-[#d2ff00] sm:text-sm">{skill.group}</h3>
+                  <p className="mt-2 text-base leading-relaxed text-[#d4d4d8] sm:text-sm">
                     {skill.detail}
                   </p>
                 </article>
@@ -225,18 +225,18 @@ export default function PortfolioPage() {
 
           {/* Memberships & conferences */}
           <section id="memberships" className="space-y-4">
-            <h2 className="text-xl font-semibold tracking-tight text-white">
+            <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-xl">
               Memberships, Conferences &amp; Volunteering
             </h2>
             <div className="space-y-4">
               {PROFILE.memberships.map((item) => (
                 <article key={item.title} className="studio-card rounded-2xl p-6">
                   <div className="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
-                    <h3 className="text-base font-semibold text-white">{item.title}</h3>
-                    <span className="text-xs font-medium text-[#d2ff00]">{item.period}</span>
+                    <h3 className="text-lg font-semibold text-white sm:text-base">{item.title}</h3>
+                    <span className="text-sm font-medium text-[#d2ff00] sm:text-xs">{item.period}</span>
                   </div>
-                  <p className="mt-1 text-sm text-[#a1a1aa]">{item.organisation}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-[#d4d4d8]">
+                  <p className="mt-1 text-base text-[#a1a1aa] sm:text-sm">{item.organisation}</p>
+                  <p className="mt-3 text-base leading-relaxed text-[#d4d4d8] sm:text-sm">
                     {item.summary}
                   </p>
                 </article>
@@ -246,12 +246,12 @@ export default function PortfolioPage() {
 
           {/* Languages */}
           <section id="languages" className="space-y-4">
-            <h2 className="text-xl font-semibold tracking-tight text-white">Languages</h2>
+            <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-xl">Languages</h2>
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
               {PROFILE.languages.map((lang) => (
                 <div key={lang.name} className="studio-card rounded-xl p-4">
-                  <p className="text-sm font-semibold text-white">{lang.name}</p>
-                  <p className="mt-1 text-xs text-[#a1a1aa]">{lang.level}</p>
+                  <p className="text-base font-semibold text-white sm:text-sm">{lang.name}</p>
+                  <p className="mt-1 text-sm text-[#a1a1aa] sm:text-xs">{lang.level}</p>
                 </div>
               ))}
             </div>
@@ -259,7 +259,7 @@ export default function PortfolioPage() {
 
           {/* Additional experience */}
           <section id="additional-experience" className="space-y-4">
-            <h2 className="text-xl font-semibold tracking-tight text-white">
+            <h2 className="text-2xl font-semibold tracking-tight text-white sm:text-xl">
               Additional Work Experience
             </h2>
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -269,17 +269,17 @@ export default function PortfolioPage() {
                   className="studio-card rounded-2xl p-5"
                 >
                   <div className="flex flex-col gap-0.5">
-                    <span className="text-xs font-medium text-[#d2ff00]">
+                    <span className="text-sm font-medium text-[#d2ff00] sm:text-xs">
                       {item.period}
                     </span>
-                    <h3 className="mt-1 text-sm font-semibold text-white">
+                    <h3 className="mt-1 text-base font-semibold text-white sm:text-sm">
                       {item.role}
                     </h3>
-                    <p className="text-xs text-[#a1a1aa]">
+                    <p className="text-sm text-[#a1a1aa] sm:text-xs">
                       {item.organisation} · {item.location}
                     </p>
                   </div>
-                  <p className="mt-3 text-xs leading-relaxed text-[#d4d4d8]">
+                  <p className="mt-3 text-sm leading-relaxed text-[#d4d4d8] sm:text-xs">
                     {item.summary}
                   </p>
                 </article>

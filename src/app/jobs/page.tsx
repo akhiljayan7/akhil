@@ -36,13 +36,13 @@ export default function JobsPage() {
       />
 
       <header className="mb-8 max-w-3xl">
-        <p className="text-xs font-semibold uppercase tracking-wider text-[#d2ff00]">
+        <p className="text-sm font-semibold uppercase tracking-wider text-[#d2ff00] sm:text-xs">
           Sector directory
         </p>
-        <h1 className="mt-2 text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+        <h1 className="mt-2 text-4xl font-semibold tracking-tight text-white">
           Heritage jobs
         </h1>
-        <p className="mt-3 text-base leading-relaxed text-[#a1a1aa]">
+        <p className="mt-3 text-lg leading-relaxed text-[#a1a1aa] sm:text-base">
           Direct links to official institutional job portals, fellowships and conservation notices across museums, art conservation, archaeology and archives — maintained without fabricated vacancies.
         </p>
       </header>

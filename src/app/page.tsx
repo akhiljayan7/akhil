@@ -36,42 +36,42 @@ export default function HomePage() {
   return (
     <main>
       {/* Hero Bento */}
-      <section className="mx-auto max-w-6xl px-4 pb-12 pt-10 sm:px-6 sm:pb-16 sm:pt-14">
+      <section className="mx-auto max-w-6xl px-4 pb-12 pt-8 sm:px-6 sm:pb-16 sm:pt-14">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
           <div className="studio-card flex flex-col justify-between rounded-2xl p-6 sm:p-10 lg:col-span-7">
             <div>
-              <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-3 py-1 text-xs font-medium text-[#d2ff00]">
+              <p className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.03] px-3.5 py-1.5 text-sm font-medium text-[#d2ff00] sm:px-3 sm:py-1 sm:text-xs">
                 {PROFILE.headline} · {PROFILE.location}
               </p>
 
-              <h1 className="mt-5 text-3xl font-semibold tracking-tight text-white sm:text-5xl">
+              <h1 className="mt-5 text-[2.75rem] leading-[1.06] font-semibold tracking-tight text-white sm:text-5xl">
                 {PROFILE.shortName}
               </h1>
-              <p className="mt-2 text-sm font-medium text-[#a1a1aa] sm:text-base">
+              <p className="mt-2.5 text-lg font-medium text-[#a1a1aa] sm:mt-2 sm:text-base">
                 {PROFILE.fullName}
               </p>
 
-              <p className="mt-5 max-w-[65ch] text-base leading-relaxed text-[#d4d4d8]">
+              <p className="mt-5 max-w-[65ch] text-lg leading-relaxed text-[#d4d4d8] sm:text-base">
                 {PROFILE.summary}
               </p>
             </div>
 
-            <div className="mt-8 flex flex-wrap items-center gap-3">
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
               <Link
                 href="/portfolio"
-                className="inline-flex min-h-11 items-center justify-center rounded-full bg-[#d2ff00] px-5 py-2.5 text-sm font-semibold text-[#09090b] transition-colors hover:bg-[#dcff33]"
+                className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#d2ff00] px-6 py-3 text-base font-semibold text-[#09090b] transition-colors hover:bg-[#dcff33] sm:min-h-11 sm:w-auto sm:px-5 sm:py-2.5 sm:text-sm"
               >
                 View portfolio
               </Link>
               <Link
                 href="/jobs"
-                className="inline-flex min-h-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.03] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:border-white/30 hover:bg-white/[0.08]"
+                className="inline-flex min-h-12 w-full items-center justify-center rounded-full border border-white/15 bg-white/[0.03] px-6 py-3 text-base font-medium text-white transition-colors hover:border-white/30 hover:bg-white/[0.08] sm:min-h-11 sm:w-auto sm:px-5 sm:py-2.5 sm:text-sm"
               >
                 Heritage jobs
               </Link>
               <a
                 href="#contact"
-                className="inline-flex min-h-11 items-center justify-center rounded-full px-4 py-2.5 text-sm font-medium text-[#a1a1aa] transition-colors hover:text-white"
+                className="inline-flex min-h-12 w-full items-center justify-center rounded-full border border-white/10 px-6 py-3 text-base font-medium text-[#d4d4d8] transition-colors hover:text-white sm:min-h-11 sm:w-auto sm:border-transparent sm:px-4 sm:py-2.5 sm:text-sm sm:text-[#a1a1aa]"
               >
                 Contact
               </a>
@@ -79,51 +79,51 @@ export default function HomePage() {
           </div>
 
           <div className="studio-card flex flex-col justify-between rounded-2xl p-6 sm:p-8 lg:col-span-5">
-            <div className="flex items-start gap-4 sm:gap-5">
-              <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-xl border border-white/15 bg-[#09090b] sm:h-28 sm:w-28">
+            <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:gap-5">
+              <div className="relative h-32 w-32 shrink-0 overflow-hidden rounded-2xl border border-white/15 bg-[#09090b] sm:h-28 sm:w-28 sm:rounded-xl">
                 <Image
                   src={PROFILE.portraitImage}
                   alt={`Portrait of ${PROFILE.fullName}`}
                   fill
                   unoptimized
-                  sizes="(max-width: 640px) 96px, 112px"
+                  sizes="(max-width: 640px) 128px, 112px"
                   className="object-cover object-top"
                   priority
                 />
               </div>
               <div className="min-w-0">
-                <p className="text-xs font-medium text-[#d2ff00]">Verified profile</p>
-                <p className="mt-1 text-base font-semibold text-white">
+                <p className="text-sm font-medium text-[#d2ff00] sm:text-xs">Verified profile</p>
+                <p className="mt-1 text-xl font-semibold text-white sm:text-base">
                   MA Museology
                 </p>
-                <p className="mt-1 text-sm text-[#a1a1aa]">
+                <p className="mt-1.5 text-base leading-relaxed text-[#a1a1aa] sm:mt-1 sm:text-sm">
                   Individual Member, ICOM · 27th ICOM General Conference attendee (Dubai, 2025)
                 </p>
               </div>
             </div>
 
             <dl className="mt-6 grid grid-cols-1 gap-3 border-t border-white/10 pt-5 sm:grid-cols-2">
-              <div className="rounded-xl border border-white/10 bg-[#09090b]/70 p-3.5">
-                <dt className="text-xs text-[#a1a1aa]">Research role</dt>
-                <dd className="mt-1 text-sm font-medium text-white">
+              <div className="rounded-xl border border-white/10 bg-[#09090b]/70 p-4 sm:p-3.5">
+                <dt className="text-sm text-[#a1a1aa] sm:text-xs">Research role</dt>
+                <dd className="mt-1 text-base font-medium text-white sm:text-sm">
                   PAMA Institute, Ernakulam
                 </dd>
               </div>
-              <div className="rounded-xl border border-white/10 bg-[#09090b]/70 p-3.5">
-                <dt className="text-xs text-[#a1a1aa]">Conservation internship</dt>
-                <dd className="mt-1 text-sm font-medium text-white">
+              <div className="rounded-xl border border-white/10 bg-[#09090b]/70 p-4 sm:p-3.5">
+                <dt className="text-sm text-[#a1a1aa] sm:text-xs">Conservation internship</dt>
+                <dd className="mt-1 text-base font-medium text-white sm:text-sm">
                   Acharya Shanti Sagar Foundation
                 </dd>
               </div>
-              <div className="rounded-xl border border-white/10 bg-[#09090b]/70 p-3.5">
-                <dt className="text-xs text-[#a1a1aa]">Museum internship</dt>
-                <dd className="mt-1 text-sm font-medium text-white">
+              <div className="rounded-xl border border-white/10 bg-[#09090b]/70 p-4 sm:p-3.5">
+                <dt className="text-sm text-[#a1a1aa] sm:text-xs">Museum internship</dt>
+                <dd className="mt-1 text-base font-medium text-white sm:text-sm">
                   Deccan College Museum, Pune
                 </dd>
               </div>
-              <div className="rounded-xl border border-white/10 bg-[#09090b]/70 p-3.5">
-                <dt className="text-xs text-[#a1a1aa]">Languages</dt>
-                <dd className="mt-1 text-sm font-medium text-white">
+              <div className="rounded-xl border border-white/10 bg-[#09090b]/70 p-4 sm:p-3.5">
+                <dt className="text-sm text-[#a1a1aa] sm:text-xs">Languages</dt>
+                <dd className="mt-1 text-base font-medium text-white sm:text-sm">
                   Malayalam, English (C1) + 4 B1
                 </dd>
               </div>
@@ -137,16 +137,16 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#d2ff00]">
+              <p className="text-sm font-semibold uppercase tracking-wider text-[#d2ff00] sm:text-xs">
                 Selected work
               </p>
-              <h2 className="mt-1.5 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+              <h2 className="mt-1.5 text-3xl font-semibold tracking-tight text-white">
                 Museum practice, conservation and fieldwork
               </h2>
             </div>
             <Link
               href="/portfolio"
-              className="text-sm font-medium text-[#d2ff00] transition-colors hover:text-[#dcff33]"
+              className="text-base font-medium text-[#d2ff00] transition-colors hover:text-[#dcff33] sm:text-sm"
             >
               Open full portfolio →
             </Link>
@@ -159,18 +159,18 @@ export default function HomePage() {
                 className="studio-card-hover flex flex-col justify-between rounded-2xl p-6"
               >
                 <div>
-                  <p className="text-xs font-medium text-[#a1a1aa]">{item.eyebrow}</p>
-                  <h3 className="mt-2.5 text-lg font-semibold leading-snug text-white">
+                  <p className="text-sm font-medium text-[#a1a1aa] sm:text-xs">{item.eyebrow}</p>
+                  <h3 className="mt-2.5 text-xl font-semibold leading-snug text-white sm:text-lg">
                     {item.title}
                   </h3>
-                  <p className="mt-3 text-sm leading-relaxed text-[#a1a1aa]">
+                  <p className="mt-3 text-base leading-relaxed text-[#a1a1aa] sm:text-sm">
                     {item.description}
                   </p>
                 </div>
                 <div className="mt-6 border-t border-white/10 pt-4">
                   <Link
                     href={item.href}
-                    className="inline-flex items-center text-sm font-medium text-white transition-colors hover:text-[#d2ff00]"
+                    className="inline-flex items-center text-base font-medium text-white transition-colors hover:text-[#d2ff00] sm:text-sm"
                   >
                     {item.cta} →
                   </Link>
@@ -185,21 +185,21 @@ export default function HomePage() {
       <section className="border-t border-white/10 py-12 sm:py-16">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="studio-card rounded-2xl p-6 sm:p-10">
-            <div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+            <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
               <div className="max-w-2xl">
-                <p className="text-xs font-semibold uppercase tracking-wider text-[#d2ff00]">
+                <p className="text-sm font-semibold uppercase tracking-wider text-[#d2ff00] sm:text-xs">
                   Heritage job directory
                 </p>
-                <h2 className="mt-1.5 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+                <h2 className="mt-1.5 text-3xl font-semibold tracking-tight text-white">
                   Official museum, conservation and archaeology portals
                 </h2>
-                <p className="mt-3 text-sm leading-relaxed text-[#a1a1aa] sm:text-base">
+                <p className="mt-3 text-lg leading-relaxed text-[#a1a1aa] sm:text-base">
                   A clean, direct directory linking straight to verified international and Indian institutional career pages across museums, conservation labs, archaeology and archives — without fabricated listings.
                 </p>
               </div>
               <Link
                 href="/jobs"
-                className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-full bg-[#d2ff00] px-5 py-2.5 text-sm font-semibold text-[#09090b] transition-colors hover:bg-[#dcff33]"
+                className="inline-flex min-h-12 w-full shrink-0 items-center justify-center rounded-full bg-[#d2ff00] px-6 py-3 text-base font-semibold text-[#09090b] transition-colors hover:bg-[#dcff33] sm:min-h-11 sm:w-auto sm:px-5 sm:py-2.5 sm:text-sm"
               >
                 Browse all {HERITAGE_JOB_BOARDS.length} portals
               </Link>
@@ -212,21 +212,21 @@ export default function HomePage() {
                   href={portal.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex flex-col justify-between rounded-xl border border-white/10 bg-[#09090b]/70 p-4 transition-colors hover:border-white/25 hover:bg-[#19191d]"
+                  className="group flex flex-col justify-between rounded-xl border border-white/10 bg-[#09090b]/70 p-5 transition-colors hover:border-white/25 hover:bg-[#19191d] sm:p-4"
                 >
                   <div>
-                    <div className="flex items-center justify-between gap-2 text-xs text-[#a1a1aa]">
+                    <div className="flex items-center justify-between gap-2 text-sm text-[#a1a1aa] sm:text-xs">
                       <span>{portal.region}</span>
                       <span className="text-[#d2ff00]">{portal.sector}</span>
                     </div>
-                    <h3 className="mt-2.5 text-sm font-semibold text-white group-hover:text-[#d2ff00]">
+                    <h3 className="mt-2.5 text-lg font-semibold text-white group-hover:text-[#d2ff00] sm:text-sm">
                       {portal.name}
                     </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#a1a1aa]">
+                    <p className="mt-1.5 text-sm leading-relaxed text-[#a1a1aa] sm:text-xs">
                       {portal.organisation}
                     </p>
                   </div>
-                  <span className="mt-4 text-xs font-medium text-white/80 group-hover:text-white">
+                  <span className="mt-4 text-sm font-medium text-white/80 group-hover:text-white sm:text-xs">
                     Visit portal ↗
                   </span>
                 </a>
@@ -241,13 +241,13 @@ export default function HomePage() {
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
           <div className="grid grid-cols-1 gap-6 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <p className="text-xs font-semibold uppercase tracking-wider text-[#d2ff00]">
+              <p className="text-sm font-semibold uppercase tracking-wider text-[#d2ff00] sm:text-xs">
                 Contact
               </p>
-              <h2 className="mt-1.5 text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+              <h2 className="mt-1.5 text-3xl font-semibold tracking-tight text-white">
                 Connect with Akhil T J
               </h2>
-              <p className="mt-3 max-w-[50ch] text-sm leading-relaxed text-[#a1a1aa] sm:text-base">
+              <p className="mt-3 max-w-[50ch] text-lg leading-relaxed text-[#a1a1aa] sm:text-base">
                 Available for museum curation, archaeological documentation, heritage research collaborations, and conservation project support.
               </p>
             </div>
@@ -257,8 +257,8 @@ export default function HomePage() {
                 href={`mailto:${PROFILE.email}`}
                 className="studio-card-hover rounded-xl p-5"
               >
-                <p className="text-xs text-[#a1a1aa]">Email</p>
-                <p className="mt-1.5 break-all text-sm font-semibold text-white">
+                <p className="text-sm text-[#a1a1aa] sm:text-xs">Email</p>
+                <p className="mt-1.5 break-all text-base font-semibold text-white sm:text-sm">
                   {PROFILE.email}
                 </p>
               </a>
@@ -266,8 +266,8 @@ export default function HomePage() {
                 href={`tel:${PROFILE.phone.replace(/\s+/g, "")}`}
                 className="studio-card-hover rounded-xl p-5"
               >
-                <p className="text-xs text-[#a1a1aa]">Phone</p>
-                <p className="mt-1.5 text-sm font-semibold text-white">
+                <p className="text-sm text-[#a1a1aa] sm:text-xs">Phone</p>
+                <p className="mt-1.5 text-base font-semibold text-white sm:text-sm">
                   {PROFILE.phone}
                 </p>
               </a>
@@ -277,8 +277,8 @@ export default function HomePage() {
                 rel="noopener noreferrer"
                 className="studio-card-hover rounded-xl p-5"
               >
-                <p className="text-xs text-[#a1a1aa]">LinkedIn</p>
-                <p className="mt-1.5 break-all text-sm font-semibold text-white">
+                <p className="text-sm text-[#a1a1aa] sm:text-xs">LinkedIn</p>
+                <p className="mt-1.5 break-all text-base font-semibold text-white sm:text-sm">
                   {PROFILE.linkedinLabel} ↗
                 </p>
               </a>
@@ -288,8 +288,8 @@ export default function HomePage() {
                 rel="noopener noreferrer"
                 className="studio-card-hover rounded-xl p-5"
               >
-                <p className="text-xs text-[#a1a1aa]">Museum outreach</p>
-                <p className="mt-1.5 text-sm font-semibold text-white">
+                <p className="text-sm text-[#a1a1aa] sm:text-xs">Museum outreach</p>
+                <p className="mt-1.5 text-base font-semibold text-white sm:text-sm">
                   {PROFILE.instagramHandle} ↗
                 </p>
               </a>
