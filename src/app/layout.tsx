@@ -9,8 +9,8 @@ const SITE_URL = "https://akhiltj.in";
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#09090b",
-  colorScheme: "dark",
+  themeColor: "#faf7f2",
+  colorScheme: "light",
 };
 
 export const metadata: Metadata = {
@@ -116,7 +116,7 @@ export default function RootLayout({
 
   return (
     <html lang="en">
-      <body className="flex min-h-dvh flex-col bg-[#09090b] text-[#fafafa] antialiased">
+      <body className="flex min-h-dvh flex-col bg-[#faf7f2] text-[#111c16] antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

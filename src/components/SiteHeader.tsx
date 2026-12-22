@@ -78,20 +78,20 @@ export function SiteHeader() {
   }, []);
 
   return (
-    <header className="no-print sticky top-0 z-40 border-b border-white/[0.08] bg-[#09090b]/90 backdrop-blur-md">
+    <header className="no-print sticky top-0 z-40 border-b border-[#111c16]/10 bg-[#faf7f2]/92 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-4 px-4 sm:px-6 md:h-14">
         <div className="flex min-w-0 items-center gap-6">
           <Link
             href="/"
             onClick={() => closeDrawer()}
-            className="flex shrink-0 items-center gap-3 text-white no-underline md:gap-2.5"
+            className="flex shrink-0 items-center gap-3 text-[#111c16] no-underline md:gap-2.5"
           >
             <img
               src="/icon.svg?v=2"
               alt="Akhil T J"
               width={36}
               height={36}
-              className="h-9 w-9 rounded-lg md:h-7 md:w-7 md:rounded-[7px]"
+              className="h-9 w-9 rounded-lg border border-[#111c16]/10 md:h-7 md:w-7 md:rounded-[7px]"
             />
             <span className="text-lg font-bold tracking-[-0.02em] md:text-sm">Akhil T J</span>
           </Link>
@@ -106,8 +106,8 @@ export function SiteHeader() {
                   aria-current={active ? "page" : undefined}
                   className={`inline-flex h-8 items-center rounded-lg px-3 text-[13px] font-medium no-underline transition ${
                     active
-                      ? "bg-white/10 font-semibold text-white"
-                      : "text-zinc-400 hover:bg-white/[0.06] hover:text-white"
+                      ? "bg-[#14532d]/10 font-semibold text-[#14532d]"
+                      : "text-[#4b5e53] hover:bg-[#111c16]/[0.05] hover:text-[#111c16]"
                   }`}
                 >
                   {item.label}
@@ -120,7 +120,7 @@ export function SiteHeader() {
         <div className="flex shrink-0 items-center gap-2">
           <Link
             href="/portfolio"
-            className="hidden h-8 items-center rounded-full bg-[#d2ff00] px-3.5 text-xs font-semibold text-[#09090b] no-underline transition hover:bg-[#bef264] sm:inline-flex"
+            className="hidden h-8 items-center rounded-full bg-[#14532d] px-3.5 text-xs font-semibold text-[#faf7f2] no-underline transition hover:bg-[#0f3f22] sm:inline-flex"
           >
             View portfolio
           </Link>
@@ -131,7 +131,7 @@ export function SiteHeader() {
             aria-expanded={menuOpen}
             aria-controls="site-menu-drawer"
             aria-label="Open menu"
-            className="inline-flex h-11 items-center gap-2 rounded-full border border-white/20 bg-[#121215] px-4 text-sm font-semibold text-white transition hover:border-white/35 md:hidden"
+            className="inline-flex h-11 items-center gap-2 rounded-full border border-[#111c16]/15 bg-white px-4 text-sm font-semibold text-[#111c16] shadow-xs transition hover:border-[#14532d]/40 md:hidden"
           >
             <Menu size={18} aria-hidden="true" />
             <span>Menu</span>
@@ -157,22 +157,22 @@ export function SiteHeader() {
         className="mobile-nav-dialog pointer-events-auto md:hidden"
       >
         <div className="ml-auto flex h-full w-[min(20rem,86dvw)] justify-end">
-          <div className="mobile-nav-panel flex h-full w-full flex-col border-l border-white/10 bg-[#121215] text-left text-white shadow-2xl">
-            <div className="flex items-center justify-between border-b border-white/10 px-5 py-4">
-              <h2 className="text-base font-bold tracking-[-0.01em] text-white">Menu</h2>
+          <div className="mobile-nav-panel flex h-full w-full flex-col border-l border-[#111c16]/10 bg-[#faf7f2] text-left text-[#111c16] shadow-2xl">
+            <div className="flex items-center justify-between border-b border-[#111c16]/10 px-5 py-4">
+              <h2 className="text-base font-bold tracking-[-0.01em] text-[#111c16]">Menu</h2>
               <button
                 type="button"
                 autoFocus
                 onClick={() => closeDrawer()}
                 aria-label="Close menu"
-                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-white/15 bg-white/5 text-white"
+                className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-[#111c16]/15 bg-white text-[#111c16]"
               >
                 <X size={20} aria-hidden="true" />
               </button>
             </div>
 
             <nav aria-label="Mobile navigation" className="flex-1 overflow-y-auto px-5 py-4">
-              <ul className="divide-y divide-white/[0.08]">
+              <ul className="divide-y divide-[#111c16]/10">
                 {DRAWER_LINKS.map((item, idx) => {
                   const active = isLinkActive(item.href);
                   return (
@@ -186,11 +186,11 @@ export function SiteHeader() {
                         onClick={() => closeDrawer()}
                         aria-current={active ? "page" : undefined}
                         className={`flex min-h-[56px] items-center justify-between px-2 py-3 text-xl font-medium no-underline transition hover:translate-x-1 ${
-                          active ? "font-semibold text-[#d2ff00]" : "text-white"
+                          active ? "font-semibold text-[#14532d]" : "text-[#111c16]"
                         }`}
                       >
                         <span>{item.label}</span>
-                        <ChevronRight size={20} className="text-zinc-500" aria-hidden="true" />
+                        <ChevronRight size={20} className="text-[#4b5e53]" aria-hidden="true" />
                       </Link>
                     </li>
                   );

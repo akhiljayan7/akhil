@@ -277,7 +277,7 @@ export function AdminDashboardClient({
     });
     const json = (await res.json()) as { items?: PortfolioMediaItem[]; error?: string };
     if (!res.ok || !json.items) {
-      notify("error", json.error || "Unable to delete photo.");
+      notify("error", "Unable to delete photo.");
       return;
     }
     setMediaItems(json.items);
@@ -320,19 +320,19 @@ export function AdminDashboardClient({
       <header className="studio-card rounded-2xl p-5 sm:p-8">
         <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-wider text-[#d2ff00]">
+            <p className="text-xs font-semibold uppercase tracking-wider text-[#8a5e1a]">
               Admin Studio · {currentUser.role.replace("_", " ")}
             </p>
-            <h1 className="mt-1 text-2xl font-semibold text-white sm:text-3xl">
+            <h1 className="mt-1 text-2xl font-semibold text-[#111c16] sm:text-3xl">
               {currentUser.fullName || currentUser.email}
             </h1>
-            <p className="mt-1 text-sm text-[#a1a1aa]">{currentUser.email}</p>
+            <p className="mt-1 text-sm text-[#4b5e53]">{currentUser.email}</p>
           </div>
 
           <div className="flex flex-wrap items-center gap-3">
             <Link
               href="/"
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-4 text-sm font-medium text-white hover:border-white/30"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#111c16]/15 bg-[#faf7f2] px-4 text-sm font-medium text-[#111c16] hover:border-[#14532d]/45"
             >
               <span>View site</span>
               <ExternalLink size={14} aria-hidden="true" />
@@ -340,7 +340,7 @@ export function AdminDashboardClient({
             <button
               type="button"
               onClick={handleSignOut}
-              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-white/15 bg-[#09090b] px-4 text-sm font-medium text-[#d4d4d8] hover:border-red-400/50 hover:text-white"
+              className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[#111c16]/15 bg-white px-4 text-sm font-medium text-[#25362c] hover:border-red-600/40 hover:text-red-700"
             >
               <LogOut size={15} aria-hidden="true" />
               <span>Sign out</span>
@@ -348,22 +348,22 @@ export function AdminDashboardClient({
           </div>
         </div>
 
-        <dl className="mt-6 grid grid-cols-2 gap-3 border-t border-white/10 pt-5 sm:grid-cols-4">
-          <div className="rounded-xl border border-white/10 bg-[#09090b]/70 p-3.5">
-            <dt className="text-xs text-[#a1a1aa]">Published jobs</dt>
-            <dd className="mt-1 text-xl font-semibold text-[#d2ff00]">{publishedCount}</dd>
+        <dl className="mt-6 grid grid-cols-2 gap-3 border-t border-[#111c16]/10 pt-5 sm:grid-cols-4">
+          <div className="rounded-xl border border-[#111c16]/10 bg-[#faf7f2] p-3.5">
+            <dt className="text-xs text-[#4b5e53]">Published jobs</dt>
+            <dd className="mt-1 text-xl font-semibold text-[#14532d]">{publishedCount}</dd>
           </div>
-          <div className="rounded-xl border border-white/10 bg-[#09090b]/70 p-3.5">
-            <dt className="text-xs text-[#a1a1aa]">Total job records</dt>
-            <dd className="mt-1 text-xl font-semibold text-white">{vacancies.length}</dd>
+          <div className="rounded-xl border border-[#111c16]/10 bg-[#faf7f2] p-3.5">
+            <dt className="text-xs text-[#4b5e53]">Total job records</dt>
+            <dd className="mt-1 text-xl font-semibold text-[#111c16]">{vacancies.length}</dd>
           </div>
-          <div className="rounded-xl border border-white/10 bg-[#09090b]/70 p-3.5">
-            <dt className="text-xs text-[#a1a1aa]">Portfolio photos</dt>
-            <dd className="mt-1 text-xl font-semibold text-white">{mediaItems.length}</dd>
+          <div className="rounded-xl border border-[#111c16]/10 bg-[#faf7f2] p-3.5">
+            <dt className="text-xs text-[#4b5e53]">Portfolio photos</dt>
+            <dd className="mt-1 text-xl font-semibold text-[#111c16]">{mediaItems.length}</dd>
           </div>
-          <div className="rounded-xl border border-white/10 bg-[#09090b]/70 p-3.5">
-            <dt className="text-xs text-[#a1a1aa]">Recent audit events</dt>
-            <dd className="mt-1 text-xl font-semibold text-white">{logs.length}</dd>
+          <div className="rounded-xl border border-[#111c16]/10 bg-[#faf7f2] p-3.5">
+            <dt className="text-xs text-[#4b5e53]">Recent audit events</dt>
+            <dd className="mt-1 text-xl font-semibold text-[#111c16]">{logs.length}</dd>
           </div>
         </dl>
       </header>
@@ -388,8 +388,8 @@ export function AdminDashboardClient({
               onClick={() => setActiveTab(id)}
               className={`inline-flex min-h-11 items-center gap-2 rounded-full px-4 text-sm font-medium transition-colors ${
                 active
-                  ? "bg-[#d2ff00] font-semibold text-[#09090b]"
-                  : "border border-white/15 bg-[#121215] text-[#d4d4d8] hover:border-white/30 hover:text-white"
+                  ? "bg-[#14532d] font-semibold text-[#faf7f2]"
+                  : "border border-[#111c16]/15 bg-white text-[#25362c] hover:border-[#14532d]/45 hover:text-[#14532d]"
               }`}
             >
               <Icon size={16} aria-hidden="true" />
@@ -404,8 +404,8 @@ export function AdminDashboardClient({
           role="status"
           className={`mt-5 rounded-xl border p-4 text-sm ${
             statusBanner.kind === "ok"
-              ? "border-[#d2ff00]/40 bg-[#d2ff00]/10 text-[#e8ff80]"
-              : "border-red-500/40 bg-red-500/10 text-red-200"
+              ? "border-[#14532d]/30 bg-[#14532d]/10 text-[#14532d]"
+              : "border-red-600/30 bg-red-50 text-red-900"
           }`}
         >
           {statusBanner.text}
@@ -417,14 +417,14 @@ export function AdminDashboardClient({
         <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
           <form onSubmit={handleSaveJob} className="studio-card space-y-4 rounded-2xl p-6 lg:col-span-5">
             <div className="flex items-center justify-between">
-              <h2 className="text-lg font-semibold text-white">
+              <h2 className="text-lg font-semibold text-[#111c16]">
                 {editingJobId ? "Edit job listing" : "Post a job listing"}
               </h2>
               {editingJobId && (
                 <button
                   type="button"
                   onClick={resetJobForm}
-                  className="text-xs font-medium text-[#d2ff00] hover:underline"
+                  className="text-xs font-semibold text-[#14532d] hover:underline"
                 >
                   Cancel edit
                 </button>
@@ -432,7 +432,7 @@ export function AdminDashboardClient({
             </div>
 
             <div>
-              <label htmlFor="job-title" className="block text-xs font-medium text-[#a1a1aa]">
+              <label htmlFor="job-title" className="block text-xs font-medium text-[#4b5e53]">
                 Role title *
               </label>
               <input
@@ -441,12 +441,12 @@ export function AdminDashboardClient({
                 value={jobTitle}
                 onChange={(e) => setJobTitle(e.target.value)}
                 placeholder="e.g. Assistant Conservator (Paintings)"
-                className="mt-1.5 h-11 w-full rounded-xl border border-white/15 bg-[#09090b] px-3.5 text-sm text-white"
+                className="mt-1.5 h-11 w-full rounded-xl border border-[#111c16]/15 bg-[#faf7f2] px-3.5 text-sm text-[#111c16]"
               />
             </div>
 
             <div>
-              <label htmlFor="job-org" className="block text-xs font-medium text-[#a1a1aa]">
+              <label htmlFor="job-org" className="block text-xs font-medium text-[#4b5e53]">
                 Museum / Institution *
               </label>
               <input
@@ -455,13 +455,13 @@ export function AdminDashboardClient({
                 value={jobOrganisation}
                 onChange={(e) => setJobOrganisation(e.target.value)}
                 placeholder="e.g. National Museum, New Delhi"
-                className="mt-1.5 h-11 w-full rounded-xl border border-white/15 bg-[#09090b] px-3.5 text-sm text-white"
+                className="mt-1.5 h-11 w-full rounded-xl border border-[#111c16]/15 bg-[#faf7f2] px-3.5 text-sm text-[#111c16]"
               />
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
-                <label htmlFor="job-cat" className="block text-xs font-medium text-[#a1a1aa]">
+                <label htmlFor="job-cat" className="block text-xs font-medium text-[#4b5e53]">
                   Category *
                 </label>
                 <select
@@ -469,7 +469,7 @@ export function AdminDashboardClient({
                   required
                   value={jobCategoryId}
                   onChange={(e) => setJobCategoryId(e.target.value)}
-                  className="mt-1.5 h-11 w-full rounded-xl border border-white/15 bg-[#09090b] px-3 text-sm text-white"
+                  className="mt-1.5 h-11 w-full rounded-xl border border-[#111c16]/15 bg-[#faf7f2] px-3 text-sm text-[#111c16]"
                 >
                   {initialCategories.map((cat) => (
                     <option key={cat.id} value={cat.id}>
@@ -480,14 +480,14 @@ export function AdminDashboardClient({
               </div>
 
               <div>
-                <label htmlFor="job-type" className="block text-xs font-medium text-[#a1a1aa]">
+                <label htmlFor="job-type" className="block text-xs font-medium text-[#4b5e53]">
                   Opportunity type
                 </label>
                 <select
                   id="job-type"
                   value={jobType}
                   onChange={(e) => setJobType(e.target.value as VacancyRow["opportunity_type"])}
-                  className="mt-1.5 h-11 w-full rounded-xl border border-white/15 bg-[#09090b] px-3 text-sm text-white"
+                  className="mt-1.5 h-11 w-full rounded-xl border border-[#111c16]/15 bg-[#faf7f2] px-3 text-sm text-[#111c16]"
                 >
                   <option value="job">Job</option>
                   <option value="internship">Internship</option>
@@ -502,7 +502,7 @@ export function AdminDashboardClient({
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
-                <label htmlFor="job-country" className="block text-xs font-medium text-[#a1a1aa]">
+                <label htmlFor="job-country" className="block text-xs font-medium text-[#4b5e53]">
                   Country *
                 </label>
                 <input
@@ -510,12 +510,12 @@ export function AdminDashboardClient({
                   required
                   value={jobCountry}
                   onChange={(e) => setJobCountry(e.target.value)}
-                  className="mt-1.5 h-11 w-full rounded-xl border border-white/15 bg-[#09090b] px-3.5 text-sm text-white"
+                  className="mt-1.5 h-11 w-full rounded-xl border border-[#111c16]/15 bg-[#faf7f2] px-3.5 text-sm text-[#111c16]"
                 />
               </div>
 
               <div>
-                <label htmlFor="job-city" className="block text-xs font-medium text-[#a1a1aa]">
+                <label htmlFor="job-city" className="block text-xs font-medium text-[#4b5e53]">
                   City
                 </label>
                 <input
@@ -523,21 +523,21 @@ export function AdminDashboardClient({
                   value={jobCity}
                   onChange={(e) => setJobCity(e.target.value)}
                   placeholder="Optional"
-                  className="mt-1.5 h-11 w-full rounded-xl border border-white/15 bg-[#09090b] px-3.5 text-sm text-white"
+                  className="mt-1.5 h-11 w-full rounded-xl border border-[#111c16]/15 bg-[#faf7f2] px-3.5 text-sm text-[#111c16]"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div>
-                <label htmlFor="job-mode" className="block text-xs font-medium text-[#a1a1aa]">
+                <label htmlFor="job-mode" className="block text-xs font-medium text-[#4b5e53]">
                   Workplace
                 </label>
                 <select
                   id="job-mode"
                   value={jobWorkplace}
                   onChange={(e) => setJobWorkplace(e.target.value as VacancyRow["workplace_type"])}
-                  className="mt-1.5 h-11 w-full rounded-xl border border-white/15 bg-[#09090b] px-3 text-sm text-white"
+                  className="mt-1.5 h-11 w-full rounded-xl border border-[#111c16]/15 bg-[#faf7f2] px-3 text-sm text-[#111c16]"
                 >
                   <option value="onsite">On-site</option>
                   <option value="hybrid">Hybrid</option>
@@ -546,7 +546,7 @@ export function AdminDashboardClient({
               </div>
 
               <div>
-                <label htmlFor="job-salary" className="block text-xs font-medium text-[#a1a1aa]">
+                <label htmlFor="job-salary" className="block text-xs font-medium text-[#4b5e53]">
                   Salary / Stipend
                 </label>
                 <input
@@ -554,14 +554,14 @@ export function AdminDashboardClient({
                   value={jobSalary}
                   onChange={(e) => setJobSalary(e.target.value)}
                   placeholder="Optional"
-                  className="mt-1.5 h-11 w-full rounded-xl border border-white/15 bg-[#09090b] px-3.5 text-sm text-white"
+                  className="mt-1.5 h-11 w-full rounded-xl border border-[#111c16]/15 bg-[#faf7f2] px-3.5 text-sm text-[#111c16]"
                 />
               </div>
             </div>
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 sm:items-end">
               <div>
-                <label htmlFor="job-deadline" className="block text-xs font-medium text-[#a1a1aa]">
+                <label htmlFor="job-deadline" className="block text-xs font-medium text-[#4b5e53]">
                   Deadline
                 </label>
                 <input
@@ -570,22 +570,22 @@ export function AdminDashboardClient({
                   disabled={jobRolling}
                   value={jobDeadline}
                   onChange={(e) => setJobDeadline(e.target.value)}
-                  className="mt-1.5 h-11 w-full rounded-xl border border-white/15 bg-[#09090b] px-3 text-sm text-white disabled:opacity-40"
+                  className="mt-1.5 h-11 w-full rounded-xl border border-[#111c16]/15 bg-[#faf7f2] px-3 text-sm text-[#111c16] disabled:opacity-40"
                 />
               </div>
-              <label className="flex h-11 items-center gap-2.5 text-sm text-[#d4d4d8]">
+              <label className="flex h-11 items-center gap-2.5 text-sm text-[#25362c]">
                 <input
                   type="checkbox"
                   checked={jobRolling}
                   onChange={(e) => setJobRolling(e.target.checked)}
-                  className="h-4 w-4 accent-[#d2ff00]"
+                  className="h-4 w-4 accent-[#14532d]"
                 />
                 <span>Rolling deadline</span>
               </label>
             </div>
 
             <div>
-              <label htmlFor="job-url" className="block text-xs font-medium text-[#a1a1aa]">
+              <label htmlFor="job-url" className="block text-xs font-medium text-[#4b5e53]">
                 Official application URL *
               </label>
               <input
@@ -595,12 +595,12 @@ export function AdminDashboardClient({
                 value={jobUrl}
                 onChange={(e) => setJobUrl(e.target.value)}
                 placeholder="https://..."
-                className="mt-1.5 h-11 w-full rounded-xl border border-white/15 bg-[#09090b] px-3.5 text-sm text-white"
+                className="mt-1.5 h-11 w-full rounded-xl border border-[#111c16]/15 bg-[#faf7f2] px-3.5 text-sm text-[#111c16]"
               />
             </div>
 
             <div>
-              <label htmlFor="job-summary" className="block text-xs font-medium text-[#a1a1aa]">
+              <label htmlFor="job-summary" className="block text-xs font-medium text-[#4b5e53]">
                 Short summary *
               </label>
               <textarea
@@ -610,19 +610,19 @@ export function AdminDashboardClient({
                 value={jobSummary}
                 onChange={(e) => setJobSummary(e.target.value)}
                 placeholder="Brief factual summary of the opportunity and eligibility."
-                className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#09090b] p-3 text-sm text-white"
+                className="mt-1.5 w-full rounded-xl border border-[#111c16]/15 bg-[#faf7f2] p-3 text-sm text-[#111c16]"
               />
             </div>
 
             <div>
-              <label htmlFor="job-status" className="block text-xs font-medium text-[#a1a1aa]">
+              <label htmlFor="job-status" className="block text-xs font-medium text-[#4b5e53]">
                 Visibility status
               </label>
               <select
                 id="job-status"
                 value={jobStatus}
                 onChange={(e) => setJobStatus(e.target.value as VacancyRow["status"])}
-                className="mt-1.5 h-11 w-full rounded-xl border border-white/15 bg-[#09090b] px-3 text-sm text-white"
+                className="mt-1.5 h-11 w-full rounded-xl border border-[#111c16]/15 bg-[#faf7f2] px-3 text-sm text-[#111c16]"
               >
                 <option value="published">Published (live on /jobs)</option>
                 <option value="draft">Draft (hidden)</option>
@@ -633,18 +633,18 @@ export function AdminDashboardClient({
             <button
               type="submit"
               disabled={savingJob}
-              className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#d2ff00] px-5 text-sm font-semibold text-[#09090b] hover:bg-[#dcff33] disabled:opacity-50"
+              className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#14532d] px-5 text-sm font-semibold text-[#faf7f2] hover:bg-[#0f3f22] disabled:opacity-50"
             >
               {savingJob ? "Saving..." : editingJobId ? "Update job listing" : "Publish job listing"}
             </button>
           </form>
 
           <div className="space-y-3 lg:col-span-7">
-            <h2 className="text-lg font-semibold text-white">
+            <h2 className="text-lg font-semibold text-[#111c16]">
               Posted vacancies ({vacancies.length})
             </h2>
             {vacancies.length === 0 ? (
-              <div className="studio-card rounded-2xl p-6 text-sm text-[#a1a1aa]">
+              <div className="studio-card rounded-2xl p-6 text-sm text-[#4b5e53]">
                 No custom vacancies posted yet. Use the form on the left to add one — your 12 official career portals remain live on /jobs automatically.
               </div>
             ) : (
@@ -656,28 +656,28 @@ export function AdminDashboardClient({
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2 text-xs">
                       <span
-                        className={`rounded-full px-2.5 py-0.5 font-medium ${
+                        className={`rounded-full px-2.5 py-0.5 font-semibold ${
                           item.status === "published"
-                            ? "bg-[#d2ff00]/15 text-[#d2ff00]"
-                            : "bg-white/10 text-[#a1a1aa]"
+                            ? "bg-[#14532d]/12 text-[#14532d]"
+                            : "bg-[#f3efe6] text-[#4b5e53]"
                         }`}
                       >
                         {item.status}
                       </span>
-                      <span className="text-[#a1a1aa]">
+                      <span className="text-[#4b5e53]">
                         {item.city ? `${item.city}, ` : ""}
                         {item.country}
                       </span>
                     </div>
-                    <h3 className="mt-1.5 text-base font-semibold text-white">{item.title}</h3>
-                    <p className="text-xs text-[#a1a1aa]">{item.institution_name_override}</p>
+                    <h3 className="mt-1.5 text-base font-semibold text-[#111c16]">{item.title}</h3>
+                    <p className="text-xs text-[#4b5e53]">{item.institution_name_override}</p>
                   </div>
 
                   <div className="flex shrink-0 items-center gap-2">
                     <button
                       type="button"
                       onClick={() => startEditJob(item)}
-                      className="inline-flex h-10 items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3.5 text-xs font-medium text-white hover:border-white/30"
+                      className="inline-flex h-10 items-center gap-1.5 rounded-full border border-[#111c16]/15 bg-[#faf7f2] px-3.5 text-xs font-medium text-[#111c16] hover:border-[#14532d]/45"
                     >
                       <Pencil size={13} aria-hidden="true" />
                       <span>Edit</span>
@@ -686,7 +686,7 @@ export function AdminDashboardClient({
                       type="button"
                       onClick={() => handleDeleteJob(item.id)}
                       aria-label={`Delete ${item.title}`}
-                      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#09090b] text-red-300 hover:border-red-400/50"
+                      className="inline-flex h-10 w-10 items-center justify-center rounded-full border border-[#111c16]/15 bg-white text-red-700 hover:border-red-600/40"
                     >
                       <Trash2 size={14} aria-hidden="true" />
                     </button>
@@ -702,17 +702,17 @@ export function AdminDashboardClient({
       {activeTab === "photos" && (
         <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
           <form onSubmit={handleSavePhoto} className="studio-card space-y-4 rounded-2xl p-6 lg:col-span-5">
-            <h2 className="text-lg font-semibold text-white">Add portfolio photograph</h2>
+            <h2 className="text-lg font-semibold text-[#111c16]">Add portfolio photograph</h2>
 
             <div>
-              <label htmlFor="photo-section" className="block text-xs font-medium text-[#a1a1aa]">
+              <label htmlFor="photo-section" className="block text-xs font-medium text-[#4b5e53]">
                 Portfolio section
               </label>
               <select
                 id="photo-section"
                 value={photoSection}
                 onChange={(e) => setPhotoSection(e.target.value as PortfolioMediaSection)}
-                className="mt-1.5 h-11 w-full rounded-xl border border-white/15 bg-[#09090b] px-3 text-sm text-white"
+                className="mt-1.5 h-11 w-full rounded-xl border border-[#111c16]/15 bg-[#faf7f2] px-3 text-sm text-[#111c16]"
               >
                 <option value="photography">Field Photography</option>
                 <option value="exhibitions">Exhibitions</option>
@@ -722,7 +722,7 @@ export function AdminDashboardClient({
             </div>
 
             <div>
-              <label htmlFor="photo-title" className="block text-xs font-medium text-[#a1a1aa]">
+              <label htmlFor="photo-title" className="block text-xs font-medium text-[#4b5e53]">
                 Title *
               </label>
               <input
@@ -731,12 +731,12 @@ export function AdminDashboardClient({
                 value={photoTitle}
                 onChange={(e) => setPhotoTitle(e.target.value)}
                 placeholder="e.g. Gallery installation at SSUS"
-                className="mt-1.5 h-11 w-full rounded-xl border border-white/15 bg-[#09090b] px-3.5 text-sm text-white"
+                className="mt-1.5 h-11 w-full rounded-xl border border-[#111c16]/15 bg-[#faf7f2] px-3.5 text-sm text-[#111c16]"
               />
             </div>
 
             <div>
-              <label htmlFor="photo-location" className="block text-xs font-medium text-[#a1a1aa]">
+              <label htmlFor="photo-location" className="block text-xs font-medium text-[#4b5e53]">
                 Place / Year
               </label>
               <input
@@ -744,12 +744,12 @@ export function AdminDashboardClient({
                 value={photoLocation}
                 onChange={(e) => setPhotoLocation(e.target.value)}
                 placeholder="e.g. Kalady, Kerala · 2025"
-                className="mt-1.5 h-11 w-full rounded-xl border border-white/15 bg-[#09090b] px-3.5 text-sm text-white"
+                className="mt-1.5 h-11 w-full rounded-xl border border-[#111c16]/15 bg-[#faf7f2] px-3.5 text-sm text-[#111c16]"
               />
             </div>
 
             <div>
-              <label htmlFor="photo-caption" className="block text-xs font-medium text-[#a1a1aa]">
+              <label htmlFor="photo-caption" className="block text-xs font-medium text-[#4b5e53]">
                 Caption
               </label>
               <textarea
@@ -757,16 +757,16 @@ export function AdminDashboardClient({
                 rows={2}
                 value={photoCaption}
                 onChange={(e) => setPhotoCaption(e.target.value)}
-                className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#09090b] p-3 text-sm text-white"
+                className="mt-1.5 w-full rounded-xl border border-[#111c16]/15 bg-[#faf7f2] p-3 text-sm text-[#111c16]"
               />
             </div>
 
             <div>
-              <label className="block text-xs font-medium text-[#a1a1aa]">
+              <label className="block text-xs font-medium text-[#4b5e53]">
                 Upload image or paste URL *
               </label>
               <div className="mt-1.5 flex items-center gap-2">
-                <label className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-4 text-xs font-medium text-white hover:border-white/30">
+                <label className="inline-flex h-11 cursor-pointer items-center gap-2 rounded-xl border border-[#14532d]/30 bg-[#f3efe6] px-4 text-xs font-semibold text-[#14532d] hover:border-[#14532d]">
                   <Upload size={14} aria-hidden="true" />
                   <span>{uploadingField === "photo" ? "Uploading..." : "Choose image"}</span>
                   <input
@@ -786,25 +786,25 @@ export function AdminDashboardClient({
                 value={photoUrl}
                 onChange={(e) => setPhotoUrl(e.target.value)}
                 placeholder="https://... (auto-filled after upload)"
-                className="mt-2 h-11 w-full rounded-xl border border-white/15 bg-[#09090b] px-3.5 text-sm text-white"
+                className="mt-2 h-11 w-full rounded-xl border border-[#111c16]/15 bg-[#faf7f2] px-3.5 text-sm text-[#111c16]"
               />
             </div>
 
             <button
               type="submit"
               disabled={savingPhoto || !photoUrl}
-              className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#d2ff00] px-5 text-sm font-semibold text-[#09090b] hover:bg-[#dcff33] disabled:opacity-50"
+              className="inline-flex min-h-12 w-full items-center justify-center rounded-full bg-[#14532d] px-5 text-sm font-semibold text-[#faf7f2] hover:bg-[#0f3f22] disabled:opacity-50"
             >
               {savingPhoto ? "Saving..." : "Add photo to /portfolio"}
             </button>
           </form>
 
           <div className="space-y-4 lg:col-span-7">
-            <h2 className="text-lg font-semibold text-white">
+            <h2 className="text-lg font-semibold text-[#111c16]">
               Uploaded photos ({mediaItems.length})
             </h2>
             {mediaItems.length === 0 ? (
-              <div className="studio-card rounded-2xl p-6 text-sm text-[#a1a1aa]">
+              <div className="studio-card rounded-2xl p-6 text-sm text-[#4b5e53]">
                 No photos uploaded yet. Upload your exhibition, conservation, or fieldwork photos on the left to show a gallery section on /portfolio.
               </div>
             ) : (
@@ -819,17 +819,17 @@ export function AdminDashboardClient({
                     <div className="p-4">
                       <div className="flex items-start justify-between gap-2">
                         <div>
-                          <p className="text-xs font-medium text-[#d2ff00]">{item.section}</p>
-                          <h3 className="mt-0.5 text-sm font-semibold text-white">{item.title}</h3>
+                          <p className="text-xs font-semibold text-[#8a5e1a]">{item.section}</p>
+                          <h3 className="mt-0.5 text-sm font-semibold text-[#111c16]">{item.title}</h3>
                           {item.location && (
-                            <p className="text-xs text-[#a1a1aa]">{item.location}</p>
+                            <p className="text-xs text-[#4b5e53]">{item.location}</p>
                           )}
                         </div>
                         <button
                           type="button"
                           onClick={() => handleDeletePhoto(item.id)}
                           aria-label={`Remove ${item.title}`}
-                          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/15 bg-[#09090b] text-red-300 hover:border-red-400/50"
+                          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-[#111c16]/15 bg-white text-red-700 hover:border-red-600/40"
                         >
                           <Trash2 size={14} aria-hidden="true" />
                         </button>
@@ -847,15 +847,15 @@ export function AdminDashboardClient({
       {activeTab === "studio" && (
         <form onSubmit={handleSaveStudio} className="studio-card mt-6 space-y-6 rounded-2xl p-6 sm:p-8">
           <div>
-            <h2 className="text-lg font-semibold text-white">Homepage copy &amp; section visibility</h2>
-            <p className="mt-1 text-sm text-[#a1a1aa]">
+            <h2 className="text-lg font-semibold text-[#111c16]">Homepage copy &amp; section visibility</h2>
+            <p className="mt-1 text-sm text-[#4b5e53]">
               Update your homepage introduction or toggle video/audio showcase blocks.
             </p>
           </div>
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div>
-              <label htmlFor="studio-title" className="block text-xs font-medium text-[#a1a1aa]">
+              <label htmlFor="studio-title" className="block text-xs font-medium text-[#4b5e53]">
                 Hero heading
               </label>
               <input
@@ -863,12 +863,12 @@ export function AdminDashboardClient({
                 required
                 value={studio.heroTitle}
                 onChange={(e) => setStudio((p) => ({ ...p, heroTitle: e.target.value }))}
-                className="mt-1.5 h-11 w-full rounded-xl border border-white/15 bg-[#09090b] px-3.5 text-sm text-white"
+                className="mt-1.5 h-11 w-full rounded-xl border border-[#111c16]/15 bg-[#faf7f2] px-3.5 text-sm text-[#111c16]"
               />
             </div>
 
             <div>
-              <label htmlFor="studio-subtitle" className="block text-xs font-medium text-[#a1a1aa]">
+              <label htmlFor="studio-subtitle" className="block text-xs font-medium text-[#4b5e53]">
                 Hero role line
               </label>
               <input
@@ -876,13 +876,13 @@ export function AdminDashboardClient({
                 required
                 value={studio.heroSubtitle}
                 onChange={(e) => setStudio((p) => ({ ...p, heroSubtitle: e.target.value }))}
-                className="mt-1.5 h-11 w-full rounded-xl border border-white/15 bg-[#09090b] px-3.5 text-sm text-white"
+                className="mt-1.5 h-11 w-full rounded-xl border border-[#111c16]/15 bg-[#faf7f2] px-3.5 text-sm text-[#111c16]"
               />
             </div>
           </div>
 
           <div>
-            <label htmlFor="studio-desc" className="block text-xs font-medium text-[#a1a1aa]">
+            <label htmlFor="studio-desc" className="block text-xs font-medium text-[#4b5e53]">
               Homepage summary paragraph
             </label>
             <textarea
@@ -891,11 +891,11 @@ export function AdminDashboardClient({
               required
               value={studio.heroDescription}
               onChange={(e) => setStudio((p) => ({ ...p, heroDescription: e.target.value }))}
-              className="mt-1.5 w-full rounded-xl border border-white/15 bg-[#09090b] p-3 text-sm text-white"
+              className="mt-1.5 w-full rounded-xl border border-[#111c16]/15 bg-[#faf7f2] p-3 text-sm text-[#111c16]"
             />
           </div>
 
-          <div className="grid grid-cols-1 gap-3 border-t border-white/10 pt-5 sm:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 border-t border-[#111c16]/10 pt-5 sm:grid-cols-3">
             {(
               [
                 { key: "showPortfolioSection", label: "Show Selected Work" },
@@ -907,31 +907,31 @@ export function AdminDashboardClient({
             ).map(({ key, label }) => (
               <label
                 key={key}
-                className="flex items-center gap-2.5 rounded-xl border border-white/10 bg-[#09090b]/70 p-3.5 text-sm text-[#d4d4d8]"
+                className="flex items-center gap-2.5 rounded-xl border border-[#111c16]/10 bg-[#faf7f2] p-3.5 text-sm text-[#25362c]"
               >
                 <input
                   type="checkbox"
                   checked={studio[key]}
                   onChange={(e) => setStudio((p) => ({ ...p, [key]: e.target.checked }))}
-                  className="h-4 w-4 accent-[#d2ff00]"
+                  className="h-4 w-4 accent-[#14532d]"
                 />
                 <span>{label}</span>
               </label>
             ))}
           </div>
 
-          <div className="grid grid-cols-1 gap-6 border-t border-white/10 pt-5 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-6 border-t border-[#111c16]/10 pt-5 lg:grid-cols-2">
             {/* Featured Video */}
-            <div className="space-y-3 rounded-xl border border-white/10 bg-[#09090b]/60 p-4">
-              <h3 className="text-sm font-semibold text-white">Featured video (YouTube or MP4)</h3>
+            <div className="space-y-3 rounded-xl border border-[#111c16]/10 bg-[#faf7f2] p-4">
+              <h3 className="text-sm font-semibold text-[#111c16]">Featured video (YouTube or MP4)</h3>
               <input
                 placeholder="Video title"
                 value={studio.featuredVideoTitle}
                 onChange={(e) => setStudio((p) => ({ ...p, featuredVideoTitle: e.target.value }))}
-                className="h-11 w-full rounded-xl border border-white/15 bg-[#121215] px-3.5 text-sm text-white"
+                className="h-11 w-full rounded-xl border border-[#111c16]/15 bg-white px-3.5 text-sm text-[#111c16]"
               />
               <div className="flex flex-wrap items-center gap-2">
-                <label className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-3.5 text-xs font-medium text-white">
+                <label className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl border border-[#14532d]/30 bg-white px-3.5 text-xs font-semibold text-[#14532d]">
                   <Upload size={14} aria-hidden="true" />
                   <span>{uploadingField === "video" ? "Uploading..." : "Upload MP4/WebM"}</span>
                   <input
@@ -949,7 +949,7 @@ export function AdminDashboardClient({
                 placeholder="YouTube URL or uploaded MP4 URL"
                 value={studio.featuredVideoUrl}
                 onChange={(e) => setStudio((p) => ({ ...p, featuredVideoUrl: e.target.value }))}
-                className="h-11 w-full rounded-xl border border-white/15 bg-[#121215] px-3.5 text-sm text-white"
+                className="h-11 w-full rounded-xl border border-[#111c16]/15 bg-white px-3.5 text-sm text-[#111c16]"
               />
               <input
                 placeholder="Poster / thumbnail URL (optional)"
@@ -957,21 +957,21 @@ export function AdminDashboardClient({
                 onChange={(e) =>
                   setStudio((p) => ({ ...p, featuredVideoThumbnail: e.target.value }))
                 }
-                className="h-11 w-full rounded-xl border border-white/15 bg-[#121215] px-3.5 text-sm text-white"
+                className="h-11 w-full rounded-xl border border-[#111c16]/15 bg-white px-3.5 text-sm text-[#111c16]"
               />
             </div>
 
             {/* Featured Audio */}
-            <div className="space-y-3 rounded-xl border border-white/10 bg-[#09090b]/60 p-4">
-              <h3 className="text-sm font-semibold text-white">Featured audio track (MP3 / OGG)</h3>
+            <div className="space-y-3 rounded-xl border border-[#111c16]/10 bg-[#faf7f2] p-4">
+              <h3 className="text-sm font-semibold text-[#111c16]">Featured audio track (MP3 / OGG)</h3>
               <input
                 placeholder="Audio track title"
                 value={studio.featuredAudioTitle}
                 onChange={(e) => setStudio((p) => ({ ...p, featuredAudioTitle: e.target.value }))}
-                className="h-11 w-full rounded-xl border border-white/15 bg-[#121215] px-3.5 text-sm text-white"
+                className="h-11 w-full rounded-xl border border-[#111c16]/15 bg-white px-3.5 text-sm text-[#111c16]"
               />
               <div className="flex flex-wrap items-center gap-2">
-                <label className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl border border-white/15 bg-white/[0.05] px-3.5 text-xs font-medium text-white">
+                <label className="inline-flex h-10 cursor-pointer items-center gap-2 rounded-xl border border-[#14532d]/30 bg-white px-3.5 text-xs font-semibold text-[#14532d]">
                   <Upload size={14} aria-hidden="true" />
                   <span>{uploadingField === "audio" ? "Uploading..." : "Upload MP3/WAV/OGG"}</span>
                   <input
@@ -989,13 +989,13 @@ export function AdminDashboardClient({
                 placeholder="Audio URL (uploaded or licensed audio URL)"
                 value={studio.featuredAudioUrl}
                 onChange={(e) => setStudio((p) => ({ ...p, featuredAudioUrl: e.target.value }))}
-                className="h-11 w-full rounded-xl border border-white/15 bg-[#121215] px-3.5 text-sm text-white"
+                className="h-11 w-full rounded-xl border border-[#111c16]/15 bg-white px-3.5 text-sm text-[#111c16]"
               />
               <input
                 placeholder="Credit / license attribution"
                 value={studio.featuredAudioLicense}
                 onChange={(e) => setStudio((p) => ({ ...p, featuredAudioLicense: e.target.value }))}
-                className="h-11 w-full rounded-xl border border-white/15 bg-[#121215] px-3.5 text-sm text-white"
+                className="h-11 w-full rounded-xl border border-[#111c16]/15 bg-white px-3.5 text-sm text-[#111c16]"
               />
             </div>
           </div>
@@ -1003,7 +1003,7 @@ export function AdminDashboardClient({
           <button
             type="submit"
             disabled={savingStudio}
-            className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#d2ff00] px-7 text-sm font-semibold text-[#09090b] hover:bg-[#dcff33] disabled:opacity-50"
+            className="inline-flex min-h-12 items-center justify-center rounded-full bg-[#14532d] px-7 text-sm font-semibold text-[#faf7f2] hover:bg-[#0f3f22] disabled:opacity-50"
           >
             {savingStudio ? "Saving studio settings..." : "Save studio settings"}
           </button>
@@ -1013,30 +1013,30 @@ export function AdminDashboardClient({
       {/* TAB 4: AUDIT LOG */}
       {activeTab === "logs" && (
         <div className="studio-card mt-6 overflow-x-auto rounded-2xl p-6">
-          <h2 className="text-lg font-semibold text-white">Recent admin activity</h2>
+          <h2 className="text-lg font-semibold text-[#111c16]">Recent admin activity</h2>
           <table className="mt-4 w-full text-left text-sm">
             <thead>
-              <tr className="border-b border-white/10 text-xs uppercase text-[#a1a1aa]">
+              <tr className="border-b border-[#111c16]/10 text-xs uppercase text-[#4b5e53]">
                 <th className="py-2 pr-4">Action</th>
                 <th className="py-2 pr-4">Entity</th>
                 <th className="py-2 pr-4">Actor</th>
                 <th className="py-2">Time (UTC)</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-white/[0.06] text-[#d4d4d8]">
+            <tbody className="divide-y divide-[#111c16]/[0.08] text-[#25362c]">
               {logs.length === 0 ? (
                 <tr>
-                  <td colSpan={4} className="py-4 text-[#a1a1aa]">
+                  <td colSpan={4} className="py-4 text-[#4b5e53]">
                     No admin actions recorded yet.
                   </td>
                 </tr>
               ) : (
                 logs.map((entry) => (
                   <tr key={entry.id}>
-                    <td className="py-2.5 pr-4 font-medium text-[#d2ff00]">{entry.action}</td>
+                    <td className="py-2.5 pr-4 font-semibold text-[#14532d]">{entry.action}</td>
                     <td className="py-2.5 pr-4">{entry.entity_type}</td>
                     <td className="py-2.5 pr-4">{entry.actor_email ?? "—"}</td>
-                    <td className="py-2.5 text-xs text-[#a1a1aa]">
+                    <td className="py-2.5 text-xs text-[#4b5e53]">
                       {entry.created_at.slice(0, 19).replace("T", " ")}
                     </td>
                   </tr>
