@@ -416,14 +416,14 @@ export function JobsDirectoryClient({
               <button
                 type="button"
                 onClick={handleResetFilters}
-                className="rounded-[10px] border border-black/15 bg-white px-4 py-2 text-xs font-medium text-black hover:border-black"
+                className="rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-stone)] px-4 py-2 text-xs font-medium text-[var(--text-ink)] hover:border-[var(--text-muted)]"
               >
                 Clear filters
               </button>
               <button
                 type="submit"
                 disabled={loading}
-                className="inline-flex items-center rounded-[10px] bg-black px-5 py-2 text-xs font-medium text-white transition hover:bg-black/80 disabled:opacity-60"
+                className="heritage-accent-pill inline-flex items-center rounded-[10px] px-5 py-2 text-xs font-semibold transition hover:opacity-90 disabled:opacity-60"
               >
                 <span>{loading ? "Searching..." : "Apply filters"}</span>
               </button>
@@ -508,12 +508,12 @@ export function JobsDirectoryClient({
       ) : (
         <div className="colourful-card rounded-[16px] px-6 py-10 text-left sm:px-10 sm:py-12">
           <div className="max-w-[70ch] space-y-4">
-            <h2 className="gallery-h2 text-black">
+            <h2 className="gallery-h2 text-[var(--text-ink)]">
               {activeChips.length > 0
                 ? "No jobs match these filters"
                 : "No open jobs are listed right now"}
             </h2>
-            <p className="text-sm leading-relaxed text-[#475569]">
+            <p className="text-sm leading-relaxed text-[var(--text-muted)]">
               {activeChips.length > 0
                 ? "No jobs match these filters. Clear filters to see all listings."
                 : "There are currently no published open jobs. Check back later, set up job alerts, or submit a listing on the Submit a job page."}
@@ -523,26 +523,26 @@ export function JobsDirectoryClient({
                 <button
                   type="button"
                   onClick={handleResetFilters}
-                  className="inline-flex min-h-[40px] items-center justify-center rounded-[10px] bg-black px-5 py-2 text-xs font-medium text-white transition hover:bg-black/80"
+                  className="heritage-accent-pill inline-flex min-h-[40px] items-center justify-center rounded-[10px] px-5 py-2 text-xs font-semibold transition hover:opacity-90"
                 >
                   Clear filters
                 </button>
               ) : null}
               <Link
                 href={ROUTES.employers}
-                className="inline-flex min-h-[40px] items-center justify-center rounded-[10px] border border-black/15 bg-white px-5 py-2 text-xs font-medium text-black no-underline transition hover:border-black"
+                className="inline-flex min-h-[40px] items-center justify-center rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-stone)] px-5 py-2 text-xs font-medium text-[var(--text-ink)] no-underline transition hover:border-[var(--text-muted)]"
               >
                 Submit a job
               </Link>
               <Link
                 href={ROUTES.careersAccount}
-                className="inline-flex min-h-[40px] items-center justify-center rounded-[10px] border border-black/15 bg-white px-5 py-2 text-xs font-medium text-black no-underline transition hover:border-black"
+                className="inline-flex min-h-[40px] items-center justify-center rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-stone)] px-5 py-2 text-xs font-medium text-[var(--text-ink)] no-underline transition hover:border-[var(--text-muted)]"
               >
                 Job alerts
               </Link>
               <Link
                 href={ROUTES.resources}
-                className="text-xs font-medium text-black underline underline-offset-4"
+                className="text-xs font-medium text-[var(--text-ink)] underline underline-offset-4"
               >
                 Career resources
               </Link>

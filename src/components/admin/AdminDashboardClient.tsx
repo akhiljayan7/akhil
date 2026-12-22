@@ -5,15 +5,23 @@ import { useRouter } from "next/navigation";
 import {
   CheckCircle2,
   ChevronDown,
-  ImagePlus,
   LogOut,
+  Music2,
+  Palette,
   Plus,
   RefreshCw,
   Shield,
   Trash2,
+  Video,
 } from "lucide-react";
+import { WEB_HERITAGE_MUSIC_50 } from "@/lib/audio/kerala-heritage-tracks";
 import { OPPORTUNITY_TYPES, WORKPLACE_OPTIONS } from "@/lib/careers/validation";
 import type { PortfolioMediaItem } from "@/lib/portfolio/media-repository";
+import {
+  DEFAULT_SITE_STUDIO,
+  type SiteStudioConfig,
+  type StudioThemeId,
+} from "@/lib/studio/site-studio";
 import { doneTopLoading, notifyFeedback, startTopLoading } from "@/lib/feedback";
 import { ROUTES } from "@/lib/routes";
 import {
@@ -180,6 +188,10 @@ export function AdminDashboardClient({
   const [uploadingPhoto, setUploadingPhoto] = useState(false);
   const [adImageUrlInput, setAdImageUrlInput] = useState("");
   const [uploadingAdImage, setUploadingAdImage] = useState(false);
+  const [adVideoUrlInput, setAdVideoUrlInput] = useState("");
+  const [uploadingAdVideo, setUploadingAdVideo] = useState(false);
+  const [studioConfig, setStudioConfig] = useState<SiteStudioConfig>(DEFAULT_SITE_STUDIO);
+  const [uploadingStudioMedia, setUploadingStudioMedia] = useState<string | null>(null);
   const [analytics, setAnalytics] = useState<{
     events: Array<{ event_type: string }>;
     revenue: Array<Record<string, unknown>>;
@@ -240,6 +252,9 @@ export function AdminDashboardClient({
           setPages(json.items ?? []);
           if (Array.isArray(json.portfolioMedia)) {
             setPortfolioMedia(json.portfolioMedia as PortfolioMediaItem[]);
+          }
+          if (json.studioConfig && typeof json.studioConfig === "object") {
+            setStudioConfig(json.studioConfig as SiteStudioConfig);
           }
           break;
         case "analytics":
@@ -488,16 +503,16 @@ export function AdminDashboardClient({
                       onClick={() => setActiveModule("pages")}
                       className="inline-flex items-center gap-1 rounded-md bg-[var(--accent-forest)] px-3 py-1.5 text-xs font-semibold text-white hover:opacity-90"
                     >
-                      <ImagePlus size={13} aria-hidden="true" />
-                      <span>Upload portfolio photos</span>
+                      <Palette size={13} aria-hidden="true" />
+                      <span>Design, Video &amp; Audio Studio</span>
                     </button>
                     <button
                       type="button"
                       onClick={() => setActiveModule("ads")}
                       className="inline-flex items-center gap-1 rounded-md border border-[var(--border-strong)] bg-white px-3 py-1.5 text-xs font-semibold text-[var(--text-ink)] hover:border-black"
                     >
-                      <Plus size={13} aria-hidden="true" />
-                      <span>Ads &amp; YouTube videos</span>
+                      <Video size={13} aria-hidden="true" />
+                      <span>Videos, Audio &amp; Ads</span>
                     </button>
                     <button
                       type="button"
@@ -1337,7 +1352,7 @@ export function AdminDashboardClient({
                       network: String(fd.get("network")),
                       sponsor_name: String(fd.get("sponsor_name") || "") || null,
                       image_url: adImageUrlInput.trim() || String(fd.get("image_url") || "") || null,
-                      video_url: String(fd.get("video_url") || "") || null,
+                      video_url: adVideoUrlInput.trim() || String(fd.get("video_url") || "") || null,
                       target_url: String(fd.get("target_url") || "") || null,
                       adsense_slot_id: String(fd.get("adsense_slot_id") || "") || null,
                       disclosure_label: "Sponsored Advertisement",
@@ -1347,6 +1362,7 @@ export function AdminDashboardClient({
                   );
                   if (ok) {
                     setAdImageUrlInput("");
+                    setAdVideoUrlInput("");
                     e.currentTarget.reset();
                   }
                 }}
@@ -1412,6 +1428,7 @@ export function AdminDashboardClient({
                       } catch {
                         notifyFeedback("Network error uploading banner image.", "error");
                       } finally {
+                        doneTopLoading();
                         setUploadingAdImage(false);
                       }
                     }}
@@ -1433,14 +1450,56 @@ export function AdminDashboardClient({
                   />
                 </div>
 
-                <div className="sm:col-span-2">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-700">
+                    Upload video file (MP4/WebM)
+                  </label>
+                  <input
+                    type="file"
+                    accept="video/mp4,video/webm,video/quicktime"
+                    disabled={uploadingAdVideo}
+                    onChange={async (e) => {
+                      const file = e.target.files?.[0];
+                      if (!file) return;
+                      setUploadingAdVideo(true);
+                      startTopLoading();
+                      try {
+                        const uploadBody = new FormData();
+                        uploadBody.append("file", file);
+                        const res = await fetch("/api/admin/upload", {
+                          method: "POST",
+                          body: uploadBody,
+                        });
+                        const json = await res.json();
+                        if (!res.ok) {
+                          const msg = json.error || "Video upload failed.";
+                          setFeedback(msg);
+                          notifyFeedback(msg, "error");
+                          return;
+                        }
+                        setAdVideoUrlInput(json.publicUrl);
+                        notifyFeedback("Video uploaded cleanly.", "success");
+                      } catch {
+                        notifyFeedback("Network error uploading video.", "error");
+                      } finally {
+                        doneTopLoading();
+                        setUploadingAdVideo(false);
+                      }
+                    }}
+                    className="field-control mt-1 text-xs"
+                  />
+                </div>
+
+                <div>
                   <label className="block text-xs font-semibold text-slate-700">
                     Video URL (YouTube, YouTube Shorts, Vimeo, or MP4)
                   </label>
                   <input
                     name="video_url"
                     type="url"
-                    placeholder="https://www.youtube.com/watch?v=... or https://.../clip.mp4"
+                    value={adVideoUrlInput}
+                    onChange={(e) => setAdVideoUrlInput(e.target.value)}
+                    placeholder="https://www.youtube.com/watch?v=... or uploaded MP4"
                     className="field-control mt-1"
                   />
                 </div>
@@ -1569,9 +1628,435 @@ export function AdminDashboardClient({
             </AdminTable>
           ) : null}
 
-          {/* 11. PORTFOLIO PHOTOS & WEBSITE PAGES */}
+          {/* 11. DESIGN, VIDEO, AUDIO & PORTFOLIO STUDIO */}
           {activeModule === "pages" ? (
             <div className="space-y-6">
+              {/* Live Website Design, Video & Audio Studio */}
+              <form
+                className="space-y-5 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-5"
+                onSubmit={async (e) => {
+                  e.preventDefault();
+                  const ok = await mutateResource(
+                    "pages",
+                    "POST",
+                    { action: "save_studio", ...studioConfig },
+                    "Website design, video & audio updated live."
+                  );
+                  if (ok) {
+                    router.refresh();
+                  }
+                }}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-stone)] pb-3">
+                  <div>
+                    <h3 className="font-editorial text-lg font-bold">
+                      Website Design, Video &amp; Audio Studio
+                    </h3>
+                    <p className="text-xs text-[var(--text-muted)]">
+                      Redesign theme colors, hero text, visible sections, featured video, and homepage audio directly.
+                    </p>
+                  </div>
+                  <button
+                    type="submit"
+                    className="rounded-md bg-[var(--accent-forest)] px-4 py-2 text-xs font-semibold text-white hover:opacity-90"
+                  >
+                    Save design &amp; media
+                  </button>
+                </div>
+
+                {/* Theme & Hero Identity */}
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Website design theme
+                    </label>
+                    <select
+                      value={studioConfig.theme}
+                      onChange={(e) =>
+                        setStudioConfig((prev) => ({
+                          ...prev,
+                          theme: e.target.value as StudioThemeId,
+                        }))
+                      }
+                      className="field-control mt-1"
+                    >
+                      <option value="higgsfield_dark">Higgsfield Studio Dark (Black + Lime)</option>
+                      <option value="editorial_light">Museum Editorial Light (Ivory + Teal)</option>
+                      <option value="charcoal_gold">Warm Charcoal + Museum Gold</option>
+                      <option value="midnight_indigo">Midnight Indigo + Cyan</option>
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Primary accent color
+                    </label>
+                    <div className="mt-1 flex items-center gap-2">
+                      <input
+                        type="color"
+                        value={studioConfig.accentColor}
+                        onChange={(e) =>
+                          setStudioConfig((prev) => ({ ...prev, accentColor: e.target.value }))
+                        }
+                        className="h-11 w-14 shrink-0 cursor-pointer rounded-md border border-slate-300 bg-white p-1"
+                      />
+                      <input
+                        type="text"
+                        value={studioConfig.accentColor}
+                        onChange={(e) =>
+                          setStudioConfig((prev) => ({ ...prev, accentColor: e.target.value }))
+                        }
+                        className="field-control font-mono-meta text-xs"
+                      />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700">Hero title</label>
+                    <input
+                      value={studioConfig.heroTitle}
+                      onChange={(e) =>
+                        setStudioConfig((prev) => ({ ...prev, heroTitle: e.target.value }))
+                      }
+                      className="field-control mt-1"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Hero subtitle
+                    </label>
+                    <input
+                      value={studioConfig.heroSubtitle}
+                      onChange={(e) =>
+                        setStudioConfig((prev) => ({ ...prev, heroSubtitle: e.target.value }))
+                      }
+                      className="field-control mt-1"
+                    />
+                  </div>
+
+                  <div className="sm:col-span-2">
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Hero description
+                    </label>
+                    <textarea
+                      rows={2}
+                      value={studioConfig.heroDescription}
+                      onChange={(e) =>
+                        setStudioConfig((prev) => ({ ...prev, heroDescription: e.target.value }))
+                      }
+                      className="field-control mt-1"
+                    />
+                  </div>
+                </div>
+
+                {/* Homepage Section Toggles */}
+                <div className="rounded-lg border border-black/[0.08] bg-slate-50 p-3.5">
+                  <p className="mb-2 text-xs font-semibold text-slate-700">
+                    Visible homepage sections
+                  </p>
+                  <div className="flex flex-wrap gap-4 text-xs font-medium text-slate-800">
+                    <label className="inline-flex items-center gap-1.5">
+                      <input
+                        type="checkbox"
+                        checked={studioConfig.showPortfolioSection}
+                        onChange={(e) =>
+                          setStudioConfig((prev) => ({
+                            ...prev,
+                            showPortfolioSection: e.target.checked,
+                          }))
+                        }
+                      />
+                      <span>Selected portfolio</span>
+                    </label>
+                    <label className="inline-flex items-center gap-1.5">
+                      <input
+                        type="checkbox"
+                        checked={studioConfig.showJobsPreviewSection}
+                        onChange={(e) =>
+                          setStudioConfig((prev) => ({
+                            ...prev,
+                            showJobsPreviewSection: e.target.checked,
+                          }))
+                        }
+                      />
+                      <span>Heritage job listings</span>
+                    </label>
+                    <label className="inline-flex items-center gap-1.5">
+                      <input
+                        type="checkbox"
+                        checked={studioConfig.showVideoSection}
+                        onChange={(e) =>
+                          setStudioConfig((prev) => ({
+                            ...prev,
+                            showVideoSection: e.target.checked,
+                          }))
+                        }
+                      />
+                      <span>Featured video</span>
+                    </label>
+                    <label className="inline-flex items-center gap-1.5">
+                      <input
+                        type="checkbox"
+                        checked={studioConfig.showAudioSection}
+                        onChange={(e) =>
+                          setStudioConfig((prev) => ({
+                            ...prev,
+                            showAudioSection: e.target.checked,
+                          }))
+                        }
+                      />
+                      <span>Featured audio</span>
+                    </label>
+                    <label className="inline-flex items-center gap-1.5">
+                      <input
+                        type="checkbox"
+                        checked={studioConfig.showContactSection}
+                        onChange={(e) =>
+                          setStudioConfig((prev) => ({
+                            ...prev,
+                            showContactSection: e.target.checked,
+                          }))
+                        }
+                      />
+                      <span>Contact section</span>
+                    </label>
+                  </div>
+                </div>
+
+                {/* Featured Video Studio */}
+                <div className="grid gap-3 rounded-lg border border-black/[0.08] p-4 sm:grid-cols-2">
+                  <div className="flex items-center gap-2 sm:col-span-2">
+                    <Video size={15} className="text-[var(--accent-forest)]" aria-hidden="true" />
+                    <p className="text-xs font-bold uppercase tracking-wide text-slate-800">
+                      Featured homepage video (YouTube, Vimeo, or upload MP4/WebM)
+                    </p>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700">Video title</label>
+                    <input
+                      value={studioConfig.featuredVideoTitle}
+                      onChange={(e) =>
+                        setStudioConfig((prev) => ({ ...prev, featuredVideoTitle: e.target.value }))
+                      }
+                      placeholder="Example: Vazhachal exhibition walkthrough"
+                      className="field-control mt-1"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Upload video file (MP4/WebM)
+                    </label>
+                    <input
+                      type="file"
+                      accept="video/mp4,video/webm,video/quicktime"
+                      disabled={uploadingStudioMedia === "video"}
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        setUploadingStudioMedia("video");
+                        startTopLoading();
+                        try {
+                          const fd = new FormData();
+                          fd.append("file", file);
+                          const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
+                          const json = (await res.json()) as { url?: string; error?: string };
+                          if (!res.ok || !json.url) {
+                            notifyFeedback(json.error || "Video upload failed.", "error");
+                            return;
+                          }
+                          setStudioConfig((prev) => ({ ...prev, featuredVideoUrl: json.url! }));
+                          notifyFeedback("Video uploaded. Click Save design & media.", "success");
+                        } catch {
+                          notifyFeedback("Network error uploading video.", "error");
+                        } finally {
+                          doneTopLoading();
+                          setUploadingStudioMedia(null);
+                        }
+                      }}
+                      className="field-control mt-1 text-xs"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Video URL (YouTube / Vimeo / uploaded MP4)
+                    </label>
+                    <input
+                      type="url"
+                      value={studioConfig.featuredVideoUrl}
+                      onChange={(e) =>
+                        setStudioConfig((prev) => ({ ...prev, featuredVideoUrl: e.target.value }))
+                      }
+                      placeholder="https://youtube.com/watch?v=... or uploaded MP4"
+                      className="field-control mt-1"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Upload thumbnail image (optional)
+                    </label>
+                    <input
+                      type="file"
+                      accept="image/jpeg,image/png,image/webp,image/avif"
+                      disabled={uploadingStudioMedia === "thumb"}
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        setUploadingStudioMedia("thumb");
+                        startTopLoading();
+                        try {
+                          const fd = new FormData();
+                          fd.append("file", file);
+                          const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
+                          const json = (await res.json()) as { url?: string; error?: string };
+                          if (!res.ok || !json.url) {
+                            notifyFeedback(json.error || "Thumbnail upload failed.", "error");
+                            return;
+                          }
+                          setStudioConfig((prev) => ({
+                            ...prev,
+                            featuredVideoThumbnail: json.url!,
+                          }));
+                          notifyFeedback("Thumbnail uploaded.", "success");
+                        } catch {
+                          notifyFeedback("Network error uploading thumbnail.", "error");
+                        } finally {
+                          doneTopLoading();
+                          setUploadingStudioMedia(null);
+                        }
+                      }}
+                      className="field-control mt-1 text-xs"
+                    />
+                  </div>
+                </div>
+
+                {/* Featured Audio / Music Studio */}
+                <div className="grid gap-3 rounded-lg border border-black/[0.08] p-4 sm:grid-cols-2">
+                  <div className="flex items-center gap-2 sm:col-span-2">
+                    <Music2 size={15} className="text-[var(--accent-forest)]" aria-hidden="true" />
+                    <p className="text-xs font-bold uppercase tracking-wide text-slate-800">
+                      Featured homepage audio / music (Upload MP3/WAV/OGG or choose free web music)
+                    </p>
+                  </div>
+
+                  <div className="sm:col-span-2">
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Quick-pick copyright-free music from Wikimedia Commons (50 tracks)
+                    </label>
+                    <select
+                      value=""
+                      onChange={(e) => {
+                        const id = Number.parseInt(e.target.value, 10);
+                        const track = WEB_HERITAGE_MUSIC_50.find((t) => t.id === id);
+                        if (!track) return;
+                        setStudioConfig((prev) => ({
+                          ...prev,
+                          featuredAudioTitle: track.title,
+                          featuredAudioUrl: track.audioUrl,
+                          featuredAudioLicense: `${track.license} — ${track.attribution}`,
+                        }));
+                      }}
+                      className="field-control mt-1"
+                    >
+                      <option value="">-- Choose a royalty-free track to auto-fill --</option>
+                      {WEB_HERITAGE_MUSIC_50.map((t) => (
+                        <option key={t.id} value={String(t.id)}>
+                          {t.id}. {t.title} ({t.license})
+                        </option>
+                      ))}
+                    </select>
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700">Audio title</label>
+                    <input
+                      value={studioConfig.featuredAudioTitle}
+                      onChange={(e) =>
+                        setStudioConfig((prev) => ({ ...prev, featuredAudioTitle: e.target.value }))
+                      }
+                      placeholder="Track or recording title"
+                      className="field-control mt-1"
+                    />
+                  </div>
+
+                  <div>
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Upload audio file (MP3/WAV/OGG/M4A)
+                    </label>
+                    <input
+                      type="file"
+                      accept="audio/mpeg,audio/mp3,audio/wav,audio/ogg,audio/mp4,audio/aac,audio/x-m4a"
+                      disabled={uploadingStudioMedia === "audio"}
+                      onChange={async (e) => {
+                        const file = e.target.files?.[0];
+                        if (!file) return;
+                        setUploadingStudioMedia("audio");
+                        startTopLoading();
+                        try {
+                          const fd = new FormData();
+                          fd.append("file", file);
+                          const res = await fetch("/api/admin/upload", { method: "POST", body: fd });
+                          const json = (await res.json()) as { url?: string; error?: string };
+                          if (!res.ok || !json.url) {
+                            notifyFeedback(json.error || "Audio upload failed.", "error");
+                            return;
+                          }
+                          setStudioConfig((prev) => ({
+                            ...prev,
+                            featuredAudioUrl: json.url!,
+                            featuredAudioLicense: "Owner upload",
+                          }));
+                          notifyFeedback("Audio uploaded. Click Save design & media.", "success");
+                        } catch {
+                          notifyFeedback("Network error uploading audio.", "error");
+                        } finally {
+                          doneTopLoading();
+                          setUploadingStudioMedia(null);
+                        }
+                      }}
+                      className="field-control mt-1 text-xs"
+                    />
+                  </div>
+
+                  <div className="sm:col-span-2">
+                    <label className="block text-xs font-semibold text-slate-700">
+                      Audio file URL
+                    </label>
+                    <div className="mt-1 flex gap-2">
+                      <input
+                        type="url"
+                        value={studioConfig.featuredAudioUrl}
+                        onChange={(e) =>
+                          setStudioConfig((prev) => ({ ...prev, featuredAudioUrl: e.target.value }))
+                        }
+                        placeholder="https://... (leave empty to hide audio player)"
+                        className="field-control"
+                      />
+                      {studioConfig.featuredAudioUrl ? (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setStudioConfig((prev) => ({
+                              ...prev,
+                              featuredAudioTitle: "",
+                              featuredAudioUrl: "",
+                              featuredAudioLicense: "",
+                            }))
+                          }
+                          className="shrink-0 rounded-md border border-slate-300 px-3 text-xs font-semibold text-slate-700 hover:bg-slate-100"
+                        >
+                          Clear
+                        </button>
+                      ) : null}
+                    </div>
+                  </div>
+                </div>
+              </form>
+
               {/* Portfolio Photos Upload & Manager (Museums, Exhibitions, Conservation, Photography) */}
               <div className="space-y-4 rounded-xl border border-[var(--border-strong)] bg-[var(--bg-surface)] p-5">
                 <div>

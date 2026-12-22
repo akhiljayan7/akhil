@@ -69,7 +69,7 @@ export function CvDossierModal({
         onClick={openModal}
         className={
           triggerClassName ||
-          "inline-flex items-center gap-2 rounded-md bg-[var(--accent-forest)] px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-[var(--accent-forest-hover)]"
+          "heritage-accent-pill inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-semibold transition hover:opacity-90"
         }
       >
         <Download size={16} aria-hidden="true" />

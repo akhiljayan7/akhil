@@ -2,132 +2,137 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { ArrowUp, Mail, Phone } from "lucide-react";
+import { Mail } from "lucide-react";
 import { VERIFIED_PORTFOLIO } from "@/data/verified-profile";
 import { PUBLIC_FEATURE_FLAGS } from "@/lib/feature-flags";
 import { ROUTES } from "@/lib/routes";
-import { HeritageAudioPlayer } from "./HeritageAudioPlayer";
 
-const FOOTER_COLUMNS = [
-  {
-    title: "Portfolio",
-    links: [
-      { href: ROUTES.portfolio, label: "Portfolio" },
-      { href: `${ROUTES.portfolio}#vazhachal`, label: "Vazhachal Forest Museum" },
-      { href: `${ROUTES.portfolio}#assf-manuscripts`, label: "Manuscript conservation" },
-      { href: `${ROUTES.portfolio}#exhibitions`, label: "Exhibitions" },
-    ],
-  },
-  {
-    title: "Careers",
-    links: [
-      { href: ROUTES.jobs, label: "Jobs" },
-      { href: ROUTES.resources, label: "Career resources" },
-      { href: ROUTES.employers, label: "Submit a job" },
-      { href: ROUTES.careersAccount, label: "Job alerts" },
-    ],
-  },
-  {
-    title: "CV and letter tools",
-    links: [
-      { href: ROUTES.cvBuilder, label: "CV and letter tools" },
-      { href: ROUTES.letterBuilder, label: "Cover and motivation letters" },
-      ...(PUBLIC_FEATURE_FLAGS.showAcknowledgementsNavLink
-        ? [{ href: ROUTES.acknowledgements, label: "Acknowledgements" }]
-        : []),
-    ],
-  },
-  {
-    title: "Information and portals",
-    links: [
-      { href: ROUTES.privacy, label: "Privacy" },
-      { href: ROUTES.terms, label: "Terms" },
-      { href: ROUTES.disclosures, label: "Disclosures" },
-      { href: "/#contact", label: "Contact" },
-      ...(PUBLIC_FEATURE_FLAGS.showAdminFooterLink
-        ? [{ href: ROUTES.adminLogin, label: "Admin sign in" }]
-        : []),
-    ],
-  },
-];
-
-export function SiteFooter({ lastUpdatedLabel = "16 December 2026" }: { lastUpdatedLabel?: string }) {
+export function SiteFooter({ lastUpdatedLabel = "22 December 2026" }: { lastUpdatedLabel?: string }) {
   const pathname = usePathname() || "/";
-  const isAdminRoute = pathname.startsWith("/admin");
+  if (pathname.startsWith("/admin")) {
+    return null;
+  }
 
   return (
-    <>
-      <footer className="site-footer site-footer-solid no-print relative z-10 mt-10 w-full">
-        <div className="mx-auto max-w-[1440px] px-4 pt-8 pb-24 sm:px-5 sm:pt-10">
-          {/* Solid 4-Column Categorized Footer Grid (2x2 clean grid on mobile) */}
-          <nav
-            aria-label="Footer"
-            className="grid grid-cols-2 gap-6 sm:gap-8 lg:grid-cols-4"
-          >
-            {FOOTER_COLUMNS.map((column) => (
-              <div key={column.title}>
-                <h2 className="text-sm font-bold tracking-[-0.01em] text-amber-200">
-                  {column.title}
+    <footer className="site-footer no-print relative z-10 mt-16 w-full">
+      {/* Main Accent Footer Band */}
+      <div className="site-footer-solid">
+        <div className="mx-auto max-w-[1280px] px-4 py-12 sm:px-6 sm:py-14">
+          <div className="grid gap-10 md:grid-cols-12">
+            <div className="md:col-span-4">
+              <p className="text-xl font-bold tracking-[-0.03em]">Akhil T J</p>
+              <p className="mt-2 max-w-xs text-sm opacity-80">
+                Museologist and heritage professional. Portfolio and international museum job listings.
+              </p>
+            </div>
+
+            <nav
+              aria-label="Footer"
+              className="grid grid-cols-2 gap-8 sm:grid-cols-3 md:col-span-8"
+            >
+              <div>
+                <h2 className="text-xs font-semibold uppercase tracking-wider opacity-65">
+                  Portfolio
                 </h2>
-                <ul className="mt-3 space-y-2">
-                  {column.links.map((item) => (
-                    <li key={item.href}>
-                      <Link
-                        href={item.href}
-                        className="text-[13px] font-medium text-white/90 no-underline transition hover:text-white hover:underline"
-                      >
-                        {item.label}
-                      </Link>
-                    </li>
-                  ))}
+                <ul className="mt-3 space-y-2 text-sm font-medium">
+                  <li>
+                    <Link href={ROUTES.portfolio} className="no-underline hover:underline">
+                      Full portfolio
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href={`${ROUTES.portfolio}#vazhachal`} className="no-underline hover:underline">
+                      Vazhachal museum
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href={`${ROUTES.portfolio}#assf-manuscripts`} className="no-underline hover:underline">
+                      Conservation
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href={`${ROUTES.portfolio}#exhibitions`} className="no-underline hover:underline">
+                      Exhibitions
+                    </Link>
+                  </li>
                 </ul>
               </div>
-            ))}
-          </nav>
 
-          <div className="mt-8 flex flex-col gap-3 border-t border-white/20 pt-5 text-xs text-white/85 sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
-            <p className="font-semibold text-white">
-              &copy; 2026 {VERIFIED_PORTFOLIO.fullName}. All rights reserved.
-            </p>
-            <p>
-              Email:{" "}
-              <a
-                href={`mailto:${VERIFIED_PORTFOLIO.contact.email}`}
-                className="inline-flex items-center gap-1 font-semibold text-amber-200 underline hover:text-white"
-              >
-                <Mail size={12} aria-hidden="true" />
-                <span>{VERIFIED_PORTFOLIO.contact.email}</span>
-              </a>
-            </p>
-            <div className="flex items-center gap-4">
-              <span>Last updated: {lastUpdatedLabel}</span>
-              <a
-                href="#main-content"
-                aria-label="Back to top"
-                className="inline-flex items-center gap-1 rounded-[8px] bg-white px-2.5 py-1 font-bold text-black no-underline transition hover:bg-amber-100"
-              >
-                <ArrowUp size={12} aria-hidden="true" />
-                <span>Top</span>
-              </a>
-            </div>
+              <div>
+                <h2 className="text-xs font-semibold uppercase tracking-wider opacity-65">
+                  Job listings
+                </h2>
+                <ul className="mt-3 space-y-2 text-sm font-medium">
+                  <li>
+                    <Link href={ROUTES.jobs} className="no-underline hover:underline">
+                      Browse all jobs
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href={ROUTES.employers} className="no-underline hover:underline">
+                      Submit a listing
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href="/#contact" className="no-underline hover:underline">
+                      Contact
+                    </Link>
+                  </li>
+                </ul>
+              </div>
+
+              <div>
+                <h2 className="text-xs font-semibold uppercase tracking-wider opacity-65">
+                  Legal
+                </h2>
+                <ul className="mt-3 space-y-2 text-sm font-medium">
+                  <li>
+                    <Link href={ROUTES.privacy} className="no-underline hover:underline">
+                      Privacy policy
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href={ROUTES.terms} className="no-underline hover:underline">
+                      Terms
+                    </Link>
+                  </li>
+                  <li>
+                    <Link href={ROUTES.disclosures} className="no-underline hover:underline">
+                      Disclosures
+                    </Link>
+                  </li>
+                  {PUBLIC_FEATURE_FLAGS.showAdminFooterLink ? (
+                    <li>
+                      <Link href={ROUTES.adminLogin} className="no-underline hover:underline">
+                        Admin
+                      </Link>
+                    </li>
+                  ) : null}
+                </ul>
+              </div>
+            </nav>
           </div>
         </div>
-      </footer>
+      </div>
 
-      {/* Ambient Weather Sound Disk + Circular Contact Call Button */}
-      {!isAdminRoute ? (
-        <>
-          <HeritageAudioPlayer />
-          <Link
-            href="/#contact"
-            aria-label="Contact Akhil T J"
-            title="Contact"
-            className="no-print fixed right-4 bottom-[max(0.875rem,env(safe-area-inset-bottom))] z-40 inline-flex h-11 w-11 items-center justify-center rounded-full border border-black/15 bg-white text-black shadow-md transition hover:scale-105 hover:bg-amber-50 sm:right-5 sm:bottom-5 sm:h-12 sm:w-12"
-          >
-            <Phone size={19} strokeWidth={2} aria-hidden="true" />
-          </Link>
-        </>
-      ) : null}
-    </>
+      {/* Slim Dark Bottom Legal Sub-Bar (Higgsfield Format) */}
+      <div className="border-t border-white/10 bg-[#0a0a0c] text-xs text-zinc-400">
+        <div className="mx-auto flex max-w-[1280px] flex-col gap-2 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6">
+          <p className="font-medium text-zinc-200">
+            &copy; 2026 {VERIFIED_PORTFOLIO.fullName}. All rights reserved.
+          </p>
+          <div className="flex flex-wrap items-center gap-4">
+            <a
+              href={`mailto:${VERIFIED_PORTFOLIO.contact.email}`}
+              className="inline-flex items-center gap-1.5 text-zinc-300 no-underline hover:text-white"
+            >
+              <Mail size={12} aria-hidden="true" />
+              <span>{VERIFIED_PORTFOLIO.contact.email}</span>
+            </a>
+            <span>Updated {lastUpdatedLabel}</span>
+          </div>
+        </div>
+      </div>
+    </footer>
   );
 }

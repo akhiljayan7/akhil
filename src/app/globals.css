@@ -1,120 +1,104 @@
 @import "tailwindcss";
 
-:root {
-  --in-oklab: ;
-  --in-oklch: ;
-
-  --bg-ivory: #f1fbf7;
-  --bg-stone: rgba(255, 255, 255, 0.78);
-  --bg-surface: rgba(255, 255, 255, 0.9);
-  --text-ink: #0f172a;
-  --text-muted: #475569;
-  --accent-forest: #0f766e;
-  --accent-forest-hover: #0d5c56;
-  --accent-bronze: #b45309;
-  --accent-amber-bg: #fef3c7;
-  --accent-amber-border: rgba(180, 83, 9, 0.22);
-  --border-stone: rgba(15, 23, 42, 0.1);
-  --border-strong: rgba(15, 23, 42, 0.24);
-
-  --museum-banner-bg: #0f766e;
-  --museum-banner-ink: #ffffff;
-  --museum-banner-sub: #cbd5e1;
-
-  --scene-grad-a: #ccfbf1;
-  --scene-grad-b: #fef3c7;
-  --scene-grad-c: #dbeafe;
-  --scene-orb-1: rgba(13, 148, 136, 0.28);
-  --scene-orb-2: rgba(245, 158, 11, 0.22);
-  --scene-orb-3: rgba(14, 165, 233, 0.24);
-  --card-glass-bg: rgba(255, 255, 255, 0.94);
-  --card-glass-border: rgba(15, 118, 110, 0.16);
-  --accent-pill-bg: #0f766e;
-  --accent-pill-fg: #ffffff;
-  --header-solid-bg: #0f766e;
-  --footer-solid-bg: #0b4f4a;
-  --nav-grad-a: #0d9488;
-  --nav-grad-b: #059669;
-  --nav-grad-c: #d97706;
-
+:root,
+:root[data-studio-theme="higgsfield_dark"] {
+  --bg-ivory: #000000;
+  --bg-stone: #18181c;
+  --bg-surface: #111114;
+  --text-ink: #ffffff;
+  --text-muted: #a1a1aa;
+  --studio-accent: #d2ff00;
+  --studio-accent-ink: #09090b;
+  --accent-forest: #d2ff00;
+  --accent-forest-hover: #bef264;
+  --accent-bronze: #a1a1aa;
+  --accent-amber-bg: rgba(210, 255, 0, 0.12);
+  --accent-amber-border: rgba(210, 255, 0, 0.3);
+  --border-stone: rgba(255, 255, 255, 0.1);
+  --border-strong: rgba(255, 255, 255, 0.22);
+  --header-solid-bg: rgba(0, 0, 0, 0.9);
+  --footer-solid-bg: #d2ff00;
+  --footer-ink: #09090b;
+  --accent-pill-bg: #d2ff00;
+  --accent-pill-fg: #09090b;
+  --card-glass-bg: #111114;
+  --card-glass-border: rgba(255, 255, 255, 0.1);
   --font-display: "Inter", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-sans: "Inter", "Helvetica Neue", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-@supports (background: linear-gradient(in oklab, white, black)) {
-  :root {
-    --in-oklab: in oklab;
-    --in-oklch: in oklch;
-  }
-}
-
-:root[data-scene-palette="terracotta"] {
-  --bg-ivory: #fff7ed;
-  --accent-forest: #c2410c;
-  --accent-forest-hover: #9a3412;
-  --accent-bronze: #be185d;
-  --scene-grad-a: #ffedd5;
-  --scene-grad-b: #fce7f3;
-  --scene-grad-c: #fef9c3;
-  --scene-orb-1: rgba(234, 88, 12, 0.26);
-  --scene-orb-2: rgba(219, 39, 119, 0.22);
-  --scene-orb-3: rgba(234, 179, 8, 0.24);
-  --card-glass-bg: rgba(255, 252, 247, 0.94);
-  --card-glass-border: rgba(194, 65, 12, 0.18);
-  --accent-pill-bg: #c2410c;
-  --accent-pill-fg: #ffffff;
-  --header-solid-bg: #c2410c;
-  --footer-solid-bg: #7c2d12;
-  --nav-grad-a: #ea580c;
-  --nav-grad-b: #db2777;
-  --nav-grad-c: #d97706;
-}
-
-:root[data-scene-palette="winter"] {
-  --bg-ivory: #eef6ff;
-  --accent-forest: #1d4ed8;
-  --accent-forest-hover: #1e40af;
-  --accent-bronze: #6d28d9;
-  --scene-grad-a: #dbeafe;
-  --scene-grad-b: #ede9fe;
-  --scene-grad-c: #cffafe;
-  --scene-orb-1: rgba(37, 99, 235, 0.25);
-  --scene-orb-2: rgba(124, 58, 237, 0.2);
-  --scene-orb-3: rgba(6, 182, 212, 0.24);
-  --card-glass-bg: rgba(255, 255, 255, 0.94);
-  --card-glass-border: rgba(29, 78, 216, 0.16);
-  --accent-pill-bg: #1d4ed8;
-  --accent-pill-fg: #ffffff;
-  --header-solid-bg: #1d4ed8;
-  --footer-solid-bg: #1e3a8a;
-  --nav-grad-a: #2563eb;
-  --nav-grad-b: #7c3aed;
-  --nav-grad-c: #0891b2;
-}
-
-:root[data-scene-palette="festival"] {
-  --bg-ivory: #1e1b4b;
-  --bg-stone: rgba(255, 255, 255, 0.92);
-  --bg-surface: rgba(255, 255, 255, 0.94);
-  --accent-forest: #4338ca;
-  --accent-forest-hover: #3730a3;
-  --accent-bronze: #b45309;
-  --scene-grad-a: #312e81;
-  --scene-grad-b: #581c87;
-  --scene-grad-c: #134e4a;
-  --scene-orb-1: rgba(245, 158, 11, 0.3);
-  --scene-orb-2: rgba(168, 85, 247, 0.34);
-  --scene-orb-3: rgba(20, 184, 166, 0.28);
-  --card-glass-bg: rgba(255, 255, 255, 0.94);
-  --card-glass-border: rgba(255, 255, 255, 0.45);
+:root[data-studio-theme="charcoal_gold"] {
+  --bg-ivory: #0c0c0e;
+  --bg-stone: #1a1a20;
+  --bg-surface: #131317;
+  --text-ink: #fafafa;
+  --text-muted: #a1a1aa;
+  --studio-accent: #f59e0b;
+  --studio-accent-ink: #09090b;
+  --accent-forest: #f59e0b;
+  --accent-forest-hover: #d97706;
+  --accent-bronze: #fbbf24;
+  --accent-amber-bg: rgba(245, 158, 11, 0.14);
+  --accent-amber-border: rgba(245, 158, 11, 0.35);
+  --border-stone: rgba(255, 255, 255, 0.11);
+  --border-strong: rgba(255, 255, 255, 0.24);
+  --header-solid-bg: rgba(12, 12, 14, 0.92);
+  --footer-solid-bg: #f59e0b;
+  --footer-ink: #09090b;
   --accent-pill-bg: #f59e0b;
-  --accent-pill-fg: #111827;
-  --header-solid-bg: #312e81;
-  --footer-solid-bg: #1e1b4b;
-  --nav-grad-a: #4338ca;
-  --nav-grad-b: #7e22ce;
-  --nav-grad-c: #b45309;
+  --accent-pill-fg: #09090b;
+  --card-glass-bg: #131317;
+  --card-glass-border: rgba(255, 255, 255, 0.11);
+}
+
+:root[data-studio-theme="midnight_indigo"] {
+  --bg-ivory: #070b18;
+  --bg-stone: #141c33;
+  --bg-surface: #0e1426;
+  --text-ink: #f8fafc;
+  --text-muted: #94a3b8;
+  --studio-accent: #38bdf8;
+  --studio-accent-ink: #09090b;
+  --accent-forest: #38bdf8;
+  --accent-forest-hover: #0ea5e9;
+  --accent-bronze: #7dd3fc;
+  --accent-amber-bg: rgba(56, 189, 248, 0.14);
+  --accent-amber-border: rgba(56, 189, 248, 0.35);
+  --border-stone: rgba(255, 255, 255, 0.12);
+  --border-strong: rgba(255, 255, 255, 0.24);
+  --header-solid-bg: rgba(7, 11, 24, 0.92);
+  --footer-solid-bg: #0f172a;
+  --footer-ink: #f8fafc;
+  --accent-pill-bg: #38bdf8;
+  --accent-pill-fg: #09090b;
+  --card-glass-bg: #0e1426;
+  --card-glass-border: rgba(255, 255, 255, 0.12);
+}
+
+:root[data-studio-theme="editorial_light"],
+:root.admin-light-mode {
+  --bg-ivory: #fafaf8;
+  --bg-stone: #f1f5f9;
+  --bg-surface: #ffffff;
+  --text-ink: #0f172a;
+  --text-muted: #475569;
+  --studio-accent: #0f766e;
+  --studio-accent-ink: #ffffff;
+  --accent-forest: #0f766e;
+  --accent-forest-hover: #0d5c56;
+  --accent-bronze: #b45309;
+  --accent-amber-bg: #fef3c7;
+  --accent-amber-border: rgba(180, 83, 9, 0.25);
+  --border-stone: rgba(15, 23, 42, 0.1);
+  --border-strong: rgba(15, 23, 42, 0.24);
+  --header-solid-bg: rgba(255, 255, 255, 0.95);
+  --footer-solid-bg: #0f172a;
+  --footer-ink: #f8fafc;
+  --accent-pill-bg: #0f766e;
+  --accent-pill-fg: #ffffff;
+  --card-glass-bg: #ffffff;
+  --card-glass-border: rgba(15, 23, 42, 0.1);
 }
 
 @layer base {
@@ -123,8 +107,7 @@
     color: var(--text-ink);
     font-family: var(--font-sans);
     scroll-behavior: smooth;
-    scroll-padding-top: 6rem;
-    scroll-padding-bottom: calc(5rem + env(safe-area-inset-bottom, 0px));
+    scroll-padding-top: 4.5rem;
     scrollbar-gutter: stable;
   }
 
@@ -143,7 +126,6 @@
     overflow-x: clip;
     overflow-wrap: break-word;
     -webkit-font-smoothing: antialiased;
-    transition: background-color 0.35s ease;
   }
 
   h1,
@@ -157,186 +139,24 @@
     text-wrap: pretty;
   }
 
-  body::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: -2;
-    pointer-events: none;
-    background-image: linear-gradient(
-      135deg var(--in-oklab),
-      var(--scene-grad-a) 0%,
-      var(--scene-grad-b) 50%,
-      var(--scene-grad-c) 100%
-    );
-    transform: translateZ(0);
-  }
-
   :focus-visible {
-    outline: 2px solid var(--accent-forest);
+    outline: 2px solid var(--studio-accent);
     outline-offset: 2px;
   }
 }
 
-:root[data-scene-palette="festival"] body .scene-hero-text {
-  color: #f8fafc;
-}
-
-:root[data-scene-palette="festival"] body .scene-hero-strong {
-  color: #ffffff;
-}
-
-:root[data-scene-palette="festival"] body .scene-hero-sub {
-  color: #e2e8f0;
-}
-
-.scene-hero-text {
+.studio-tile,
+.colourful-card,
+.grok-bento-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-stone);
   color: var(--text-ink);
-}
-
-.scene-hero-strong {
-  color: var(--text-ink);
-}
-
-.scene-hero-sub {
-  color: var(--text-muted);
-}
-
-@keyframes aurora-drift-a {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(4vw, 3vh, 0) scale(1.08);
-  }
-}
-
-@keyframes aurora-drift-b {
-  0%,
-  100% {
-    transform: translate3d(0, 0, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(-4vw, -3vh, 0) scale(1.1);
-  }
-}
-
-.scene-backdrop-orb-a,
-.scene-backdrop-orb-b,
-.scene-backdrop-orb-c {
-  position: fixed;
-  border-radius: 9999px;
-  pointer-events: none;
-  transform: translate3d(0, 0, 0);
-}
-
-.scene-backdrop-orb-a {
-  inset-block-start: -10vh;
-  inset-inline-start: -8vw;
-  inline-size: min(56vw, 620px);
-  block-size: min(56vw, 620px);
-  background: radial-gradient(circle, var(--scene-orb-1) 0%, transparent 66%);
-}
-
-.scene-backdrop-orb-b {
-  inset-block-start: 18vh;
-  inset-inline-end: -10vw;
-  inline-size: min(52vw, 560px);
-  block-size: min(52vw, 560px);
-  background: radial-gradient(circle, var(--scene-orb-2) 0%, transparent 66%);
-}
-
-.scene-backdrop-orb-c {
-  inset-block-end: -14vh;
-  inset-inline-start: 28vw;
-  inline-size: min(50vw, 540px);
-  block-size: min(50vw, 540px);
-  background: radial-gradient(circle, var(--scene-orb-3) 0%, transparent 66%);
-}
-
-.colourful-card {
-  background-color: var(--card-glass-bg);
-  border: 1px solid var(--card-glass-border);
-  box-shadow:
-    0 12px 32px -12px rgba(15, 23, 42, 0.1),
-    0 2px 6px -1px rgba(15, 23, 42, 0.04);
-}
-
-.dhl-utility-bar {
-  background-color: var(--header-solid-bg);
-}
-
-.quick-nav-gradient {
-  background-image: linear-gradient(
-    90deg,
-    var(--nav-grad-a) 0%,
-    var(--nav-grad-b) 52%,
-    var(--nav-grad-c) 100%
-  );
-  border-bottom: 1px solid rgba(255, 255, 255, 0.22);
-}
-
-.site-footer-solid {
-  background-color: var(--footer-solid-bg);
-  color: #ffffff;
-  border-top: 4px solid var(--accent-bronze);
-}
-
-.dhl-hero-banner {
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--accent-forest) 86%, #0f172a) 0%,
-    color-mix(in srgb, var(--accent-forest-hover) 82%, #1e1b4b) 55%,
-    color-mix(in srgb, var(--accent-bronze) 76%, #0f172a) 100%
-  );
-}
-
-.dhl-callout-band {
-  background: linear-gradient(
-    125deg,
-    #fef3c7 0%,
-    #ecfdf5 55%,
-    #eef2ff 100%
-  );
-  border: 1px solid rgba(180, 83, 9, 0.24);
 }
 
 .page-title-box {
-  background: linear-gradient(
-    135deg,
-    color-mix(in srgb, var(--accent-forest) 10%, #ffffff) 0%,
-    color-mix(in srgb, var(--accent-bronze) 8%, #ffffff) 100%
-  );
-  border-inline-start: 4px solid var(--accent-bronze);
-}
-
-.grok-rule {
-  position: relative;
-  border-top: 1px solid rgba(15, 23, 42, 0.14);
-}
-
-.grok-rule::before {
-  content: "";
-  position: absolute;
-  inset-block-start: -1px;
-  inset-inline-start: 0;
-  inline-size: 28px;
-  block-size: 2px;
-  background-color: var(--accent-bronze);
-}
-
-.grok-bento-card {
-  border-radius: 28px;
-  border: 1px solid rgba(15, 23, 42, 0.1);
-  background-color: var(--card-glass-bg);
-  box-shadow: 0 12px 32px -14px rgba(15, 23, 42, 0.1);
-}
-
-.grok-dashed-card {
-  border-radius: 28px;
-  border: 1.5px dashed color-mix(in srgb, var(--accent-forest) 35%, rgba(15, 23, 42, 0.2));
-  background-color: color-mix(in srgb, var(--card-glass-bg) 85%, transparent);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-stone);
+  border-inline-start: 3px solid var(--studio-accent);
 }
 
 .heritage-accent-pill {
@@ -344,24 +164,19 @@
   color: var(--accent-pill-fg);
 }
 
-@media (forced-colors: active) {
-  body {
-    background: Canvas !important;
-    background-image: none !important;
-    color: CanvasText !important;
-  }
+.site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 40;
+  background-color: var(--header-solid-bg);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-stone);
+}
 
-  .scene-backdrop-orb-a,
-  .scene-backdrop-orb-b,
-  .scene-backdrop-orb-c {
-    display: none !important;
-  }
-
-  .colourful-card {
-    background-color: Canvas;
-    border: 1px solid CanvasText;
-    box-shadow: none;
-  }
+.site-footer-solid {
+  background-color: var(--footer-solid-bg);
+  color: var(--footer-ink);
 }
 
 .font-editorial {
@@ -372,16 +187,34 @@
   font-family: var(--font-mono);
 }
 
-/* Skip link */
+.gallery-display,
+.studio-statement,
+.editorial-h1 {
+  font-family: var(--font-display);
+  font-size: clamp(1.85rem, 1.15rem + 2.6vw, 3.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.04em;
+  font-weight: 700;
+}
+
+.gallery-h2,
+.editorial-h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 1rem + 0.9vw, 1.85rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
 .skip-link {
   position: fixed;
   inset-block-start: -100px;
   inset-inline-start: 1rem;
   z-index: 100;
   padding: 0.625rem 1rem;
-  border-radius: 0.375rem;
-  background-color: var(--accent-forest);
-  color: #ffffff;
+  border-radius: 0.5rem;
+  background-color: var(--studio-accent);
+  color: var(--studio-accent-ink);
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
@@ -392,148 +225,38 @@
   inset-block-start: 1rem;
 }
 
-/* ============================================================================
-   Minimal Studio Header, Frosted Glass Pill & Tight Grotesque Typography
-   ============================================================================ */
-.site-header {
-  position: sticky;
-  inset-block-start: 0;
-  z-index: 40;
-  background: transparent;
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
 }
 
-.frosted-pill {
-  background-color: rgba(255, 255, 255, 0.9);
-  -webkit-backdrop-filter: blur(10px);
-  backdrop-filter: blur(10px);
-  border: 1px solid var(--card-glass-border);
-  color: #0f172a;
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }
 
-.gallery-nav-link {
-  display: inline-flex;
-  align-items: center;
-  font-size: 0.875rem;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  color: rgba(0, 0, 0, 0.5);
-  text-decoration: none;
-  white-space: nowrap;
-  transition: color 0.15s ease;
-}
-
-.gallery-nav-link:hover {
-  color: #000000;
-}
-
-.gallery-nav-link[aria-current="page"] {
-  color: #111111;
-  font-weight: 600;
-}
-
-.gallery-display {
-  font-family: var(--font-display);
-  font-size: clamp(1.7rem, 1.05rem + 2.65vw, 3.375rem);
-  line-height: 1.08;
-  letter-spacing: -0.05em;
-  font-weight: 600;
-}
-
-.gallery-h2 {
-  font-family: var(--font-display);
-  font-size: clamp(1.375rem, 1.05rem + 1.05vw, 2.125rem);
-  line-height: 1.1;
-  letter-spacing: -0.05em;
-  font-weight: 600;
-}
-
-.studio-statement {
-  font-family: var(--font-display);
-  font-size: clamp(1.65rem, 1rem + 2.5vw, 3.375rem);
-  line-height: 1.08;
-  letter-spacing: -0.05em;
-  font-weight: 600;
-}
-
-.notice-tag-new {
-  font-size: 0.75rem;
-  font-weight: 600;
-  letter-spacing: -0.02em;
-  color: #000000;
-}
-
-@keyframes vinyl-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
-}
-
-@keyframes vinyl-crack-shake {
-  0% {
-    transform: scale(1) rotate(0deg);
-  }
-  25% {
-    transform: scale(0.92) rotate(-7deg);
-  }
-  60% {
-    transform: scale(1.03) rotate(5deg);
-  }
-  100% {
-    transform: scale(1) rotate(0deg);
-  }
-}
-
-.vinyl-spinning {
-  animation: vinyl-spin 3.4s linear infinite;
-}
-
-.vinyl-crack-shake {
-  animation: vinyl-crack-shake 0.3s ease-out;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .vinyl-spinning,
-  .vinyl-crack-shake {
-    animation: none;
-  }
-}
-
-@media (forced-colors: active) {
-  .gallery-nav-link[aria-current="page"] {
-    outline: 2px solid Highlight;
-  }
-}
-
-/* ============================================================================
-   Portfolio Scrollspy (Modern Web Guidance: scroll-target-group + fallback)
-   ============================================================================ */
+/* Portfolio Scrollspy */
 .portfolio-scrollspy {
   scroll-target-group: auto;
 }
 
 .portfolio-scrollspy a:is(:target-current, .target-current) {
-  color: var(--accent-forest);
+  color: var(--studio-accent);
   background-color: var(--bg-stone);
-  border-inline-start-color: var(--accent-bronze);
+  border-inline-start-color: var(--studio-accent);
   font-weight: 700;
 }
 
-/* ============================================================================
-   Native Modal Dialog (Modern Web Guidance: dialog + light-dismiss)
-   ============================================================================ */
+/* Native Modal Dialog */
 dialog.editorial-dialog {
   margin: auto;
   padding: 0;
   inline-size: min(94dvw, 56rem);
   max-block-size: 90dvh;
   border: 1px solid var(--border-strong);
-  border-radius: 0.75rem;
+  border-radius: 1rem;
   background-color: var(--bg-surface);
   color: var(--text-ink);
-  box-shadow: 0 28px 60px -15px rgba(18, 21, 16, 0.35);
+  box-shadow: 0 28px 60px -15px rgba(0, 0, 0, 0.5);
 }
 
 dialog.editorial-dialog:modal {
@@ -543,30 +266,11 @@ dialog.editorial-dialog:modal {
 dialog.editorial-dialog::backdrop {
   overflow: hidden;
   overscroll-behavior: contain;
-  background-color: rgba(18, 21, 16, 0.56);
-  backdrop-filter: blur(3px);
+  background-color: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(6px);
 }
 
-/* Editorial fluid headings respecting 200% zoom (max <= 2.5 * min) */
-.editorial-h1 {
-  font-family: var(--font-display);
-  font-size: clamp(1.7rem, 1.1rem + 2.4vw, 3rem);
-  line-height: 1.1;
-  letter-spacing: -0.05em;
-  font-weight: 600;
-}
-
-.editorial-h2 {
-  font-family: var(--font-display);
-  font-size: clamp(1.3rem, 1.05rem + 0.9vw, 2rem);
-  line-height: 1.15;
-  letter-spacing: -0.04em;
-  font-weight: 600;
-}
-
-/* ============================================================================
-   Accessible Form Controls & Validation (Modern Web Guidance: forms)
-   ============================================================================ */
+/* Accessible Form Controls */
 .visually-hidden:where(:not(:focus-within, :active)) {
   position: absolute !important;
   clip-path: inset(50%) !important;
@@ -583,10 +287,10 @@ dialog.editorial-dialog::backdrop {
   .field-control {
     font: inherit;
     font-size: max(1rem, 1em);
-    min-block-size: 46px;
-    border: 1px solid rgba(34, 34, 34, 0.1);
+    min-block-size: 44px;
+    border: 1px solid var(--border-strong);
     border-radius: 10px;
-    background-color: #fafafa;
+    background-color: var(--bg-stone);
     color: var(--text-ink);
     padding-inline: 0.9rem;
     padding-block: 0.55rem;
@@ -595,11 +299,12 @@ dialog.editorial-dialog::backdrop {
   }
 
   .field-control:hover {
-    border-color: rgba(0, 0, 0, 0.25);
+    border-color: var(--text-muted);
   }
 
   .field-control:focus {
-    background-color: #ffffff;
+    outline: 2px solid var(--studio-accent);
+    outline-offset: 1px;
   }
 
   .field-control--search {
@@ -607,52 +312,29 @@ dialog.editorial-dialog::backdrop {
   }
 }
 
-.field-control:focus-visible {
-  outline: 2px solid var(--accent-forest);
-  outline-offset: 2px;
-}
-
-.field-control:is(:user-invalid, .user-invalid-fallback),
-.field-control[aria-invalid="true"] {
-  border-color: #b42318;
-  background-color: #fef3f2;
-}
-
 .field-error-msg {
   display: none;
   margin-block-start: 0.375rem;
-  color: #912018;
+  color: #f87171;
   font-size: 0.875rem;
-  font-weight: 500;
 }
 
-.field-control:is(:user-invalid, .user-invalid-fallback) ~ .field-error-msg,
-.field-control[aria-invalid="true"] ~ .field-error-msg {
-  display: block;
-}
-
-/* ============================================================================
-   Accessible Breadcrumbs (Modern Web Guidance: breadcrumbs)
-   ============================================================================ */
-.breadcrumb > ol {
+/* Breadcrumbs */
+.breadcrumb ol {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 0.4rem;
-  margin: 0;
-  padding: 0;
   list-style: none;
+  padding: 0;
+  margin: 0;
   font-size: 0.8125rem;
+  color: var(--text-muted);
 }
 
-.breadcrumb > ol > li {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.breadcrumb > ol > li + li::before {
-  content: "/" / "";
+.breadcrumb li + li::before {
+  content: "/";
+  margin-inline-end: 0.4rem;
   color: var(--text-muted);
 }
 
@@ -662,19 +344,13 @@ dialog.editorial-dialog::backdrop {
   text-underline-offset: 0.2rem;
 }
 
-.breadcrumb a:hover {
-  color: var(--accent-forest);
-}
-
 .breadcrumb a[aria-current="page"] {
   color: var(--text-ink);
   font-weight: 700;
   text-decoration: none;
 }
 
-/* ============================================================================
-   Responsive Admin Data Tables (Modern Web Guidance: responsive-table)
-   ============================================================================ */
+/* Responsive Admin Data Tables */
 .admin-table-wrapper {
   overflow: auto;
   max-inline-size: 100%;
@@ -753,10 +429,6 @@ dialog.editorial-dialog::backdrop {
     background-color: var(--bg-stone);
   }
 
-  .admin-table tbody td {
-    border-block-end: 1px solid var(--border-stone);
-  }
-
   .admin-table tbody td[data-label]::before {
     content: attr(data-label) ": ";
     font-weight: 700;
@@ -764,49 +436,7 @@ dialog.editorial-dialog::backdrop {
   }
 }
 
-/* ============================================================================
-   Builder Tabs (Modern Web Guidance: tabs) & Isolated Print Export
-   ============================================================================ */
-.builder-tablist {
-  display: inline-flex;
-  flex-wrap: wrap;
-  gap: 0.25rem;
-  padding: 0.25rem;
-  border-radius: 10px;
-  border: 1px solid rgba(34, 34, 34, 0.06);
-  background-color: #f5f5f5;
-  max-inline-size: 100%;
-}
-
-.builder-tab {
-  position: relative;
-  flex: none;
-  padding: 0.5rem 0.9rem;
-  border: 0;
-  border-radius: 8px;
-  background: transparent;
-  color: rgba(0, 0, 0, 0.5);
-  font-size: 0.84rem;
-  font-weight: 500;
-  letter-spacing: -0.02em;
-  cursor: pointer;
-  transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
-}
-
-.builder-tab:hover {
-  color: #000000;
-}
-
-.builder-tab[aria-selected="true"] {
-  background-color: #ffffff;
-  color: #000000;
-  font-weight: 600;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06);
-}
-
-/* ============================================================================
-   Top Navigation Progress Bar, Action Toast & Mobile Navigation Drawer
-   ============================================================================ */
+/* Top Progress & Toasts */
 .top-progress-bar {
   appearance: none;
   border: 0 solid;
@@ -820,17 +450,12 @@ dialog.editorial-dialog::backdrop {
 }
 
 .top-progress-bar::-webkit-progress-value {
-  background: linear-gradient(90deg, var(--accent-forest), var(--accent-bronze));
-  transition: inline-size 0.2s ease-out;
-}
-
-.top-progress-bar::-moz-progress-bar {
-  background: linear-gradient(90deg, var(--accent-forest), var(--accent-bronze));
+  background: var(--studio-accent);
   transition: inline-size 0.2s ease-out;
 }
 
 .toast-region[popover] {
-  inset: 5.25rem 1rem auto auto;
+  inset: 4.5rem 1rem auto auto;
   margin: 0;
   padding: 0;
   border: 0;
@@ -838,12 +463,7 @@ dialog.editorial-dialog::backdrop {
   overflow: visible;
 }
 
-@media (min-width: 640px) {
-  .toast-region[popover] {
-    right: 1.25rem;
-  }
-}
-
+/* Mobile Menu Drawer with Smooth Staggered Motion */
 .mobile-nav-dialog {
   inset: 0;
   width: auto;
@@ -854,26 +474,18 @@ dialog.editorial-dialog::backdrop {
   padding: 0;
   border: 0;
   background: transparent;
+  overflow: hidden;
 }
 
 .mobile-nav-dialog::backdrop {
-  background: rgba(15, 23, 42, 0.52);
-  backdrop-filter: blur(4px);
+  background: rgba(0, 0, 0, 0.72);
+  backdrop-filter: blur(8px);
   opacity: 0;
-  transition: opacity 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .mobile-nav-dialog[data-state="open"]::backdrop {
   opacity: 1;
-}
-
-.no-scrollbar {
-  scrollbar-width: none;
-  -ms-overflow-style: none;
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
 }
 
 .mobile-nav-panel {
@@ -881,8 +493,8 @@ dialog.editorial-dialog::backdrop {
   transform: translate3d(100%, 0, 0);
   opacity: 0.75;
   transition:
-    transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
-    opacity 0.24s ease;
+    transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 0.35s ease;
 }
 
 .mobile-nav-dialog[data-state="open"] .mobile-nav-panel {
@@ -890,38 +502,61 @@ dialog.editorial-dialog::backdrop {
   opacity: 1;
 }
 
-.desktop-nav-link {
-  position: relative;
+.menu-stagger-item {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+  transition:
+    opacity 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: calc(var(--stagger-i, 0) * 45ms + 70ms);
 }
 
-.desktop-nav-link::after {
-  content: "";
-  position: absolute;
-  inset-inline: 0;
-  inset-block-end: 0;
-  height: 2px;
-  background-color: var(--accent-bronze);
-  transform: scaleX(0);
-  transform-origin: left center;
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.desktop-nav-link:hover::after,
-.desktop-nav-link[aria-current="page"]::after {
-  transform: scaleX(1);
+.mobile-nav-dialog[data-state="open"] .menu-stagger-item {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
 }
 
 @media (prefers-reduced-motion: reduce) {
   .mobile-nav-dialog::backdrop,
   .mobile-nav-panel,
-  .desktop-nav-link::after {
+  .menu-stagger-item {
     transition: none;
+  }
+  .menu-stagger-item {
+    opacity: 1;
+    transform: none;
   }
 }
 
-/* ============================================================================
-   Print / PDF Export Stylesheet (Clean Archival CV Output)
-   ============================================================================ */
+/* Builder Tabs */
+.builder-tablist {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-stone);
+  background-color: var(--bg-stone);
+}
+
+.builder-tab {
+  padding: 0.5rem 0.9rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.builder-tab[aria-selected="true"] {
+  background-color: var(--bg-surface);
+  color: var(--text-ink);
+  font-weight: 600;
+}
+
+/* Print / PDF Export */
 @media print {
   .no-print,
   .site-header,
@@ -939,14 +574,6 @@ dialog.editorial-dialog::backdrop {
   main {
     max-width: 100% !important;
     padding: 0 !important;
-  }
-
-  #builder-print-sheet {
-    border: 0 !important;
-    box-shadow: none !important;
-    padding: 0 !important;
-    margin: 0 !important;
-    max-width: 100% !important;
   }
 
   section {

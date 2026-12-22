@@ -214,9 +214,6 @@ export function AtmosphereProvider({
 
   const [effect, setEffectState] = useState<WeatherEffectMode>(defaultEffect);
   const [palette, setPaletteState] = useState<ScenePaletteMode>(defaultPalette);
-  const [lastActiveEffect, setLastActiveEffect] = useState<Exclude<WeatherEffectMode, "off">>(
-    defaultEffect === "off" ? "rain" : defaultEffect
-  );
   const [soundPlaying, setSoundPlaying] = useState(false);
   const [soundPresetId, setSoundPresetId] = useState<number | null>(null);
   const userAudioEnabledRef = useRef(false);
@@ -228,24 +225,11 @@ export function AtmosphereProvider({
     "Kerala Monsoon Rain";
 
   useEffect(() => {
-    let savedEffect: WeatherEffectMode | null = null;
     let savedPalette: ScenePaletteMode | null = null;
     try {
       const raw = window.localStorage.getItem(STORAGE_KEY);
       if (raw) {
-        const parsed = JSON.parse(raw) as { effect?: string; palette?: string };
-        if (
-          parsed.effect === "rain" ||
-          parsed.effect === "snow" ||
-          parsed.effect === "petals" ||
-          parsed.effect === "fireflies" ||
-          parsed.effect === "mist" ||
-          parsed.effect === "stars" ||
-          parsed.effect === "breeze" ||
-          parsed.effect === "off"
-        ) {
-          savedEffect = parsed.effect;
-        }
+        const parsed = JSON.parse(raw) as { palette?: string };
         if (
           parsed.palette === "monsoon" ||
           parsed.palette === "terracotta" ||
@@ -270,18 +254,11 @@ export function AtmosphereProvider({
       // Ignore storage access restriction errors gracefully
     }
 
-    const prefersReduced =
-      typeof window !== "undefined" &&
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-    const resolvedEffect = savedEffect ?? (prefersReduced ? "off" : defaultEffect);
+    const resolvedEffect: WeatherEffectMode = defaultEffect;
     const resolvedPalette = savedPalette ?? defaultPalette;
 
     setEffectState(resolvedEffect);
     setPaletteState(resolvedPalette);
-    if (resolvedEffect !== "off") {
-      setLastActiveEffect(resolvedEffect);
-    }
     setHydrated(true);
 
     return () => {
@@ -318,12 +295,8 @@ export function AtmosphereProvider({
 
   useEffect(() => {
     if (!hydrated || typeof document === "undefined") return;
-    if (isAdminRoute) {
-      delete document.documentElement.dataset.scenePalette;
-      return;
-    }
-    document.documentElement.dataset.scenePalette = palette;
-  }, [palette, hydrated, isAdminRoute]);
+    delete document.documentElement.dataset.scenePalette;
+  }, [hydrated]);
 
   const persistUserChoice = useCallback(
     (nextEffect: WeatherEffectMode, nextPalette: ScenePaletteMode) => {
@@ -342,9 +315,6 @@ export function AtmosphereProvider({
   const setEffect = useCallback(
     (next: WeatherEffectMode, silent = false) => {
       setEffectState(next);
-      if (next !== "off") {
-        setLastActiveEffect(next);
-      }
       persistUserChoice(next, palette);
       if (!silent) {
         const optionLabel = WEATHER_OPTIONS.find((item) => item.id === next)?.label ?? next;
@@ -475,33 +445,11 @@ export function AtmosphereProvider({
 
   return (
     <AtmosphereContext.Provider value={value}>
-      {!isAdminRoute ? (
-        <>
-          <div
-            aria-hidden="true"
-            className={`no-print pointer-events-none fixed inset-0 -z-10 overflow-hidden ${
-              effect !== "off" ? "scene-backdrop-animated" : ""
-            }`}
-          >
-            <div className="scene-backdrop-orb-a" />
-            <div className="scene-backdrop-orb-b" />
-            <div className="scene-backdrop-orb-c" />
-          </div>
-          <AtmosphericParticleCanvas effect={effect} palette={palette} />
-        </>
+      {!isAdminRoute && effect !== "off" ? (
+        <AtmosphericParticleCanvas effect={effect} palette={palette} />
       ) : null}
 
       {children}
-
-      {!isAdminRoute ? (
-        <AtmosphereFloatingDock
-          effect={effect}
-          palette={palette}
-          lastActiveEffect={lastActiveEffect}
-          setEffect={setEffect}
-          setPalette={setPalette}
-        />
-      ) : null}
     </AtmosphereContext.Provider>
   );
 }
@@ -934,7 +882,7 @@ function AtmosphericParticleCanvas({
   );
 }
 
-function AtmosphereFloatingDock({
+export function AtmosphereFloatingDock({
   effect,
   palette,
   lastActiveEffect,

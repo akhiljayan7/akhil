@@ -83,12 +83,12 @@ export async function AdSlotBanner({
         aria-label={directAd.disclosure_label}
         className="colourful-card no-print my-6 rounded-[14px] p-5"
       >
-        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#6e6e6e]">
-          <span className="font-medium text-black">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
+          <span className="font-medium text-[var(--text-ink)]">
             {directAd.disclosure_label}
             {directAd.sponsor_name ? ` - ${directAd.sponsor_name}` : ""}
           </span>
-          <Link href={ROUTES.disclosures} className="underline hover:text-black">
+          <Link href={ROUTES.disclosures} className="underline hover:text-[var(--text-ink)]">
             Disclosure
           </Link>
         </div>
@@ -150,14 +150,14 @@ export async function AdSlotBanner({
                 className="h-11 w-16 shrink-0 rounded-[6px] border border-black/[0.08] object-cover"
               />
             ) : null}
-            <p className="text-sm font-medium text-black">{directAd.title}</p>
+            <p className="text-sm font-medium text-[var(--text-ink)]">{directAd.title}</p>
           </div>
           {safeTargetUrl ? (
             <a
               href={safeTargetUrl}
               target="_blank"
               rel="noopener noreferrer sponsored"
-              className="inline-flex items-center gap-1.5 rounded-[8px] bg-black px-3.5 py-1.5 text-xs font-medium text-white no-underline hover:bg-black/80"
+              className="heritage-accent-pill inline-flex items-center gap-1.5 rounded-[8px] px-3.5 py-1.5 text-xs font-semibold no-underline hover:opacity-90"
             >
               <span>Visit sponsor</span>
               <ExternalLink size={12} aria-hidden="true" />
@@ -179,9 +179,9 @@ export async function AdSlotBanner({
     return (
       <aside
         aria-label="Advertisement"
-        className="no-print my-6 min-h-[120px] rounded-[12px] border border-black/[0.08] bg-[#fafafa] p-4 text-center"
+        className="studio-tile no-print my-6 min-h-[120px] rounded-[12px] p-4 text-center"
       >
-        <p className="mb-2 text-[11px] font-medium text-[#6e6e6e]">{adsenseAd.disclosure_label}</p>
+        <p className="mb-2 text-[11px] font-medium text-[var(--text-muted)]">{adsenseAd.disclosure_label}</p>
         <ins
           className="adsbygoogle block"
           data-ad-client={env.NEXT_PUBLIC_ADSENSE_CLIENT_ID}
@@ -200,38 +200,38 @@ export async function AdSlotBanner({
   return (
     <aside
       aria-label="Reserved advertisement and media space"
-      className="colourful-card no-print rounded-[16px] border border-dashed border-black/20 p-5"
+      className="colourful-card no-print rounded-[16px] border border-dashed border-[var(--border-strong)] p-5"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#6e6e6e]">
-        <span className="font-medium text-black">
+      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
+        <span className="font-medium text-[var(--text-ink)]">
           {mediaKind === "video"
             ? "Sponsored & Trending Video Space"
             : mediaKind === "photo"
               ? "Sponsored Photo & Display Ad Space"
               : "Sponsored Media Space"}
         </span>
-        <Link href={ROUTES.disclosures} className="underline hover:text-black">
+        <Link href={ROUTES.disclosures} className="underline hover:text-[var(--text-ink)]">
           Ad Disclosure
         </Link>
       </div>
 
-      <div className="mt-3 flex min-h-[160px] flex-col items-center justify-center rounded-[10px] border border-black/[0.06] bg-white px-5 py-7 text-center">
+      <div className="mt-3 flex min-h-[160px] flex-col items-center justify-center rounded-[10px] border border-[var(--border-stone)] bg-[var(--bg-stone)] px-5 py-7 text-center">
         {mediaKind === "video" ? (
-          <PlayCircle size={28} strokeWidth={1.5} className="text-black/60" aria-hidden="true" />
+          <PlayCircle size={28} strokeWidth={1.5} className="text-[var(--text-muted)]" aria-hidden="true" />
         ) : (
-          <ImageIcon size={28} strokeWidth={1.5} className="text-black/60" aria-hidden="true" />
+          <ImageIcon size={28} strokeWidth={1.5} className="text-[var(--text-muted)]" aria-hidden="true" />
         )}
-        <p className="mt-2.5 text-sm font-semibold tracking-[-0.02em] text-black">
+        <p className="mt-2.5 text-sm font-semibold tracking-[-0.02em] text-[var(--text-ink)]">
           {placeholderTitle}
         </p>
-        <p className="mt-1 max-w-md text-xs leading-relaxed text-[#6e6e6e]">
+        <p className="mt-1 max-w-md text-xs leading-relaxed text-[var(--text-muted)]">
           {placeholderHint}
         </p>
         <div className="mt-4 flex flex-wrap justify-center gap-4 text-xs">
-          <Link href={ROUTES.employers} className="font-medium text-black underline underline-offset-4">
+          <Link href={ROUTES.employers} className="font-medium text-[var(--text-ink)] underline underline-offset-4">
             Sponsor and partner inquiry
           </Link>
-          <Link href={ROUTES.adminLogin} className="text-[#6e6e6e] hover:text-black">
+          <Link href={ROUTES.adminLogin} className="text-[var(--text-muted)] hover:text-[var(--text-ink)]">
             Manage in admin
           </Link>
         </div>

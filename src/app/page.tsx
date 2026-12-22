@@ -1,28 +1,17 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import {
-  Award,
-  BookOpen,
-  Compass,
-  FileText,
-  Gamepad2,
-  Landmark,
-  Mail,
-  PenLine,
-  ScrollText,
-  Sparkles,
-  UserCheck,
-} from "lucide-react";
-import { HeritageQuizCard } from "@/components/heritage/HeritageQuizCard";
-import { AtmosphereQuickStrip } from "@/components/layout/AtmosphericEffects";
+import { ArrowUpRight, Mail, MapPin, Music2, PlayCircle } from "lucide-react";
 import { AdSlotBanner } from "@/components/monetisation/AdSlotBanner";
 import { VERIFIED_PORTFOLIO } from "@/data/verified-profile";
+import { isSafeHttpUrl } from "@/lib/careers/validation";
+import { normalizeVacancySearchParams, searchVacancies } from "@/lib/careers/vacancies-repository";
 import { ROUTES, SITE_URL } from "@/lib/routes";
+import { getSiteStudioConfig } from "@/lib/studio/site-studio";
 
 export const metadata: Metadata = {
   title: { absolute: "Akhil T J — Museologist, Portfolio & Heritage Jobs" },
   description:
-    "Official website of Akhil Thattaruparambil Jayan (Akhil T J), museologist and heritage professional. Explore portfolio works, museum & conservation jobs, and free CV and letter builders.",
+    "Official website of Akhil Thattaruparambil Jayan (Akhil T J), museologist and heritage professional. Portfolio and international heritage job listings.",
   alternates: {
     canonical: SITE_URL,
   },
@@ -31,13 +20,13 @@ export const metadata: Metadata = {
     url: SITE_URL,
     title: "Akhil T J — Museologist, Portfolio & Heritage Jobs",
     description:
-      "Portfolio of Akhil Thattaruparambil Jayan (Akhil T J), international heritage job board, and free museum & academic CV builders.",
+      "Portfolio of Akhil Thattaruparambil Jayan (Akhil T J) and international heritage and museum job listings.",
     images: [
       {
         url: "/images/heritage-museum-gallery.jpg",
         width: 1200,
         height: 630,
-        alt: "Museology portfolio and heritage career platform by Akhil T J",
+        alt: "Akhil T J — Museology portfolio and heritage job listings",
       },
     ],
   },
@@ -45,434 +34,424 @@ export const metadata: Metadata = {
 
 export const dynamic = "force-dynamic";
 
-const BENTO_TOP_CARDS = [
+const PORTFOLIO_SHOWCASE = [
   {
-    eyebrow: "MUSEUM PLANNING",
+    tag: "Museum planning",
     title: "Vazhachal Forest Museum",
-    summary: "Detailed project report (DPR) converting an interpretation space into a natural history museum.",
+    summary:
+      "Detailed project report (DPR) converting an interpretation centre into a natural history museum.",
     href: `${ROUTES.portfolio}#vazhachal`,
-    cta: "See project",
     image: "/images/hero-vazhachal-rainforest.jpg",
     alt: "Wooden canopy walkway beside a misty forest waterfall",
-    badgeClass: "bg-emerald-100 text-emerald-950",
-    accentBar: "from-emerald-600 to-teal-500",
   },
   {
-    eyebrow: "CONSERVATION",
-    title: "Manuscript care",
-    summary: "Documentation and treatment practice across paintings, paper and palm-leaf manuscripts.",
+    tag: "Conservation",
+    title: "ASSF manuscript conservation",
+    summary:
+      "Documentation and conservation practice across paintings, paper, and palm-leaf manuscripts.",
     href: `${ROUTES.portfolio}#assf-manuscripts`,
-    cta: "See conservation",
     image: "/images/conservation-manuscripts-studio.jpg",
-    alt: "Palm-leaf manuscripts arranged with natural pigments, brushes, and a brass magnifying glass",
-    badgeClass: "bg-amber-100 text-amber-950",
-    accentBar: "from-amber-600 to-orange-500",
+    alt: "Palm-leaf manuscripts arranged with natural pigments and brushes",
   },
   {
-    eyebrow: "CURATION",
-    title: "Museum exhibitions",
-    summary: "Academic exhibitions, design suites, workshops and public heritage outreach in Kerala.",
+    tag: "Exhibitions & outreach",
+    title: "Museum exhibitions and curation",
+    summary:
+      "Exhibition design, academic installations, and public heritage interpretation in Kerala.",
     href: `${ROUTES.portfolio}#exhibitions`,
-    cta: "See exhibitions",
     image: "/images/heritage-museum-gallery.jpg",
-    alt: "Museum exhibition hall with arched walls and illuminated glass display cases",
-    badgeClass: "bg-rose-100 text-rose-950",
-    accentBar: "from-rose-600 to-pink-500",
+    alt: "Illuminated museum gallery hall with arched passages",
   },
 ];
 
-export default function HomePage() {
+function getEmbedUrl(rawUrl: string): string | null {
+  try {
+    const parsed = new URL(rawUrl);
+    const host = parsed.hostname.replace(/^www\./, "").toLowerCase();
+    if (host === "youtu.be") {
+      const id = parsed.pathname.split("/").filter(Boolean)[0];
+      return id ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}` : null;
+    }
+    if (host === "youtube.com" || host === "m.youtube.com" || host === "youtube-nocookie.com") {
+      if (parsed.pathname.startsWith("/watch")) {
+        const id = parsed.searchParams.get("v");
+        return id ? `https://www.youtube-nocookie.com/embed/${encodeURIComponent(id)}` : null;
+      }
+      const parts = parsed.pathname.split("/").filter(Boolean);
+      if ((parts[0] === "shorts" || parts[0] === "embed" || parts[0] === "live") && parts[1]) {
+        return `https://www.youtube-nocookie.com/embed/${encodeURIComponent(parts[1])}`;
+      }
+    }
+    if (host === "vimeo.com" || host === "player.vimeo.com") {
+      const parts = parsed.pathname.split("/").filter(Boolean);
+      const id = parts[parts.length - 1];
+      if (id && /^\d+$/.test(id)) {
+        return `https://player.vimeo.com/video/${id}`;
+      }
+    }
+  } catch {
+    return null;
+  }
+  return null;
+}
+
+export default async function HomePage() {
+  const [studio, jobsResult] = await Promise.all([
+    getSiteStudioConfig(),
+    searchVacancies(normalizeVacancySearchParams({ pageSize: "4" })),
+  ]);
+
+  const latestJobs = jobsResult.vacancies.slice(0, 4);
+  const hasVideo =
+    studio.showVideoSection && studio.featuredVideoUrl && isSafeHttpUrl(studio.featuredVideoUrl);
+  const embedVideoUrl = hasVideo ? getEmbedUrl(studio.featuredVideoUrl) : null;
+  const videoPoster =
+    studio.featuredVideoThumbnail && isSafeHttpUrl(studio.featuredVideoThumbnail)
+      ? studio.featuredVideoThumbnail
+      : undefined;
+  const hasAudio =
+    studio.showAudioSection && studio.featuredAudioUrl && isSafeHttpUrl(studio.featuredAudioUrl);
+
   return (
-    <main className="relative">
-      {/* 1. Asymmetric Editorial Hero + Large Identity & Big Portrait & Name Tag */}
-      <section aria-labelledby="hero-main-heading" className="relative overflow-hidden">
-        <div className="mx-auto max-w-[1200px] px-4 pt-6 pb-8 sm:px-8 sm:pt-12 sm:pb-16">
-          <div className="grid gap-6 lg:grid-cols-12 lg:items-center lg:gap-10">
-            <div className="min-w-0 text-left lg:col-span-6">
-              <h1
-                id="hero-main-heading"
-                className="font-editorial scene-hero-text text-[3.5rem] leading-[0.94] font-extrabold tracking-[-0.04em] sm:text-[4.75rem] lg:text-[5.75rem]"
-              >
-                Akhil T J
-              </h1>
+    <main className="mx-auto max-w-[1280px] space-y-12 px-4 pt-6 pb-12 sm:space-y-16 sm:px-6 sm:pt-10">
+      {/* 1. Editorial Studio Hero Bento */}
+      <section aria-labelledby="hero-main-heading" className="grid gap-4 lg:grid-cols-12">
+        <div className="studio-tile flex min-w-0 flex-col justify-between rounded-2xl p-6 sm:p-10 lg:col-span-7">
+          <div>
+            <p className="text-xs font-medium uppercase tracking-[0.08em] text-[var(--text-muted)]">
+              {VERIFIED_PORTFOLIO.location} · ICOM Member
+            </p>
+            <h1
+              id="hero-main-heading"
+              className="mt-4 text-[2.75rem] leading-[0.95] font-bold tracking-[-0.04em] text-[var(--text-ink)] sm:text-[4rem] lg:text-[4.75rem]"
+            >
+              {studio.heroTitle}
+            </h1>
+            <p className="mt-4 max-w-[46ch] text-base leading-relaxed text-[var(--text-muted)] sm:text-lg">
+              <span className="font-medium text-[var(--text-ink)]">{studio.heroSubtitle}.</span>{" "}
+              {studio.heroDescription}
+            </p>
+          </div>
 
-              <p className="scene-hero-sub mt-4 max-w-[44ch] text-[15px] leading-relaxed sm:mt-5 sm:text-lg">
-                <strong className="scene-hero-strong font-semibold">
-                  Museologist and heritage professional.
-                </strong>{" "}
-                Portfolio, heritage job listings, and free CV and cover-letter tools.
-              </p>
-
-              <div className="mt-5 flex flex-wrap items-center gap-2.5 sm:mt-6 sm:gap-3">
-                <Link
-                  href={ROUTES.portfolio}
-                  className="heritage-accent-pill inline-flex min-h-[44px] items-center justify-center rounded-full px-5 text-xs font-semibold whitespace-nowrap no-underline transition hover:opacity-90 sm:h-11 sm:px-6 sm:text-sm"
-                >
-                  See portfolio
-                </Link>
-                <Link
-                  href={ROUTES.cvBuilder}
-                  className="inline-flex min-h-[44px] items-center justify-center rounded-full border border-black/15 bg-white px-5 text-xs font-semibold whitespace-nowrap text-black no-underline transition hover:border-black sm:h-11 sm:px-6 sm:text-sm"
-                >
-                  CV and letter tools
-                </Link>
-              </div>
-
-              {/* Compact Weather & Colour Bar shown inline on desktop; mobile uses Menu tab */}
-              <div className="mt-6 hidden md:block">
-                <AtmosphereQuickStrip />
-              </div>
-            </div>
-
-            {/* Right Prominent Big Portrait & Name Tag Card */}
-            <div className="min-w-0 lg:col-span-6">
-              <article className="grok-bento-card overflow-hidden bg-white p-4 text-left shadow-sm sm:p-6">
-                <div className="flex flex-row items-start gap-3.5 sm:items-center sm:gap-5">
-                  <img
-                    src={VERIFIED_PORTFOLIO.portraitImage}
-                    alt="Portrait of Akhil Thattaruparambil Jayan at the 27th ICOM General Conference"
-                    width={160}
-                    height={160}
-                    fetchPriority="high"
-                    className="h-24 w-24 shrink-0 rounded-[16px] border-2 border-black/10 object-cover shadow-sm sm:h-36 sm:w-36 sm:rounded-[20px]"
-                  />
-                  <div className="min-w-0 flex-1 space-y-1.5 sm:space-y-2">
-                    <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                      <span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-bold text-white sm:px-3 sm:text-[11px]">
-                        ICOM member
-                      </span>
-                      <span className="text-[11px] font-medium text-slate-600 sm:text-xs">
-                        {VERIFIED_PORTFOLIO.location}
-                      </span>
-                    </div>
-                    <p className="text-lg leading-tight font-bold tracking-[-0.02em] text-black sm:text-2xl">
-                      {VERIFIED_PORTFOLIO.fullName}
-                    </p>
-                    <p className="text-xs font-medium text-[var(--accent-forest)] sm:text-sm">
-                      Museologist and heritage professional
-                    </p>
-                    <p className="text-xs leading-relaxed text-slate-600">
-                      MA Museology graduate. Attended the 27th ICOM General Conference in Dubai alongside work across museums, manuscripts, and heritage documentation.
-                    </p>
-                  </div>
-                </div>
-              </article>
-            </div>
+          <div className="mt-8 flex flex-wrap items-center gap-3">
+            <Link
+              href={ROUTES.portfolio}
+              className="heritage-accent-pill inline-flex h-11 items-center justify-center rounded-full px-6 text-sm font-semibold no-underline transition hover:opacity-90"
+            >
+              View portfolio
+            </Link>
+            <Link
+              href={ROUTES.jobs}
+              className="inline-flex h-11 items-center justify-center rounded-full border border-[var(--border-strong)] bg-[var(--bg-stone)] px-6 text-sm font-semibold text-[var(--text-ink)] no-underline transition hover:border-[var(--text-muted)]"
+            >
+              Job listings
+            </Link>
           </div>
         </div>
+
+        {/* Studio Identity & Portrait Card */}
+        <aside className="studio-tile flex min-w-0 flex-col justify-between rounded-2xl p-6 sm:p-8 lg:col-span-5">
+          <div className="flex items-start gap-4">
+            <img
+              src={VERIFIED_PORTFOLIO.portraitImage}
+              alt={`Portrait of ${VERIFIED_PORTFOLIO.fullName}`}
+              width={112}
+              height={112}
+              fetchPriority="high"
+              className="h-24 w-24 shrink-0 rounded-xl border border-[var(--border-stone)] object-cover sm:h-28 sm:w-28"
+            />
+            <div className="min-w-0">
+              <span className="inline-flex rounded-full border border-[var(--border-strong)] bg-[var(--bg-stone)] px-2.5 py-0.5 text-[11px] font-semibold text-[var(--studio-accent)]">
+                ICOM Member
+              </span>
+              <p className="mt-2 text-lg leading-snug font-bold tracking-[-0.02em] text-[var(--text-ink)]">
+                {VERIFIED_PORTFOLIO.fullName}
+              </p>
+              <p className="mt-1 text-xs text-[var(--text-muted)]">MA Museology</p>
+            </div>
+          </div>
+
+          <dl className="mt-6 grid grid-cols-2 gap-3 border-t border-[var(--border-stone)] pt-5 text-xs">
+            <div>
+              <dt className="text-[var(--text-muted)]">Museum planning</dt>
+              <dd className="mt-0.5 font-semibold text-[var(--text-ink)]">Vazhachal DPR</dd>
+            </div>
+            <div>
+              <dt className="text-[var(--text-muted)]">Conservation</dt>
+              <dd className="mt-0.5 font-semibold text-[var(--text-ink)]">ASSF &amp; Deccan College</dd>
+            </div>
+            <div>
+              <dt className="text-[var(--text-muted)]">Research</dt>
+              <dd className="mt-0.5 font-semibold text-[var(--text-ink)]">PAMA Institute</dd>
+            </div>
+            <div>
+              <dt className="text-[var(--text-muted)]">Conference</dt>
+              <dd className="mt-0.5 font-semibold text-[var(--text-ink)]">27th ICOM Dubai 2025</dd>
+            </div>
+          </dl>
+        </aside>
       </section>
 
-      <div className="mx-auto max-w-[1200px] space-y-10 px-4 pb-12 sm:space-y-14 sm:px-8 sm:pb-14">
-        {/* 2. Grok-Style Asymmetric Bento Showcase Grid */}
-        <section aria-label="Core heritage showcase" className="space-y-4 sm:space-y-5">
-          <div className="grok-rule pt-4">
-            <p className="text-xs font-bold text-[var(--accent-bronze)]">Practice and focus</p>
+      {/* 2. Selected Portfolio Works */}
+      {studio.showPortfolioSection ? (
+        <section aria-labelledby="selected-works-heading" className="space-y-4">
+          <div className="flex items-baseline justify-between gap-4">
+            <h2
+              id="selected-works-heading"
+              className="text-sm font-bold uppercase tracking-[0.06em] text-[var(--text-ink)] sm:text-base"
+            >
+              Selected portfolio
+            </h2>
+            <Link
+              href={ROUTES.portfolio}
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--text-muted)] no-underline hover:text-[var(--text-ink)]"
+            >
+              <span>Full portfolio</span>
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </Link>
           </div>
 
-          {/* Row 1: 3 Equal Bento Cards */}
-          <div className="grid gap-4 sm:gap-5 md:grid-cols-3">
-            {BENTO_TOP_CARDS.map((card, index) => (
-              <article
-                key={card.title}
-                className="grok-bento-card flex flex-col justify-between overflow-hidden text-left transition hover:shadow-md"
+          <div className="grid gap-4 md:grid-cols-3">
+            {PORTFOLIO_SHOWCASE.map((item, idx) => (
+              <Link
+                key={item.title}
+                href={item.href}
+                className="studio-tile group flex flex-col justify-between overflow-hidden rounded-2xl p-4 no-underline transition hover:border-[var(--border-strong)]"
               >
-                <div className="p-4 pb-3 sm:p-6 sm:pb-4">
-                  <span
-                    className={`inline-flex rounded-full px-3 py-0.5 text-[11px] font-bold tracking-wide ${card.badgeClass}`}
-                  >
-                    {card.eyebrow}
-                  </span>
-                  <h2 className="mt-2.5 text-lg font-bold tracking-[-0.02em] text-black sm:mt-3 sm:text-xl">
-                    {card.title}
-                  </h2>
-                  <p className="mt-1.5 text-xs leading-relaxed text-slate-600 sm:mt-2">{card.summary}</p>
-                </div>
-
-                <div className="px-4 pb-4 sm:px-6">
-                  <div className="overflow-hidden rounded-[14px] border border-black/[0.08] bg-slate-900 sm:rounded-[18px]">
+                <div>
+                  <div className="overflow-hidden rounded-xl border border-[var(--border-stone)] bg-black">
                     <img
-                      src={card.image}
-                      alt={card.alt}
+                      src={item.image}
+                      alt={item.alt}
                       width={560}
                       height={340}
-                      loading={index === 0 ? undefined : "lazy"}
-                      className="aspect-[16/10] w-full object-cover"
+                      loading={idx === 0 ? undefined : "lazy"}
+                      className="aspect-[16/10] w-full object-cover transition duration-300 group-hover:scale-[1.02]"
                     />
                   </div>
-                  <div className="mt-3 sm:mt-4">
-                    <Link
-                      href={card.href}
-                      className="inline-flex min-h-[40px] items-center rounded-full border border-black/15 bg-white px-4 text-xs font-bold text-black no-underline transition hover:border-black sm:h-9 sm:min-h-0"
-                    >
-                      {card.cta}
-                    </Link>
-                  </div>
+                  <p className="mt-3.5 text-[11px] font-semibold uppercase tracking-[0.06em] text-[var(--studio-accent)]">
+                    {item.tag}
+                  </p>
+                  <h3 className="mt-1 text-base font-bold tracking-[-0.02em] text-[var(--text-ink)]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1.5 text-xs leading-relaxed text-[var(--text-muted)]">
+                    {item.summary}
+                  </p>
                 </div>
-                <div aria-hidden="true" className={`h-1.5 w-full bg-gradient-to-r ${card.accentBar}`} />
-              </article>
+              </Link>
             ))}
           </div>
-
-          {/* Row 2: 1-Col Profile Card + 2-Col Dashed Bento Career Toolkit Card (Grok "Your product" Pattern) */}
-          <div className="grid gap-5 md:grid-cols-3">
-            {/* Column 1: Profile & ICOM Card */}
-            <article className="grok-bento-card flex flex-col justify-between bg-gradient-to-br from-amber-50 via-white to-emerald-50 p-6 text-left">
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-bold text-amber-950">Museologist profile</span>
-                  <span className="rounded-full bg-emerald-600 px-2.5 py-0.5 text-[10px] font-bold text-white">
-                    ICOM member
-                  </span>
-                </div>
-
-                <div className="mt-4 flex items-center gap-3.5">
-                  <img
-                    src={VERIFIED_PORTFOLIO.portraitImage}
-                    alt="Portrait of Akhil T J at an international museum conference"
-                    width={68}
-                    height={68}
-                    fetchPriority="high"
-                    className="h-16 w-16 shrink-0 rounded-[16px] border-2 border-white object-cover shadow-sm"
-                  />
-                  <div className="min-w-0">
-                    <p className="text-base font-bold text-black">Akhil T J</p>
-                    <p className="text-xs text-slate-600">{VERIFIED_PORTFOLIO.location}</p>
-                  </div>
-                </div>
-
-                <p className="mt-4 text-xs leading-relaxed text-slate-700">
-                  Attended the 27th ICOM General Conference in Dubai (November 2025) alongside fieldwork
-                  with ASSF, Deccan College, and PAMA Institute.
-                </p>
-              </div>
-
-              <div className="mt-5 flex flex-wrap gap-2">
-                <Link
-                  href={ROUTES.portfolio}
-                  className="heritage-accent-pill inline-flex h-9 items-center rounded-full px-4 text-xs font-bold no-underline"
-                >
-                  See the portfolio
-                </Link>
-                <a
-                  href="#contact"
-                  className="inline-flex h-9 items-center rounded-full border border-black/15 bg-white px-4 text-xs font-bold text-black no-underline hover:border-black"
-                >
-                  Contact
-                </a>
-              </div>
-            </article>
-
-            {/* Column 2-3 (Dashed Bento Card): Academic Credentials & CV Toolkit */}
-            <article className="grok-dashed-card flex flex-col justify-between p-6 text-left md:col-span-2 sm:p-8">
-              <div>
-                <div className="flex flex-wrap items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-indigo-100 px-3 py-1 text-xs font-bold text-indigo-950">
-                    <Landmark size={13} aria-hidden="true" />
-                    <span>Qualifications and tools</span>
-                  </span>
-                  <span className="text-xs font-semibold text-slate-500">Free templates</span>
-                </div>
-
-                <h2 className="mt-3 text-2xl font-bold tracking-[-0.02em] text-black">
-                  Academic profile and CV builder toolkit
-                </h2>
-                <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-slate-600">
-                  MA Museology (Grade A-) background paired with free academic, museum, conservation,
-                  and European-style CV and cover-letter builders with instant PDF export.
-                </p>
-
-                <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                  <div className="rounded-[16px] border border-black/[0.08] bg-white p-3.5">
-                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-[8px] bg-emerald-500 text-white">
-                      <Award size={14} aria-hidden="true" />
-                    </span>
-                    <p className="mt-2 text-xs font-bold text-black">MA Museology (Grade A-)</p>
-                  </div>
-                  <div className="rounded-[16px] border border-black/[0.08] bg-white p-3.5">
-                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-[8px] bg-teal-600 text-white">
-                      <Compass size={14} aria-hidden="true" />
-                    </span>
-                    <p className="mt-2 text-xs font-bold text-black">Vazhachal DPR</p>
-                  </div>
-                  <div className="rounded-[16px] border border-black/[0.08] bg-white p-3.5">
-                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-[8px] bg-amber-500 text-white">
-                      <ScrollText size={14} aria-hidden="true" />
-                    </span>
-                    <p className="mt-2 text-xs font-bold text-black">ASSF Conservation</p>
-                  </div>
-                  <div className="rounded-[16px] border border-black/[0.08] bg-white p-3.5">
-                    <span className="inline-flex h-7 w-7 items-center justify-center rounded-[8px] bg-indigo-600 text-white">
-                      <UserCheck size={14} aria-hidden="true" />
-                    </span>
-                    <p className="mt-2 text-xs font-bold text-black">Deccan &amp; PAMA</p>
-                  </div>
-                </div>
-              </div>
-
-              <div className="mt-6 flex flex-wrap gap-3">
-                <Link
-                  href={ROUTES.cvBuilder}
-                  className="heritage-accent-pill inline-flex h-10 items-center gap-1.5 rounded-full px-5 text-xs font-bold no-underline"
-                >
-                  <FileText size={14} aria-hidden="true" />
-                  <span>CV and letter tools</span>
-                </Link>
-                <Link
-                  href={ROUTES.letterBuilder}
-                  className="inline-flex h-10 items-center gap-1.5 rounded-full border border-black/15 bg-white px-5 text-xs font-bold text-black no-underline hover:border-black"
-                >
-                  <PenLine size={14} aria-hidden="true" />
-                  <span>Cover and motivation letters</span>
-                </Link>
-                <Link
-                  href={ROUTES.resources}
-                  className="inline-flex h-10 items-center gap-1.5 rounded-full border border-black/15 bg-white px-5 text-xs font-bold text-black no-underline hover:border-black"
-                >
-                  <BookOpen size={14} aria-hidden="true" />
-                  <span>Career resources</span>
-                </Link>
-              </div>
-            </article>
-          </div>
         </section>
+      ) : null}
 
-        <div className="grid gap-6 lg:grid-cols-2">
-          <AdSlotBanner
-            placement="home_inline"
-            showPreviewPlaceholder
-            mediaKind="photo"
-            placeholderTitle="Sponsored photo and display banner"
-            placeholderHint="Add a partner image banner or Google AdSense slot from Admin under Advertisements."
-          />
-          <AdSlotBanner
-            placement="trending_video"
-            showPreviewPlaceholder
-            mediaKind="video"
-            placeholderTitle="Trending video and YouTube spotlight"
-            placeholderHint="Supports YouTube URLs, YouTube Shorts, Vimeo, MP4 streams, and custom thumbnails."
-          />
-        </div>
-        <AdSlotBanner placement="careers_top_banner" />
-
-        {/* 3. Interactive Museum Quiz & Future Games Modular Row */}
-        <section aria-label="Interactive heritage quiz and future games" className="space-y-5">
-          <div className="grok-rule pt-4">
-            <p className="text-xs font-bold text-indigo-700">Interactive quiz and learning</p>
+      {/* 3. Heritage Job Listings Preview */}
+      {studio.showJobsPreviewSection ? (
+        <section aria-labelledby="jobs-preview-heading" className="space-y-4">
+          <div className="flex items-baseline justify-between gap-4">
+            <h2
+              id="jobs-preview-heading"
+              className="text-sm font-bold uppercase tracking-[0.06em] text-[var(--text-ink)] sm:text-base"
+            >
+              Heritage job listings
+            </h2>
+            <Link
+              href={ROUTES.jobs}
+              className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--text-muted)] no-underline hover:text-[var(--text-ink)]"
+            >
+              <span>All job listings</span>
+              <ArrowUpRight size={14} aria-hidden="true" />
+            </Link>
           </div>
 
-          <div className="grid gap-6 lg:grid-cols-12 lg:items-stretch">
-            <div className="lg:col-span-7">
-              <HeritageQuizCard />
-            </div>
-
-            <aside className="grok-dashed-card flex flex-col justify-between p-6 text-left lg:col-span-5">
-              <div>
-                <div className="flex items-center justify-between gap-2">
-                  <span className="inline-flex items-center gap-1.5 rounded-full bg-violet-100 px-3 py-1 text-xs font-bold text-violet-950">
-                    <Gamepad2 size={13} aria-hidden="true" />
-                    <span>Games hub</span>
-                  </span>
-                  <Sparkles size={16} className="text-amber-600" aria-hidden="true" />
+          <div className="studio-tile overflow-hidden rounded-2xl">
+            {latestJobs.length === 0 ? (
+              <div className="flex flex-col gap-4 p-6 sm:flex-row sm:items-center sm:justify-between">
+                <div>
+                  <p className="text-sm font-semibold text-[var(--text-ink)]">
+                    Museum, conservation, archive, and fellowship directory
+                  </p>
+                  <p className="mt-1 text-xs text-[var(--text-muted)]">
+                    Search active roles by country, sector, and deadline or submit an institutional vacancy.
+                  </p>
                 </div>
-                <h2 className="mt-3 text-xl font-bold tracking-[-0.02em] text-black">
-                  Space ready for more museum games
-                </h2>
-                <p className="mt-2 text-xs leading-relaxed text-slate-600">
-                  The quiz plays in a compact 10-question round so new heritage challenges and mini-games
-                  can sit right here beside it.
-                </p>
-              </div>
-
-              <div className="mt-5 grid gap-2.5 rounded-[18px] border border-black/[0.08] bg-white p-4 text-xs">
-                <p className="font-bold text-black">Quick links</p>
                 <div className="flex flex-wrap gap-2">
                   <Link
+                    href={ROUTES.jobs}
+                    className="heritage-accent-pill inline-flex h-10 items-center rounded-full px-5 text-xs font-semibold no-underline"
+                  >
+                    Open job directory
+                  </Link>
+                  <Link
                     href={ROUTES.employers}
-                    className="inline-flex h-8 items-center rounded-full border border-black/15 px-3.5 font-semibold text-black no-underline hover:border-black"
+                    className="inline-flex h-10 items-center rounded-full border border-[var(--border-strong)] px-4 text-xs font-semibold text-[var(--text-ink)] no-underline hover:bg-[var(--bg-stone)]"
                   >
                     Submit a job
                   </Link>
-                  <Link
-                    href={ROUTES.careersAccount}
-                    className="inline-flex h-8 items-center rounded-full border border-black/15 px-3.5 font-semibold text-black no-underline hover:border-black"
-                  >
-                    Job alerts
-                  </Link>
                 </div>
               </div>
-            </aside>
+            ) : (
+              <div className="divide-y divide-[var(--border-stone)]">
+                {latestJobs.map((job) => (
+                  <Link
+                    key={job.id}
+                    href={`${ROUTES.jobs}/${job.slug}`}
+                    className="grid gap-2 px-5 py-4 text-left no-underline transition hover:bg-[var(--bg-stone)] sm:grid-cols-12 sm:items-center sm:gap-4"
+                  >
+                    <div className="sm:col-span-5">
+                      <p className="text-sm font-semibold text-[var(--text-ink)]">{job.title}</p>
+                      <p className="mt-0.5 text-xs text-[var(--text-muted)]">
+                        {job.institution_name || job.institution_name_override || "Heritage Institution"}
+                      </p>
+                    </div>
+                    <p className="text-xs text-[var(--text-muted)] sm:col-span-3">
+                      {job.city ? `${job.city}, ${job.country}` : job.country}
+                    </p>
+                    <p className="text-xs text-[var(--text-muted)] sm:col-span-2">
+                      {job.is_rolling_deadline ? "Open deadline" : job.deadline_at || "Active"}
+                    </p>
+                    <div className="flex justify-start sm:col-span-2 sm:justify-end">
+                      <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--studio-accent)]">
+                        <span>Details</span>
+                        <ArrowUpRight size={13} aria-hidden="true" />
+                      </span>
+                    </div>
+                  </Link>
+                ))}
+              </div>
+            )}
           </div>
         </section>
+      ) : null}
 
-        {/* 4. Direct Contact Bento Callout */}
+      {/* 4. Featured Video & Audio Media (Managed from Admin Studio) */}
+      {hasVideo || hasAudio ? (
+        <section aria-label="Featured media" className="grid gap-4 lg:grid-cols-12">
+          {hasVideo ? (
+            <article
+              className={`studio-tile rounded-2xl p-5 ${hasAudio ? "lg:col-span-7" : "lg:col-span-12"}`}
+            >
+              <div className="mb-3 flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-[var(--studio-accent)]">
+                <PlayCircle size={15} aria-hidden="true" />
+                <span>{studio.featuredVideoTitle || "Featured video"}</span>
+              </div>
+              {embedVideoUrl ? (
+                <div className="overflow-hidden rounded-xl border border-[var(--border-stone)] bg-black">
+                  <iframe
+                    src={embedVideoUrl}
+                    title={studio.featuredVideoTitle || "Featured video"}
+                    loading="lazy"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                    allowFullScreen
+                    className="aspect-video w-full border-0"
+                  />
+                </div>
+              ) : (
+                <div className="overflow-hidden rounded-xl border border-[var(--border-stone)] bg-black">
+                  <video
+                    controls
+                    playsInline
+                    preload="metadata"
+                    poster={videoPoster}
+                    className="aspect-video w-full object-cover"
+                  >
+                    <source src={studio.featuredVideoUrl} />
+                  </video>
+                </div>
+              )}
+            </article>
+          ) : null}
+
+          {hasAudio ? (
+            <article
+              className={`studio-tile flex flex-col justify-between rounded-2xl p-5 ${
+                hasVideo ? "lg:col-span-5" : "lg:col-span-12"
+              }`}
+            >
+              <div>
+                <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.06em] text-[var(--studio-accent)]">
+                  <Music2 size={15} aria-hidden="true" />
+                  <span>Featured audio</span>
+                </div>
+                <h3 className="mt-2 text-base font-bold text-[var(--text-ink)]">
+                  {studio.featuredAudioTitle || "Heritage audio recording"}
+                </h3>
+                {studio.featuredAudioLicense ? (
+                  <p className="mt-1 text-xs text-[var(--text-muted)]">
+                    License: {studio.featuredAudioLicense}
+                  </p>
+                ) : null}
+              </div>
+              <audio
+                controls
+                preload="none"
+                src={studio.featuredAudioUrl}
+                className="mt-5 w-full"
+              />
+            </article>
+          ) : null}
+        </section>
+      ) : null}
+
+      {/* Admin-configured Ad Banners (only rendered if active in Admin) */}
+      <AdSlotBanner placement="home_inline" />
+      <AdSlotBanner placement="trending_video" />
+
+      {/* 5. Direct Contact */}
+      {studio.showContactSection ? (
         <section
           id="contact"
           tabIndex={-1}
           aria-labelledby="home-contact-heading"
-          className="grok-rule pt-8"
+          className="studio-tile rounded-2xl p-6 sm:p-8"
         >
-          <div className="dhl-callout-band overflow-hidden rounded-[28px] shadow-sm">
-            <div className="grid lg:grid-cols-12 lg:items-stretch">
-              <div className="relative min-h-[220px] overflow-hidden lg:col-span-5">
-                <img
-                  src="/images/heritage-museum-gallery.jpg"
-                  alt="Illuminated museum exhibition gallery with arched corridors"
-                  width={640}
-                  height={420}
-                  loading="lazy"
-                  className="h-full w-full object-cover"
-                />
-              </div>
+          <div className="grid gap-6 md:grid-cols-12 md:items-center">
+            <div className="md:col-span-7">
+              <p className="text-xs font-semibold uppercase tracking-[0.06em] text-[var(--text-muted)]">
+                Direct contact
+              </p>
+              <h2 id="home-contact-heading" className="gallery-h2 mt-2 text-[var(--text-ink)]">
+                Contact
+              </h2>
+              <p className="mt-2 max-w-[58ch] text-sm leading-relaxed text-[var(--text-muted)]">
+                For museum planning, manuscript conservation collaborations, or institutional job listings, write directly to Akhil T J.
+              </p>
+            </div>
 
-              <div className="flex flex-col justify-center p-6 text-left sm:p-8 lg:col-span-7">
-                <span className="inline-flex w-fit rounded-full bg-amber-200/80 px-3 py-1 text-xs font-bold text-amber-950">
-                  Direct contact
+            <div className="flex flex-col gap-3 md:col-span-5 md:items-end">
+              <a
+                href={`mailto:${VERIFIED_PORTFOLIO.contact.email}`}
+                className="heritage-accent-pill inline-flex h-11 w-fit items-center gap-2 rounded-full px-5 text-sm font-semibold no-underline transition hover:opacity-90"
+              >
+                <Mail size={15} aria-hidden="true" />
+                <span>{VERIFIED_PORTFOLIO.contact.email}</span>
+              </a>
+              <div className="flex flex-wrap items-center gap-4 text-xs text-[var(--text-muted)]">
+                <span className="inline-flex items-center gap-1">
+                  <MapPin size={12} aria-hidden="true" />
+                  <span>{VERIFIED_PORTFOLIO.location}</span>
                 </span>
-                <h2 id="home-contact-heading" className="gallery-h2 mt-2.5 text-black">
-                  Contact
-                </h2>
-                <p className="mt-2 max-w-[65ch] text-sm leading-relaxed text-[#334155]">
-                  For museum planning, conservation projects, research collaborations, or feedback on
-                  this website, write directly to Akhil T J:
-                </p>
-
-                <div className="mt-4 flex flex-wrap items-center gap-4 text-sm">
-                  <a
-                    href={`mailto:${VERIFIED_PORTFOLIO.contact.email}`}
-                    className="heritage-accent-pill inline-flex items-center gap-2 rounded-full px-5 py-2.5 font-bold no-underline"
-                  >
-                    <Mail size={15} aria-hidden="true" />
-                    <span>{VERIFIED_PORTFOLIO.contact.email}</span>
-                  </a>
-                  <span className="font-medium text-[#334155]">{VERIFIED_PORTFOLIO.location}</span>
-                </div>
-
-                <div className="mt-4 flex flex-wrap gap-5 text-xs font-semibold">
-                  <a
-                    href={VERIFIED_PORTFOLIO.contact.linkedinUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-[var(--accent-forest)] underline"
-                  >
-                    LinkedIn profile for Akhil T J
-                  </a>
-                  <a
-                    href={VERIFIED_PORTFOLIO.contact.instagramUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-black underline"
-                  >
-                    Instagram account {VERIFIED_PORTFOLIO.contact.instagramHandle}
-                  </a>
-                  <Link href={ROUTES.portfolio} className="text-black underline">
-                    See full contact details in portfolio
-                  </Link>
-                </div>
+                <a
+                  href={VERIFIED_PORTFOLIO.contact.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[var(--text-ink)] underline"
+                >
+                  LinkedIn
+                </a>
+                <a
+                  href={VERIFIED_PORTFOLIO.contact.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[var(--text-ink)] underline"
+                >
+                  Instagram
+                </a>
               </div>
             </div>
           </div>
         </section>
-      </div>
+      ) : null}
     </main>
   );
 }

@@ -7,18 +7,15 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { TopProgressBar } from "@/components/layout/TopProgressBar";
 import { AdSenseScript } from "@/components/monetisation/AdSenseScript";
 import { VERIFIED_PORTFOLIO } from "@/data/verified-profile";
-import { getAtmosphereDefaults } from "@/lib/monetisation/repository";
 import { ROUTES, SITE_URL } from "@/lib/routes";
+import { getSiteStudioConfig } from "@/lib/studio/site-studio";
 import "./globals.css";
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#0f766e" },
-    { media: "(prefers-color-scheme: dark)", color: "#1e1b4b" },
-  ],
+  themeColor: "#000000",
 };
 
 export const metadata: Metadata = {
@@ -27,17 +24,16 @@ export const metadata: Metadata = {
   authors: [{ name: VERIFIED_PORTFOLIO.fullName, url: `${SITE_URL}${ROUTES.portfolio}` }],
   creator: VERIFIED_PORTFOLIO.fullName,
   publisher: VERIFIED_PORTFOLIO.fullName,
-  category: "Museology, Heritage Management & Recruitment",
+  category: "Museology, Cultural Heritage & Jobs",
   keywords: [
     "Akhil T J",
     "Akhil Thattaruparambil Jayan",
     "Museologist Kerala",
     "MA Museology",
     "Heritage Jobs",
-    "Museum Vacancies India",
+    "Museum Vacancies",
     "Conservation Fellowships",
     "Vazhachal Forest Museum",
-    "Museum CV Builder",
     "ICOM Member",
     "PAMA Institute",
     "Deccan College",
@@ -61,11 +57,11 @@ export const metadata: Metadata = {
       : undefined,
   },
   title: {
-    default: "Akhil T J — Museologist and heritage professional",
+    default: "Akhil T J — Museologist, Portfolio & Heritage Jobs",
     template: "%s | Akhil T J",
   },
   description:
-    "Portfolio of Akhil Thattaruparambil Jayan (Akhil T J), museologist and heritage professional, with heritage job listings and free CV and cover-letter tools.",
+    "Portfolio of Akhil Thattaruparambil Jayan (Akhil T J), museologist and heritage professional, alongside curated heritage and museum job listings.",
   icons: {
     icon: [
       { url: "/icon.svg?v=2", type: "image/svg+xml" },
@@ -78,29 +74,23 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: SITE_URL,
     siteName: "Akhil Thattaruparambil Jayan",
-    title: "Akhil T J — Museologist and heritage professional",
+    title: "Akhil T J — Museologist, Portfolio & Heritage Jobs",
     description:
-      "Portfolio of Akhil Thattaruparambil Jayan (Akhil T J), with heritage job listings and free CV and cover-letter tools.",
+      "Portfolio of Akhil Thattaruparambil Jayan (Akhil T J), museologist and heritage professional, with museum and conservation job listings.",
     images: [
       {
         url: "/images/heritage-museum-gallery.jpg",
         width: 1200,
         height: 630,
-        alt: "Museology portfolio and heritage career platform by Akhil T J",
-      },
-      {
-        url: "/images/akhil-portrait.jpg",
-        width: 800,
-        height: 800,
-        alt: "Portrait of Akhil Thattaruparambil Jayan",
+        alt: "Akhil T J — Museology portfolio and heritage job listings",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Akhil T J — Museologist and heritage professional",
+    title: "Akhil T J — Museologist, Portfolio & Heritage Jobs",
     description:
-      "Portfolio of Akhil Thattaruparambil Jayan (Akhil T J), with heritage job listings and free CV and cover-letter tools.",
+      "Portfolio of Akhil Thattaruparambil Jayan (Akhil T J), museologist and heritage professional, with museum and conservation job listings.",
     images: ["/images/heritage-museum-gallery.jpg"],
   },
 };
@@ -117,7 +107,8 @@ export default async function RootLayout({
     timeZone: "UTC",
   }).format(new Date());
 
-  const atmosphere = await getAtmosphereDefaults();
+  const studio = await getSiteStudioConfig();
+
   const structuredData = [
     {
       "@context": "https://schema.org",
@@ -170,18 +161,30 @@ export default async function RootLayout({
   ];
   const jsonLd = JSON.stringify(structuredData).replace(/</g, "\\u003c");
 
+  const accentInk =
+    studio.theme === "editorial_light"
+      ? "#ffffff"
+      : "#09090b";
+
   return (
-    <html lang="en" data-scene-palette={atmosphere.defaultPalette}>
+    <html
+      lang="en"
+      data-studio-theme={studio.theme}
+      style={
+        {
+          "--studio-accent": studio.accentColor,
+          "--accent-pill-bg": studio.accentColor,
+          "--accent-pill-fg": accentInk,
+        } as React.CSSProperties
+      }
+    >
       <body className="flex min-h-dvh flex-col antialiased">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: jsonLd }}
         />
         <AdSenseScript />
-        <AtmosphereProvider
-          defaultPalette={atmosphere.defaultPalette}
-          defaultEffect={atmosphere.defaultEffect}
-        >
+        <AtmosphereProvider defaultPalette="monsoon" defaultEffect="off">
           <TopProgressBar />
           <FeedbackToastRegion />
           <AuthHashRedirector />

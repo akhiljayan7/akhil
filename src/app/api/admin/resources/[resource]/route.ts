@@ -21,6 +21,7 @@ import {
   portfolioMediaItemSchema,
   type PortfolioMediaItem,
 } from "@/lib/portfolio/media-repository";
+import { getSiteStudioConfig, siteStudioSchema } from "@/lib/studio/site-studio";
 import type { AdminModuleSlug } from "@/types/admin";
 
 const VALID_RESOURCES = new Set<AdminModuleSlug>([
@@ -175,12 +176,13 @@ export async function GET(
       return NextResponse.json({ items: data ?? [] });
     }
     case "pages": {
-      const [{ data, error }, portfolioMedia] = await Promise.all([
+      const [{ data, error }, portfolioMedia, studioConfig] = await Promise.all([
         supabase.from("site_pages").select("*").order("slug", { ascending: true }),
         getPortfolioMedia(),
+        getSiteStudioConfig(),
       ]);
       if (error) return NextResponse.json({ error: error.message }, { status: 500 });
-      return NextResponse.json({ items: data ?? [], portfolioMedia });
+      return NextResponse.json({ items: data ?? [], portfolioMedia, studioConfig });
     }
     case "analytics": {
       const [eventsRes, revenueRes] = await Promise.all([
@@ -556,6 +558,37 @@ export async function POST(
 
     case "pages": {
       const action = typeof body === "object" && body !== null ? (body as { action?: string }).action : undefined;
+
+      if (action === "save_studio") {
+        const parsedStudio = siteStudioSchema.safeParse(body);
+        if (!parsedStudio.success) {
+          return NextResponse.json(
+            { error: parsedStudio.error.issues[0]?.message ?? "Invalid site studio settings." },
+            { status: 400 }
+          );
+        }
+        const { error: studioErr } = await supabase
+          .from("site_settings")
+          .upsert(
+            {
+              key: "site_studio",
+              is_public: true,
+              description: "Website theme, layout visibility, and featured video/audio CMS settings",
+              value_json: parsedStudio.data,
+              updated_by: ctx.userId,
+            },
+            { onConflict: "key" }
+          );
+        if (studioErr) {
+          return NextResponse.json({ error: studioErr.message }, { status: 400 });
+        }
+        await logAdminActivity(supabase, ctx, {
+          action: "site_studio.update",
+          entityType: "site_settings",
+          metadata: { theme: parsedStudio.data.theme },
+        });
+        return NextResponse.json({ studioConfig: parsedStudio.data });
+      }
 
       if (action === "add_photo" || action === "delete_photo") {
         const currentItems = await getPortfolioMedia();

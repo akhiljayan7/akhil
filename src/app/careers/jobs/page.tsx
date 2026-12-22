@@ -63,10 +63,10 @@ export default async function JobsDirectoryPage({ searchParams }: JobsPageProps)
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: collectionJsonLd }}
       />
-      <div className="page-title-box mb-10 flex flex-wrap items-end justify-between gap-6 rounded-[18px] border border-black/[0.08] p-6 shadow-xs sm:p-8">
+      <div className="page-title-box mb-10 flex flex-wrap items-end justify-between gap-6 rounded-[18px] border border-[var(--border-stone)] p-6 shadow-xs sm:p-8">
         <div className="max-w-3xl text-left">
-          <h1 className="studio-statement text-black">Heritage jobs</h1>
-          <p className="mt-3 max-w-[70ch] text-base leading-relaxed text-[#334155]">
+          <h1 className="studio-statement text-[var(--text-ink)]">Heritage jobs</h1>
+          <p className="mt-3 max-w-[70ch] text-base leading-relaxed text-[var(--text-muted)]">
             Museum, conservation, archaeology, archive and fellowship listings.
           </p>
         </div>
@@ -74,13 +74,13 @@ export default async function JobsDirectoryPage({ searchParams }: JobsPageProps)
         <div className="flex flex-wrap gap-3">
           <Link
             href={ROUTES.careersAccount}
-            className="colourful-card rounded-[10px] px-4 py-2.5 text-xs font-semibold text-black transition hover:border-black"
+            className="colourful-card rounded-[10px] px-4 py-2.5 text-xs font-semibold text-[var(--text-ink)] no-underline transition hover:border-[var(--border-strong)]"
           >
             Saved jobs and alerts
           </Link>
           <Link
             href={ROUTES.employers}
-            className="heritage-accent-pill rounded-[10px] px-5 py-2.5 text-xs font-semibold transition hover:opacity-90"
+            className="heritage-accent-pill rounded-[10px] px-5 py-2.5 text-xs font-semibold no-underline transition hover:opacity-90"
           >
             Submit a job
           </Link>

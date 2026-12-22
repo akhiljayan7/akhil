@@ -101,13 +101,13 @@ export default async function PortfolioPage() {
                   className="h-20 w-20 shrink-0 rounded-[8px] border border-black/[0.08] object-cover"
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs font-semibold text-black">
+                  <p className="text-xs font-semibold text-[var(--text-ink)]">
                     Museologist and heritage professional
                   </p>
-                  <p className="mt-1 text-xs text-[#6e6e6e]">
+                  <p className="mt-1 text-xs text-[var(--text-muted)]">
                     {VERIFIED_PORTFOLIO.location}
                   </p>
-                  <p className="mt-1 text-xs text-[#6e6e6e]">
+                  <p className="mt-1 text-xs text-[var(--text-muted)]">
                     27th International Council of Museums (ICOM) General Conference, Dubai, November 2025
                   </p>
                 </div>
@@ -130,7 +130,7 @@ export default async function PortfolioPage() {
                 <CvDossierModal triggerLabel="Open and print or save CV" />
                 <a
                   href="#contact"
-                  className="rounded-[10px] border border-black/15 bg-white px-5 py-2.5 text-sm font-medium text-black transition hover:border-black"
+                  className="rounded-[10px] border border-[var(--border-strong)] bg-[var(--bg-stone)] px-5 py-2.5 text-sm font-medium text-[var(--text-ink)] transition hover:border-[var(--text-muted)]"
                 >
                   Contact
                 </a>
@@ -296,7 +296,7 @@ export default async function PortfolioPage() {
                 {assfPhotos.map((photo) => (
                   <figure
                     key={photo.id}
-                    className="overflow-hidden rounded-[16px] border border-black/[0.08] bg-white"
+                    className="overflow-hidden rounded-[16px] border border-[var(--border-stone)] bg-[var(--bg-stone)]"
                   >
                     <img
                       src={photo.imageUrl}
@@ -304,8 +304,8 @@ export default async function PortfolioPage() {
                       loading="lazy"
                       className="aspect-[16/10] w-full object-cover"
                     />
-                    <figcaption className="p-3 text-xs text-slate-700">
-                      <strong className="text-black">{photo.title}</strong>
+                    <figcaption className="p-3 text-xs text-[var(--text-muted)]">
+                      <strong className="text-[var(--text-ink)]">{photo.title}</strong>
                       {photo.caption ? ` — ${photo.caption}` : ""}
                     </figcaption>
                   </figure>
@@ -332,13 +332,13 @@ export default async function PortfolioPage() {
           <section
             id="vazhachal"
             tabIndex={-1}
-            className="rounded-[20px] border border-emerald-600/20 bg-emerald-50/65 px-6 py-8 sm:px-10 sm:py-10"
+            className="rounded-[20px] border border-[var(--border-stone)] bg-[var(--bg-stone)] px-6 py-8 sm:px-10 sm:py-10"
           >
-            <div className="border-b border-emerald-900/10 pb-4">
-              <p className="text-xs font-semibold text-emerald-800">
+            <div className="border-b border-[var(--border-stone)] pb-4">
+              <p className="text-xs font-semibold text-[var(--studio-accent)]">
                 Institutional planning project
               </p>
-              <h2 className="gallery-h2 mt-1 text-black">Vazhachal Forest Museum</h2>
+              <h2 className="gallery-h2 mt-1 text-[var(--text-ink)]">Vazhachal Forest Museum</h2>
             </div>
 
             {vazhachalPhotos.length > 0 ? (
@@ -346,7 +346,7 @@ export default async function PortfolioPage() {
                 {vazhachalPhotos.map((photo) => (
                   <figure
                     key={photo.id}
-                    className="overflow-hidden rounded-[16px] border border-emerald-900/15 bg-white"
+                    className="overflow-hidden rounded-[16px] border border-[var(--border-stone)] bg-[var(--bg-surface)]"
                   >
                     <img
                       src={photo.imageUrl}
@@ -354,8 +354,8 @@ export default async function PortfolioPage() {
                       loading="lazy"
                       className="aspect-[16/10] w-full object-cover"
                     />
-                    <figcaption className="p-3 text-xs text-slate-700">
-                      <strong className="text-black">{photo.title}</strong>
+                    <figcaption className="p-3 text-xs text-[var(--text-muted)]">
+                      <strong className="text-[var(--text-ink)]">{photo.title}</strong>
                       {photo.caption ? ` — ${photo.caption}` : ""}
                     </figcaption>
                   </figure>
@@ -637,16 +637,16 @@ export default async function PortfolioPage() {
           <section
             id="contact"
             tabIndex={-1}
-            className="rounded-[12px] border border-black/[0.05] bg-[#f5f5f5] px-6 py-8 sm:px-10 sm:py-10"
+            className="rounded-[12px] border border-[var(--border-stone)] bg-[var(--bg-stone)] px-6 py-8 sm:px-10 sm:py-10"
           >
-            <div className="border-b border-black/[0.08] pb-4">
-              <h2 className="gallery-h2 text-black">Contact</h2>
+            <div className="border-b border-[var(--border-stone)] pb-4">
+              <h2 className="gallery-h2 text-[var(--text-ink)]">Contact</h2>
             </div>
 
             <div className="mt-6 grid gap-8 sm:grid-cols-2">
               <div>
-                <p className="text-xs font-medium text-[#6e6e6e]">Direct email</p>
-                <p className="mt-2 text-base font-medium text-black">
+                <p className="text-xs font-medium text-[var(--text-muted)]">Direct email</p>
+                <p className="mt-2 text-base font-medium text-[var(--text-ink)]">
                   <a href={`mailto:${VERIFIED_PORTFOLIO.contact.email}`} className="underline">
                     {VERIFIED_PORTFOLIO.contact.email}
                   </a>
@@ -654,7 +654,7 @@ export default async function PortfolioPage() {
                 <div className="no-print mt-4 flex flex-wrap gap-3">
                   <a
                     href={`mailto:${VERIFIED_PORTFOLIO.contact.email}`}
-                    className="rounded-[10px] bg-black px-4 py-2 text-xs font-medium text-white transition hover:bg-black/80"
+                    className="heritage-accent-pill rounded-[10px] px-4 py-2 text-xs font-medium transition hover:opacity-90"
                   >
                     Send email
                   </a>
